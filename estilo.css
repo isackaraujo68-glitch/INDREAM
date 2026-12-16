@@ -329,8 +329,15 @@ body {
   left: 16px;
 }
 
+/* efeito VHS desligado nas Configurações */
+body.sem-vhs #desktop::after,
+body.sem-vhs #chiado,
+body.sem-vhs #tracking {
+  display: none;
+}
+
 /* =========================================================
-   BARRA DE TAREFAS E MENU INICIAR
+   BARRA DE TAREFAS
    ========================================================= */
 
 #taskbar {
@@ -340,15 +347,16 @@ body {
   right: 0;
   height: var(--altura-barra);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 6px;
   background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
-  z-index: 20;
+  z-index: 5000; /* sempre na frente das janelas */
 }
 
 #start-button {
+  flex-shrink: 0;
   height: 100%;
-  padding: 0 20px;
+  padding: 0 16px;
   border: none;
   border-radius: 0 12px 12px 0;
   color: white;
@@ -358,12 +366,133 @@ body {
   background: linear-gradient(var(--iniciar-cor-1), var(--iniciar-cor-2));
 }
 
-#tray {
-  color: white;
-  padding: 0 12px;
-  font-size: 13px;
+/* ----- player de música ----- */
+#player {
+  flex: 1;
+  min-width: 0; /* deixa o nome da música encolher no celular */
+  display: flex;
+  align-items: center;
+  gap: 3px;
 }
 
+.botao-player {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: linear-gradient(#6fa8ff, #2a62d6);
+}
+
+.botao-player svg {
+  width: 12px;
+  height: 12px;
+  fill: white;
+}
+
+.botao-player:active {
+  background: linear-gradient(#2a62d6, #6fa8ff);
+}
+
+/* visor com o nome da música rolando */
+#nome-musica {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin-left: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 1px solid #0b3aa8;
+  border-radius: 3px;
+  background: #0d2257;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#nome-musica-texto {
+  display: inline-block;
+  padding-left: 100%;
+  line-height: 22px;
+  color: #9ff0ff;
+  font-family: var(--fonte-vhs);
+  font-size: 17px;
+  letter-spacing: 1px;
+  animation: letreiro 12s linear infinite;
+}
+
+@keyframes letreiro {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ----- área do relógio (tray) ----- */
+#tray {
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  color: white;
+  font-size: 13px;
+  border-left: 1px solid #1a4cc0;
+  background: linear-gradient(#1290e8, #0f6cd6);
+  box-shadow: inset 1px 0 0 #5cb6ff;
+}
+
+#botao-volume {
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  border: none;
+  background: none;
+}
+
+#botao-volume svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ----- painel de volume (estilo XP) ----- */
+#painel-volume {
+  position: fixed;
+  right: 6px;
+  bottom: calc(var(--altura-barra) + 4px);
+  width: 90px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  background: #ece9d8;
+  border: 1px solid #7a7a7a;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35);
+  z-index: 5001;
+}
+
+.volume-titulo {
+  font-weight: bold;
+}
+
+/* barra de volume em pé */
+#volume {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 120px;
+  accent-color: var(--barra-cor-1);
+}
+
+.volume-mudo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ----- menu iniciar ----- */
 #start-menu {
   position: fixed;
   bottom: var(--altura-barra);
@@ -373,7 +502,7 @@ body {
   border: 2px solid var(--barra-cor-1);
   border-radius: 8px 8px 0 0;
   overflow: hidden;
-  z-index: 30;
+  z-index: 5001;
 }
 
 .menu-topo {
@@ -401,18 +530,15 @@ body {
 }
 
 /* =========================================================
-   JANELA DAS ESTÉTICAS
+   JANELAS (vale pra todas: estéticas, configurações, mensagens)
    ========================================================= */
 
-#janela {
+.janela-xp {
   position: fixed;
-  top: 80px;
-  left: 20px;
-  width: 90%;
-  max-width: 360px;
   background: #ece9d8;
   border: 3px solid var(--barra-cor-1);
   border-radius: 8px 8px 0 0;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.35);
   z-index: 10;
 }
 
@@ -424,6 +550,9 @@ body {
   color: white;
   font-weight: bold;
   background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+  cursor: move;
+  touch-action: none; /* no celular, arrastar não rola a página */
+  user-select: none;
 }
 
 .botoes {
@@ -440,7 +569,8 @@ body {
   border-radius: 4px;
 }
 
-#fechar-janela {
+#fechar-janela,
+.botao-fechar {
   width: 24px;
   height: 24px;
   color: white;
@@ -455,18 +585,133 @@ body {
   overflow-y: auto;
 }
 
+/* botão cinza clássico */
+.botao-xp {
+  min-width: 70px;
+  padding: 4px 12px;
+  font-family: var(--fonte);
+  font-size: 13px;
+  background: linear-gradient(#ffffff, #e3e0d0);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+}
+
+.botao-xp:active {
+  background: linear-gradient(#e3e0d0, #ffffff);
+}
+
+.linha-botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ----- janela das estéticas ----- */
+#janela {
+  top: 80px;
+  left: 20px;
+  width: 90%;
+  max-width: 360px;
+}
+
 #janela.cheia {
-  top: 0;
-  left: 0;
+  top: 0 !important;
+  left: 0 !important;
   width: 100%;
   max-width: none;
   height: calc(100% - var(--altura-barra));
   border-radius: 0;
 }
 
+#janela.cheia .titulo {
+  cursor: default;
+}
+
 #janela.cheia .conteudo {
   max-height: none;
   height: calc(100% - 32px);
+}
+
+/* ----- janela de configurações ----- */
+#janela-config {
+  top: 110px;
+  left: 40px;
+  width: 85%;
+  max-width: 320px;
+}
+
+#janela-config fieldset {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid #c0bcae;
+  border-radius: 4px;
+}
+
+#janela-config legend {
+  padding: 0 4px;
+  color: #0046d5;
+  font-size: 13px;
+}
+
+#janela-config label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.config-aviso {
+  color: #777;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ----- mensagens do sonho ----- */
+.janela-msg {
+  width: 270px;
+  max-width: 90vw;
+}
+
+.janela-msg .titulo {
+  font-size: 13px;
+}
+
+.msg-corpo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 12px 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.msg-corpo .linha-botoes {
+  margin-top: 0;
+  padding-bottom: 10px;
+}
+
+.msg-icone {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.janela-msg .linha-botoes {
+  padding-bottom: 10px;
+}
+
+/* aparece com uma tremidinha */
+.janela-msg {
+  animation: msg-aparecer 0.35s ease-out;
+}
+
+@keyframes msg-aparecer {
+  0% { opacity: 0; transform: scale(0.9) translateX(-6px); }
+  50% { opacity: 1; transform: scale(1.02) translateX(4px); }
+  100% { transform: scale(1) translateX(0); }
 }
 
 #busca-esteticas {

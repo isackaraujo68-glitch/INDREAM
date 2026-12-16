@@ -8,7 +8,7 @@ var abrir = document.getElementById("abrir-janela");
 var janela = document.getElementById("janela");
 var fechar = document.getElementById("fechar-janela");
 var maximizar = document.getElementById("maximizar-janela");
-var relogio = document.getElementById("tray");
+var relogio = document.getElementById("relogio");
 var vhsData = document.getElementById("vhs-data");
 
 var lista = document.getElementById("lista-esteticas");
@@ -25,9 +25,120 @@ var detalheElementos = document.getElementById("detalhe-elementos");
 var detalheCores = document.getElementById("detalhe-cores");
 var voltar = document.getElementById("voltar-lista");
 
+var janelaConfig = document.getElementById("janela-config");
+var abrirConfig = document.getElementById("abrir-config");
+var fecharConfig = document.getElementById("fechar-config");
+var okConfig = document.getElementById("ok-config");
+var cfgVhs = document.getElementById("cfg-vhs");
+var cfgOlhos = document.getElementById("cfg-olhos");
+var cfgMensagens = document.getElementById("cfg-mensagens");
+
 
 /* =========================================================
-   MENU INICIAR E JANELA
+   CONFIGURAÇÕES SALVAS
+   Fica guardado no navegador (localStorage), então quando
+   a pessoa volta pro site, as escolhas continuam iguais.
+   ========================================================= */
+
+var config = {
+  vhs: true,
+  olhos: true,
+  mensagens: true,
+  volume: 60,
+  mudo: false
+};
+
+function carregarConfig() {
+  try {
+    var salvo = localStorage.getItem("indream-config");
+    if (salvo) {
+      var dados = JSON.parse(salvo);
+      for (var chave in dados) {
+        config[chave] = dados[chave];
+      }
+    }
+  } catch (erro) {
+    // se o navegador bloquear, só usa o padrão
+  }
+}
+
+function salvarConfig() {
+  try {
+    localStorage.setItem("indream-config", JSON.stringify(config));
+  } catch (erro) {}
+}
+
+carregarConfig();
+
+
+/* =========================================================
+   JANELAS: ARRASTAR E TRAZER PRA FRENTE
+   Funciona em qualquer janela com a classe "janela-xp".
+   ========================================================= */
+
+var zTopo = 10;
+
+function trazerPraFrente(jan) {
+  zTopo = zTopo + 1;
+  jan.style.zIndex = zTopo;
+}
+
+function tornarArrastavel(jan) {
+  var alca = jan.querySelector(".titulo");
+  var difX = 0;
+  var difY = 0;
+  var arrastando = false;
+
+  // tocar em qualquer parte da janela traz ela pra frente
+  jan.addEventListener("pointerdown", function() {
+    trazerPraFrente(jan);
+  });
+
+  alca.addEventListener("pointerdown", function(e) {
+    // não arrasta se tocou num botão ou se tá em tela cheia
+    if (e.target.closest("button")) return;
+    if (jan.classList.contains("cheia")) return;
+
+    var caixa = jan.getBoundingClientRect();
+    difX = e.clientX - caixa.left;
+    difY = e.clientY - caixa.top;
+    arrastando = true;
+    alca.setPointerCapture(e.pointerId);
+  });
+
+  alca.addEventListener("pointermove", function(e) {
+    if (!arrastando) return;
+
+    var largura = jan.offsetWidth;
+    var x = e.clientX - difX;
+    var y = e.clientY - difY;
+
+    // não deixa a janela sumir da tela
+    var alturaBarra = 40;
+    if (x < 60 - largura) x = 60 - largura;
+    if (x > window.innerWidth - 60) x = window.innerWidth - 60;
+    if (y < 0) y = 0;
+    if (y > window.innerHeight - alturaBarra - 30) y = window.innerHeight - alturaBarra - 30;
+
+    jan.style.left = x + "px";
+    jan.style.top = y + "px";
+  });
+
+  alca.addEventListener("pointerup", function() {
+    arrastando = false;
+  });
+
+  alca.addEventListener("pointercancel", function() {
+    arrastando = false;
+  });
+}
+
+tornarArrastavel(janela);
+tornarArrastavel(janelaConfig);
+
+
+/* =========================================================
+   MENU INICIAR E JANELA DAS ESTÉTICAS
    ========================================================= */
 
 botao.onclick = function() {
@@ -37,6 +148,7 @@ botao.onclick = function() {
 abrir.onclick = function() {
   janela.classList.remove("hidden");
   menu.classList.add("hidden");
+  trazerPraFrente(janela);
 };
 
 fechar.onclick = function() {
@@ -46,6 +158,65 @@ fechar.onclick = function() {
 maximizar.onclick = function() {
   janela.classList.toggle("cheia");
 };
+
+
+/* =========================================================
+   JANELA DE CONFIGURAÇÕES
+   ========================================================= */
+
+function aplicarConfig() {
+  // efeito VHS
+  if (config.vhs) {
+    document.body.classList.remove("sem-vhs");
+  } else {
+    document.body.classList.add("sem-vhs");
+  }
+
+  // marca as caixinhas de acordo com o que tá salvo
+  cfgVhs.checked = config.vhs;
+  cfgOlhos.checked = config.olhos;
+  cfgMensagens.checked = config.mensagens;
+}
+
+abrirConfig.onclick = function() {
+  janelaConfig.classList.remove("hidden");
+  menu.classList.add("hidden");
+  trazerPraFrente(janelaConfig);
+};
+
+fecharConfig.onclick = function() {
+  janelaConfig.classList.add("hidden");
+};
+
+okConfig.onclick = function() {
+  janelaConfig.classList.add("hidden");
+};
+
+cfgVhs.onchange = function() {
+  config.vhs = cfgVhs.checked;
+  salvarConfig();
+  aplicarConfig();
+};
+
+cfgOlhos.onchange = function() {
+  config.olhos = cfgOlhos.checked;
+  salvarConfig();
+
+  // desligou: os olhos voltam a olhar pra frente
+  if (!config.olhos) {
+    var irises = document.querySelectorAll(".iris");
+    for (var i = 0; i < irises.length; i++) {
+      irises[i].removeAttribute("transform");
+    }
+  }
+};
+
+cfgMensagens.onchange = function() {
+  config.mensagens = cfgMensagens.checked;
+  salvarConfig();
+};
+
+aplicarConfig();
 
 
 /* =========================================================
@@ -340,6 +511,7 @@ for (let i = 0; i < nuvensConfig.length; i++) {
 
 // os olhos seguem o dedo/mouse
 document.addEventListener("pointermove", function(e) {
+  if (!config.olhos) return; // desligado nas Configurações
   var irises = document.querySelectorAll(".iris");
   for (let i = 0; i < irises.length; i++) {
     let caixa = irises[i].closest("svg").getBoundingClientRect();
@@ -455,3 +627,388 @@ for (let i = 0; i < 70; i++) {
 
   areaFlores.appendChild(flor);
 }
+
+
+/* =========================================================
+   MÚSICA
+   As faixas com "acordes" são geradas pelo próprio navegador
+   (não precisa de arquivo). Pra colocar uma música sua, cria
+   uma pasta "musicas" no GitHub, sobe o MP3 lá e adiciona aqui:
+     { nome: "minha musica", arquivo: "musicas/minha-musica.mp3" }
+   ========================================================= */
+
+var faixas = [
+  {
+    nome: "sonho_01.wav",
+    bpm: 64,
+    som: "sine",
+    // cada acorde é uma lista de notas (números MIDI: 60 = dó do meio)
+    acordes: [[48, 55, 59, 64, 67], [45, 52, 55, 60, 64], [41, 48, 52, 57, 60], [43, 50, 55, 59, 62]]
+  },
+  {
+    nome: "piscina_vazia.mp3",
+    bpm: 52,
+    som: "triangle",
+    acordes: [[50, 57, 61, 64, 69], [47, 54, 57, 62, 66], [43, 50, 54, 59, 62], [45, 52, 57, 61, 64]]
+  },
+  {
+    nome: "porta_aberta_no_campo",
+    bpm: 58,
+    som: "sine",
+    acordes: [[40, 47, 54, 55, 59], [36, 43, 52, 55, 59], [43, 50, 54, 57, 62], [38, 45, 54, 57, 60]]
+  }
+];
+
+var faixaAtual = 0;
+var tocando = false;
+
+var audioCtx = null;     // o "motor" de som do navegador
+var saidaPrincipal = null; // volume geral
+var eco = null;            // efeito de eco/reverb
+var busFaixa = null;       // volume só da faixa atual
+var proximoAcorde = 0;
+var indiceAcorde = 0;
+var agendador = null;
+var audioArquivo = new Audio(); // usado só para faixas com arquivo MP3
+audioArquivo.loop = true;
+
+var botaoTocar = document.getElementById("musica-tocar");
+var botaoAnterior = document.getElementById("musica-anterior");
+var botaoProxima = document.getElementById("musica-proxima");
+var iconePlay = document.getElementById("icone-play");
+var iconePause = document.getElementById("icone-pause");
+var nomeMusicaTexto = document.getElementById("nome-musica-texto");
+
+function notaParaFrequencia(nota) {
+  return 440 * Math.pow(2, (nota - 69) / 12);
+}
+
+// cria um eco "de sonho" (reverb) a partir de um chiado que vai sumindo
+function criarEco(ctx) {
+  var segundos = 3.5;
+  var tamanho = ctx.sampleRate * segundos;
+  var impulso = ctx.createBuffer(2, tamanho, ctx.sampleRate);
+  for (var canal = 0; canal < 2; canal++) {
+    var dados = impulso.getChannelData(canal);
+    for (var i = 0; i < tamanho; i++) {
+      dados[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / tamanho, 2.5);
+    }
+  }
+  var conv = ctx.createConvolver();
+  conv.buffer = impulso;
+  return conv;
+}
+
+function iniciarAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  saidaPrincipal = audioCtx.createGain();
+  saidaPrincipal.connect(audioCtx.destination);
+
+  eco = criarEco(audioCtx);
+  var volumeEco = audioCtx.createGain();
+  volumeEco.gain.value = 0.6;
+  eco.connect(volumeEco);
+  volumeEco.connect(saidaPrincipal);
+
+  aplicarVolume();
+}
+
+// toca uma nota com volume subindo e descendo devagar
+function tocarNota(destino, freq, tipo, inicio, duracao, volume, ataque) {
+  var osc = audioCtx.createOscillator();
+  var ganho = audioCtx.createGain();
+  osc.type = tipo;
+  osc.frequency.value = freq;
+  osc.detune.value = (Math.random() - 0.5) * 12; // levemente desafinado, tipo fita velha
+
+  ganho.gain.setValueAtTime(0, inicio);
+  ganho.gain.linearRampToValueAtTime(volume, inicio + ataque);
+  ganho.gain.linearRampToValueAtTime(0, inicio + duracao);
+
+  osc.connect(ganho);
+  ganho.connect(destino);
+  osc.start(inicio);
+  osc.stop(inicio + duracao + 0.1);
+}
+
+// vai agendando os acordes um pouquinho antes de precisar
+function agendarMusica() {
+  var faixa = faixas[faixaAtual];
+  var batida = 60 / faixa.bpm;
+  var duracaoAcorde = batida * 8;
+
+  while (proximoAcorde < audioCtx.currentTime + 1) {
+    var acorde = faixa.acordes[indiceAcorde % faixa.acordes.length];
+
+    // o "colchão" do acorde
+    for (var i = 0; i < acorde.length; i++) {
+      tocarNota(busFaixa, notaParaFrequencia(acorde[i]), faixa.som, proximoAcorde, duracaoAcorde + 1.5, 0.05, 1.8);
+    }
+
+    // notinhas subindo (arpejo), uma oitava acima
+    for (var n = 0; n < 8; n++) {
+      if (Math.random() < 0.3) continue; // pula algumas pra ficar mais solto
+      var nota = acorde[(n * 2) % acorde.length] + 12;
+      tocarNota(busFaixa, notaParaFrequencia(nota), "sine", proximoAcorde + n * batida, batida * 1.8, 0.035, 0.02);
+    }
+
+    proximoAcorde = proximoAcorde + duracaoAcorde;
+    indiceAcorde++;
+  }
+}
+
+function comecarFaixa() {
+  var faixa = faixas[faixaAtual];
+  nomeMusicaTexto.textContent = "♪ " + faixa.nome + " ♪   ♪ " + faixa.nome + " ♪";
+
+  // desliga a faixa anterior devagarzinho
+  if (busFaixa) {
+    var antigo = busFaixa;
+    antigo.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1);
+    setTimeout(function() { antigo.disconnect(); }, 1500);
+    busFaixa = null;
+  }
+  clearInterval(agendador);
+  audioArquivo.pause();
+
+  if (!tocando) return;
+
+  if (faixa.arquivo) {
+    // faixa com arquivo MP3
+    audioArquivo.src = faixa.arquivo;
+    aplicarVolume();
+    audioArquivo.play();
+    return;
+  }
+
+  // faixa gerada pelo navegador
+  busFaixa = audioCtx.createGain();
+  busFaixa.connect(saidaPrincipal);
+  busFaixa.connect(eco);
+  proximoAcorde = audioCtx.currentTime + 0.1;
+  indiceAcorde = 0;
+  agendarMusica();
+  agendador = setInterval(agendarMusica, 250);
+}
+
+function mostrarBotaoPlay() {
+  if (tocando) {
+    iconePlay.classList.add("hidden");
+    iconePause.classList.remove("hidden");
+  } else {
+    iconePlay.classList.remove("hidden");
+    iconePause.classList.add("hidden");
+  }
+}
+
+botaoTocar.onclick = function() {
+  iniciarAudio();
+  audioCtx.resume();
+  tocando = !tocando;
+  mostrarBotaoPlay();
+  comecarFaixa();
+};
+
+botaoProxima.onclick = function() {
+  iniciarAudio();
+  faixaAtual = (faixaAtual + 1) % faixas.length;
+  comecarFaixa();
+};
+
+botaoAnterior.onclick = function() {
+  iniciarAudio();
+  faixaAtual = (faixaAtual - 1 + faixas.length) % faixas.length;
+  comecarFaixa();
+};
+
+
+/* =========================================================
+   VOLUME (alto-falante do lado do relógio)
+   ========================================================= */
+
+var botaoVolume = document.getElementById("botao-volume");
+var painelVolume = document.getElementById("painel-volume");
+var barraVolume = document.getElementById("volume");
+var caixaMudo = document.getElementById("mudo");
+var ondasSom = document.getElementById("ondas-som");
+
+barraVolume.value = config.volume;
+caixaMudo.checked = config.mudo;
+
+function aplicarVolume() {
+  var vol = config.mudo ? 0 : config.volume / 100;
+
+  if (saidaPrincipal) {
+    saidaPrincipal.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.05);
+  }
+  audioArquivo.volume = vol;
+
+  // some com as "ondinhas" do ícone quando tá mudo
+  ondasSom.style.display = (vol === 0) ? "none" : "";
+}
+
+botaoVolume.onclick = function() {
+  painelVolume.classList.toggle("hidden");
+};
+
+barraVolume.oninput = function() {
+  config.volume = Number(barraVolume.value);
+  salvarConfig();
+  aplicarVolume();
+};
+
+caixaMudo.onchange = function() {
+  config.mudo = caixaMudo.checked;
+  salvarConfig();
+  aplicarVolume();
+};
+
+// fecha o volume e o menu Iniciar quando toca em outro lugar
+document.addEventListener("pointerdown", function(e) {
+  if (!painelVolume.contains(e.target) && !botaoVolume.contains(e.target)) {
+    painelVolume.classList.add("hidden");
+  }
+  if (!menu.contains(e.target) && !botao.contains(e.target)) {
+    menu.classList.add("hidden");
+  }
+});
+
+aplicarVolume();
+
+
+/* =========================================================
+   MENSAGENS ALEATÓRIAS DO SONHO
+   ========================================================= */
+
+var mensagensSonho = [
+  "você já esteve aqui antes.",
+  "a porta está aberta. não precisa ter pressa.",
+  "não lembro de ter dormido.",
+  "as nuvens estão olhando, mas tudo bem.",
+  "esse lugar sentiu sua falta.",
+  "erro: memória não encontrada. tentar de novo?",
+  "o céu de hoje é o mesmo de 2006.",
+  "tem alguém na piscina? ... não.",
+  "você está seguro aqui.",
+  "que horas são dentro do sonho?",
+  "a música está vindo de outro quarto.",
+  "o corredor ficou um pouco maior desde ontem.",
+  "você lembra do cheiro da escola?",
+  "arquivo 'infancia.jpg' está corrompido.",
+  "a grama é macia. pode deitar um pouco.",
+  "ninguém mais está online.",
+  "você deixou a TV ligada.",
+  "isso é uma lembrança ou um sonho?",
+  "sinal perdido. procurando...",
+  "acorde.",
+  "o recreio nunca acabou.",
+  "seu quarto continua do mesmo jeito."
+];
+
+var titulosSonho = ["indream", "sistema", "???", "lembranca.exe", "aviso", "sonho.dll"];
+
+var botoesSonho = [
+  ["OK"],
+  ["OK", "Cancelar"],
+  ["sim", "não"],
+  ["acordar", "continuar sonhando"],
+  ["lembrar", "esquecer"]
+];
+
+// tempo entre uma mensagem e outra (em segundos)
+var MENSAGEM_MIN_SEG = 90;
+var MENSAGEM_MAX_SEG = 240;
+var MENSAGEM_PRIMEIRA_SEG = 35;
+var MAX_MENSAGENS_ABERTAS = 3;
+
+function sortear(listaQualquer) {
+  return listaQualquer[Math.floor(Math.random() * listaQualquer.length)];
+}
+
+// "plim" baixinho, só se a pessoa já ligou o som alguma vez
+function tocarPlim() {
+  if (!audioCtx || audioCtx.state !== "running") return;
+  var agora = audioCtx.currentTime;
+  tocarNota(saidaPrincipal, notaParaFrequencia(84), "sine", agora, 0.6, 0.08, 0.01);
+  tocarNota(saidaPrincipal, notaParaFrequencia(79), "sine", agora + 0.12, 0.9, 0.06, 0.01);
+  tocarNota(eco, notaParaFrequencia(84), "sine", agora, 0.6, 0.05, 0.01);
+}
+
+var iconeInfo =
+  "<svg class='msg-icone' viewBox='0 0 32 32'>" +
+    "<circle cx='16' cy='16' r='14' fill='#2f73e0' stroke='#1a4cc0'/>" +
+    "<circle cx='16' cy='9' r='2.2' fill='white'/>" +
+    "<rect x='14' y='13' width='4' height='11' rx='1' fill='white'/>" +
+  "</svg>";
+
+var iconeAviso =
+  "<svg class='msg-icone' viewBox='0 0 32 32'>" +
+    "<path d='M16 3 L30 28 H2 Z' fill='#ffd23f' stroke='#b08a00' stroke-linejoin='round'/>" +
+    "<rect x='14.5' y='11' width='3' height='9' rx='1' fill='#222'/>" +
+    "<circle cx='16' cy='24' r='1.8' fill='#222'/>" +
+  "</svg>";
+
+function mostrarMensagemSonho() {
+  var abertas = document.querySelectorAll(".janela-msg").length;
+  if (abertas >= MAX_MENSAGENS_ABERTAS) return;
+
+  var jan = document.createElement("div");
+  jan.className = "janela-xp janela-msg";
+
+  // monta os botões
+  var botoes = sortear(botoesSonho);
+  var htmlBotoes = "";
+  for (var i = 0; i < botoes.length; i++) {
+    htmlBotoes += "<button class='botao-xp'>" + botoes[i] + "</button>";
+  }
+
+  var icone = Math.random() < 0.5 ? iconeInfo : iconeAviso;
+
+  jan.innerHTML =
+    "<div class='titulo'>" +
+      "<span>" + sortear(titulosSonho) + "</span>" +
+      "<div class='botoes'><button class='botao-fechar'>X</button></div>" +
+    "</div>" +
+    "<div class='msg-corpo'>" + icone + "<p></p></div>" +
+    "<div class='linha-botoes'>" + htmlBotoes + "</div>";
+
+  // o texto entra com textContent (jeito seguro de colocar texto)
+  jan.querySelector(".msg-corpo p").textContent = sortear(mensagensSonho);
+
+  document.body.appendChild(jan);
+
+  // posição aleatória, sem sair da tela
+  var largura = jan.offsetWidth;
+  var altura = jan.offsetHeight;
+  var maxX = Math.max(0, window.innerWidth - largura - 10);
+  var maxY = Math.max(0, window.innerHeight - 40 - altura - 10);
+  jan.style.left = (10 + Math.random() * (maxX - 10)) + "px";
+  jan.style.top = (10 + Math.random() * (maxY - 10)) + "px";
+
+  trazerPraFrente(jan);
+  tornarArrastavel(jan);
+
+  // qualquer botão fecha a mensagem
+  var todosBotoes = jan.querySelectorAll("button");
+  for (var b = 0; b < todosBotoes.length; b++) {
+    todosBotoes[b].onclick = function() {
+      jan.remove();
+    };
+  }
+
+  tocarPlim();
+}
+
+function agendarProximaMensagem(segundos) {
+  setTimeout(function() {
+    if (config.mensagens) {
+      mostrarMensagemSonho();
+    }
+    var proxima = MENSAGEM_MIN_SEG + Math.random() * (MENSAGEM_MAX_SEG - MENSAGEM_MIN_SEG);
+    agendarProximaMensagem(proxima);
+  }, segundos * 1000);
+}
+
+agendarProximaMensagem(MENSAGEM_PRIMEIRA_SEG);
