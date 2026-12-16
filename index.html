@@ -1,42 +1,140 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>indream</title>
-<link rel="stylesheet" href="tema.css">
-<link rel="stylesheet" href="estilo.css">
-  <style>body{background:red}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>indream</title>
+
+  <!-- Fontes: VT323 (letra de VHS) e Playfair Display (título) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div id="desktop">
-<p id="texto-sonho">acorde</p>
-</div>
+
+  <!-- ===== CENÁRIO (fica atrás das janelas) ===== -->
+  <div id="desktop">
+    <div id="sol"></div>
+
+    <!-- as nuvens com olhos são criadas pelo script.js -->
+    <div id="nuvens"></div>
+
+    <!-- morros e planície -->
+    <svg id="morros" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="grad-longe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b9e3c4"/>
+          <stop offset="1" stop-color="#8ccc9a"/>
+        </linearGradient>
+        <linearGradient id="grad-meio" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8fd66a"/>
+          <stop offset="1" stop-color="#5fae3e"/>
+        </linearGradient>
+        <linearGradient id="grad-perto" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#86d957"/>
+          <stop offset="0.5" stop-color="#5cb33a"/>
+          <stop offset="1" stop-color="#3a7f24"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 70 Q120 20 260 60 T540 50 T820 40 T1000 60 V500 H0Z" fill="url(#grad-longe)"/>
+      <path d="M0 120 Q180 70 360 110 T720 100 T1000 95 V500 H0Z" fill="url(#grad-meio)"/>
+      <path d="M0 160 Q250 135 500 150 T1000 155 V500 H0Z" fill="url(#grad-perto)"/>
+    </svg>
+
+    <!-- caminho quadriculado (os quadrados são desenhados pelo script.js) -->
+    <svg id="caminho" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <!-- porta solitária no meio do campo -->
+    <div id="porta">
+      <svg viewBox="0 0 80 150" aria-hidden="true">
+        <rect x="6" y="6" width="68" height="140" fill="#f4ecdc" stroke="#8a7a62" stroke-width="3"/>
+        <rect x="14" y="14" width="52" height="132" fill="#fff4c9"/>
+        <rect x="14" y="14" width="52" height="132" fill="url(#luz-porta)"/>
+        <polygon points="14,14 34,22 34,140 14,146" fill="#c9b89a" stroke="#8a7a62" stroke-width="2"/>
+        <circle cx="30" cy="82" r="2.2" fill="#8a6a2a"/>
+        <defs>
+          <radialGradient id="luz-porta" cx="0.6" cy="0.5" r="0.7">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#ffe9a8"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- flores criadas pelo script.js -->
+    <div id="flores"></div>
+
+    <!-- título e texto -->
+    <div id="titulo-site">
+      <h1 id="logo" data-texto="indream"><span>indream</span></h1>
+      <p id="texto-sonho">acorde</p>
+    </div>
+
+    <!-- efeitos de VHS -->
+    <div id="chiado"></div>
+    <div id="tracking"></div>
+    <div id="vinheta"></div>
+    <div class="vhs-osd" id="vhs-play">PLAY ▶</div>
+    <div class="vhs-osd" id="vhs-data">--:--</div>
+  </div>
+
+  <!-- ===== JANELA DAS ESTÉTICAS ===== -->
   <div id="janela" class="hidden">
-<div class="titulo">
-<span>Estéticas</span>
-<div class="botoes">
-<button id="maximizar-janela">[]</button>
-<button id="fechar-janela">X</button>
-</div>
-</div>
-<div class="conteudo">
-<ul id="lista-esteticas"></ul>
-</div>
-</div>
-<div id="start-menu" class="hidden">
-<div class="menu-topo">indream</div>
-<div class="menu-sub">comunidade</div>
-<p id="abrir-janela">Estéticas</p>
-<p>Configurações</p>
-<p>Desligar</p>
-</div>
+    <div class="titulo">
+      <span>Estéticas</span>
+      <div class="botoes">
+        <button id="maximizar-janela">[]</button>
+        <button id="fechar-janela">X</button>
+      </div>
+    </div>
+
+    <div class="conteudo">
+      <input id="busca-esteticas" type="text" placeholder="Pesquisar estética...">
+
+      <div id="detalhe-estetica" class="hidden">
+        <button id="voltar-lista">Voltar</button>
+        <h2 id="detalhe-nome"></h2>
+        <img id="detalhe-imagem" class="hidden" alt="">
+        <div id="detalhe-capa" class="capa hidden"><span>sem foto ainda</span></div>
+        <p id="detalhe-texto"></p>
+
+        <div class="info">
+          <h3>Quando ficou famosa</h3>
+          <p id="detalhe-epoca"></p>
+
+          <h3>Sensação</h3>
+          <p id="detalhe-sensacao"></p>
+
+          <h3>Elementos que aparecem muito</h3>
+          <ul id="detalhe-elementos"></ul>
+
+          <h3>Cores</h3>
+          <div id="detalhe-cores"></div>
+        </div>
+      </div>
+
+      <ul id="lista-esteticas"></ul>
+    </div>
+  </div>
+
+  <!-- ===== MENU INICIAR ===== -->
+  <div id="start-menu" class="hidden">
+    <div class="menu-topo">indream</div>
+    <div class="menu-sub">comunidade</div>
+    <p id="abrir-janela">Estéticas</p>
+    <p>Configurações</p>
+    <p>Desligar</p>
+  </div>
+
+  <!-- ===== BARRA DE TAREFAS ===== -->
   <div id="taskbar">
-<button id="start-button">Iniciar</button>
-<div id="tray">12:00</div>
-</div>
- <script src="script.js"></script> 
+    <button id="start-button">Iniciar</button>
+    <div id="tray">12:00</div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
-

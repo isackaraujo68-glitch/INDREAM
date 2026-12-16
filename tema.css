@@ -1,14 +1,30 @@
-:root {
---fundo-desktop:
-radial-gradient(ellipse 110px 40px at 20% 20%, white, transparent),
-radial-gradient(ellipse 150px 55px at 72% 30%, white, transparent),
-radial-gradient(ellipse 90px 35px at 45% 12%, white, transparent),
-linear-gradient(180deg, #4f9bff 0%, #cfe8ff 62%, #6fae3d 62%, #3f7d22 100%);
---barra-cor-1: #245edb;
---barra-cor-2: #3f8cf3;
---iniciar-cor-1: #3c9a3c;
---iniciar-cor-2: #2d7d2d;
---altura-barra: 40px;
---fonte: Tahoma, Verdana, sans-serif;
-}
+/* ===== TEMA =====
+   Aqui ficam as cores e medidas principais do site.
+   Mudou aqui, muda no site todo. */
 
+:root {
+  /* céu do cenário */
+  --fundo-desktop: linear-gradient(180deg, #4f8fe8 0%, #8cc2fb 28%, #cfe6fb 50%, #f6e9ef 60%, #f9efe0 70%);
+
+  /* brilho do sol */
+  --cor-sol: rgba(255, 250, 220, 0.95);
+
+  /* barra de tarefas e botão Iniciar (estilo XP) */
+  --barra-cor-1: #245edb;
+  --barra-cor-2: #3f8cf3;
+  --iniciar-cor-1: #3c9a3c;
+  --iniciar-cor-2: #2d7d2d;
+  --altura-barra: 40px;
+
+  /* fontes */
+  --fonte: Tahoma, Verdana, sans-serif;
+  --fonte-vhs: "VT323", "Courier New", monospace;
+  --fonte-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* cores do título VHS */
+  --titulo-cor-1: #ffffff;
+  --titulo-cor-2: #ffb8df;
+  --titulo-cor-3: #a9c8ff;
+  --vhs-vermelho: #ff2f6d;
+  --vhs-azul: #29e6ff;
+}

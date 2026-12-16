@@ -1,194 +1,606 @@
 * {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-font-family: var(--fonte);
-height: 100vh;
-overflow: hidden;
-}
-
-#desktop {
-position: absolute;
-top: 0;
-left: 0;
-right: 0;
-bottom: var(--altura-barra);
-background: var(--fundo-desktop);
-}
-
-#taskbar {
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-height: var(--altura-barra);
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
-}
-
-#start-button {
-height: 100%;
-padding: 0 20px;
-border: none;
-border-radius: 0 12px 12px 0;
-color: white;
-font-size: 18px;
-font-weight: bold;
-font-style: italic;
-background: linear-gradient(var(--iniciar-cor-1), var(--iniciar-cor-2));
-}
-
-#tray {
-color: white;
-padding: 0 12px;
-font-size: 13px;
-}
-
-#start-menu {
-position: fixed;
-bottom: var(--altura-barra);
-left: 0;
-width: 220px;
-background: white;
-border: 2px solid var(--barra-cor-1);
-border-radius: 8px 8px 0 0;
-overflow: hidden;
-}
-
-.menu-topo {
-padding: 12px;
-color: white;
-font-size: 20px;
-font-weight: bold;
-background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
-}
-
-.menu-sub {
-padding: 4px 12px;
-font-size: 12px;
-background: #d6dff7;
-}
-
-#start-menu p {
-padding: 10px 12px;
-}
-
-#start-menu p:hover {
-background: var(--barra-cor-1);
-color: white;
+  font-family: var(--fonte);
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
 }
 
 .hidden {
-display: none;
+  display: none !important;
 }
 
-#janela {
-position: fixed;
-top: 80px;
-left: 20px;
-width: 90%;
-max-width: 360px;
-background: #ece9d8;
-border: 3px solid var(--barra-cor-1);
-border-radius: 8px 8px 0 0;
+/* =========================================================
+   CENÁRIO
+   ========================================================= */
+
+#desktop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--altura-barra);
+  overflow: hidden;
+  background: var(--fundo-desktop);
+  z-index: 0; /* tudo do cenário fica preso aqui dentro, atrás das janelas */
 }
 
-.titulo {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 4px 6px;
-color: white;
-font-weight: bold;
-background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+/* brilho do sol */
+#sol {
+  position: absolute;
+  top: 6%;
+  right: 12%;
+  width: 34vmin;
+  height: 34vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cor-sol) 0%, rgba(255,250,220,0.4) 35%, rgba(255,250,220,0) 70%);
+  animation: sol-pulsar 6s ease-in-out infinite;
 }
 
-.conteudo {
-padding: 12px;
-  max-height: 50vh;
-overflow-y: auto;
+@keyframes sol-pulsar {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
 
-#fechar-janela {
-width: 24px;
-height: 24px;
-color: white;
-background: #d9411e;
-border: 1px solid white;
-border-radius: 4px;
+/* ----- nuvens com olhos ----- */
+#nuvens {
+  position: absolute;
+  inset: 0;
 }
 
-#desktop::after {
-content: "";
-position: absolute;
-top: 0;
-left: 0;
-right: 0;
-bottom: 0;
-background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+.nuvem {
+  position: absolute;
+  animation: nuvem-andar linear infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(90, 120, 170, 0.25));
 }
 
-#desktop::before {
-content: "";
-position: absolute;
-left: 0;
-right: 0;
-bottom: 0;
-height: 28%;
-background: repeating-conic-gradient(#2b1a14 0% 25%, #e9dcc3 0% 50%) 0 0 / 40px 40px;
-opacity: 0.85;
+.nuvem svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes nuvem-andar {
+  from { transform: translateX(0); }
+  to { transform: translateX(12vw); }
+}
+
+/* o olho pisca de vez em quando */
+.olho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 6s infinite;
+}
+
+@keyframes piscar {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+/* ----- morros ----- */
+#morros {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 52%;
+}
+
+/* ----- caminho quadriculado ----- */
+#caminho {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vmin;
+  height: 32%;
+}
+
+/* ----- porta ----- */
+#porta {
+  position: absolute;
+  left: 50%;
+  bottom: 31.5%;
+  width: 8vmin;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 10px rgba(255, 240, 180, 0.9));
+}
+
+#porta svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* sombra da porta no chão */
+#porta::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -6%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(30, 60, 20, 0.35);
+  z-index: -1;
+}
+
+/* ----- flores ----- */
+#flores {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flor {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd84a; /* miolo */
+  transform-origin: bottom center;
+  animation: flor-balancar 3s ease-in-out infinite alternate;
+}
+
+@keyframes flor-balancar {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+.capim {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-bottom: 12px solid #3f8f2a;
+  opacity: 0.8;
+}
+
+/* ----- título VHS ----- */
+#titulo-site {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+#logo {
+  position: relative;
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(56px, 17vw, 150px);
+  letter-spacing: 2px;
+  line-height: 1;
+  animation: fita-tremer 5s infinite;
+}
+
+/* o texto principal, com degradê e brilho */
+#logo span {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background: linear-gradient(180deg, var(--titulo-cor-1) 20%, var(--titulo-cor-2) 60%, var(--titulo-cor-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0 rgba(90, 50, 140, 0.45)) drop-shadow(0 0 10px rgba(255, 200, 240, 0.9)) drop-shadow(0 0 28px rgba(150, 190, 255, 0.8));
+}
+
+/* cópias vermelha e azul atrás, deslocadas (efeito de cor separada do VHS) */
+#logo::before,
+#logo::after {
+  content: attr(data-texto);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+#logo::before {
+  color: var(--vhs-vermelho);
+  transform: translateX(-4px);
+  animation: glitch-1 4s infinite steps(1);
+}
+
+#logo::after {
+  color: var(--vhs-azul);
+  transform: translateX(4px);
+  animation: glitch-2 4s infinite steps(1);
+}
+
+@keyframes fita-tremer {
+  0%, 88%, 100% { transform: translate(0, 0) skewX(0); }
+  89% { transform: translate(-3px, 1px) skewX(-4deg); }
+  90% { transform: translate(4px, -1px) skewX(3deg); }
+  91% { transform: translate(0, 0) skewX(0); }
+}
+
+@keyframes glitch-1 {
+  0%, 85%, 100% { transform: translateX(-4px); clip-path: inset(0 0 0 0); }
+  87% { transform: translateX(-12px); clip-path: inset(20% 0 55% 0); }
+  90% { transform: translateX(8px); clip-path: inset(60% 0 10% 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 85%, 100% { transform: translateX(4px); clip-path: inset(0 0 0 0); }
+  87% { transform: translateX(12px); clip-path: inset(50% 0 20% 0); }
+  90% { transform: translateX(-8px); clip-path: inset(10% 0 70% 0); }
 }
 
 #texto-sonho {
-position: absolute;
-top: 18%;
-left: 8%;
-width: 60%;
-color: #b3261e;
-font-family: Arial Narrow, Arial, sans-serif;
-font-size: 34px;
-line-height: 1.1;
-letter-spacing: 2px;
+  margin-top: 6px;
+  color: #b3261e;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(18px, 4.5vw, 28px);
+  letter-spacing: 10px;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: acorde-piscar 3.5s ease-in-out infinite;
 }
 
-#lista-esteticas {
-list-style: none;
+@keyframes acorde-piscar {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
 }
 
-#lista-esteticas li {
-padding: 8px;
-border-bottom: 1px solid #aca899;
+/* ----- efeitos de VHS por cima de tudo do cenário ----- */
+
+/* linhas de TV antiga */
+#desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+}
+
+/* chiado (granulado) */
+#chiado {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: chiado-mexer 0.5s steps(4) infinite;
+}
+
+@keyframes chiado-mexer {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5%, 3%); }
+  50% { transform: translate(4%, -6%); }
+  75% { transform: translate(-3%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* faixa de "tracking" que desce pela tela */
+#tracking {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  height: 7%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0) 100%);
+  animation: tracking-descer 7s linear infinite;
+}
+
+@keyframes tracking-descer {
+  0% { top: -10%; }
+  60% { top: 110%; }
+  100% { top: 110%; }
+}
+
+/* bordas escurecidas */
+#vinheta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(20,10,40,0.45) 100%);
+}
+
+/* textos da tela do videocassete */
+.vhs-osd {
+  position: absolute;
+  color: white;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(20px, 5vw, 30px);
+  letter-spacing: 2px;
+  text-shadow: 2px 0 var(--vhs-vermelho), -2px 0 var(--vhs-azul), 0 0 6px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+#vhs-play {
+  top: 14px;
+  left: 16px;
+  animation: acorde-piscar 2s steps(2) infinite;
+}
+
+#vhs-data {
+  bottom: 12px;
+  left: 16px;
+}
+
+/* =========================================================
+   BARRA DE TAREFAS E MENU INICIAR
+   ========================================================= */
+
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--altura-barra);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+  z-index: 20;
+}
+
+#start-button {
+  height: 100%;
+  padding: 0 20px;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  font-style: italic;
+  background: linear-gradient(var(--iniciar-cor-1), var(--iniciar-cor-2));
+}
+
+#tray {
+  color: white;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+#start-menu {
+  position: fixed;
+  bottom: var(--altura-barra);
+  left: 0;
+  width: 220px;
+  background: white;
+  border: 2px solid var(--barra-cor-1);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.menu-topo {
+  text-align: center;
+  padding: 12px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+}
+
+.menu-sub {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: #d6dff7;
+}
+
+#start-menu p {
+  padding: 10px 12px;
+}
+
+#start-menu p:hover {
+  background: var(--barra-cor-1);
+  color: white;
+}
+
+/* =========================================================
+   JANELA DAS ESTÉTICAS
+   ========================================================= */
+
+#janela {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  width: 90%;
+  max-width: 360px;
+  background: #ece9d8;
+  border: 3px solid var(--barra-cor-1);
+  border-radius: 8px 8px 0 0;
+  z-index: 10;
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
 }
 
 .botoes {
-display: flex;
-gap: 4px;
+  display: flex;
+  gap: 4px;
 }
 
 #maximizar-janela {
-width: 24px;
-height: 24px;
-color: white;
-background: #3f8cf3;
-border: 1px solid white;
-border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  color: white;
+  background: #3f8cf3;
+  border: 1px solid white;
+  border-radius: 4px;
+}
+
+#fechar-janela {
+  width: 24px;
+  height: 24px;
+  color: white;
+  background: #d9411e;
+  border: 1px solid white;
+  border-radius: 4px;
+}
+
+.conteudo {
+  padding: 12px;
+  max-height: 50vh;
+  overflow-y: auto;
 }
 
 #janela.cheia {
-top: 0;
-left: 0;
-width: 100%;
-max-width: none;
-height: calc(100% - var(--altura-barra));
-border-radius: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100% - var(--altura-barra));
+  border-radius: 0;
 }
 
 #janela.cheia .conteudo {
-max-height: none;
-height: calc(100% - 32px);
+  max-height: none;
+  height: calc(100% - 32px);
+}
+
+#busca-esteticas {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border: 2px inset #aca899;
+}
+
+/* ----- lista ----- */
+#lista-esteticas {
+  list-style: none;
+}
+
+#lista-esteticas li {
+  padding: 8px;
+  border-bottom: 1px solid #aca899;
+  cursor: pointer;
+}
+
+#lista-esteticas li:hover {
+  background: #dfe8fb;
+}
+
+/* faixinha com as cores da estética (aparece na lista normal) */
+.faixa-cores {
+  display: flex;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #d0ccbb;
+}
+
+.faixa-cores span {
+  flex: 1;
+}
+
+/* foto/capa só aparece com a janela maximizada */
+#lista-esteticas img,
+#lista-esteticas .capa {
+  display: none;
+}
+
+#janela.cheia #lista-esteticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+#janela.cheia #lista-esteticas li {
+  border: 2px solid #aca899;
+  background: white;
+  padding: 6px;
+}
+
+#janela.cheia #lista-esteticas img,
+#janela.cheia #lista-esteticas .capa {
+  display: flex;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+/* capa em degradê para estéticas sem foto */
+.capa {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ----- detalhe ----- */
+#voltar-lista {
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+
+#detalhe-nome {
+  margin-bottom: 8px;
+}
+
+#detalhe-imagem {
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+
+#detalhe-capa {
+  width: 100%;
+  height: 150px;
+  margin-bottom: 8px;
+  border: 2px solid #aca899;
+}
+
+#detalhe-texto {
+  line-height: 1.4;
+}
+
+.info {
+  margin-top: 12px;
+}
+
+.info h3 {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  color: white;
+  background: linear-gradient(90deg, var(--barra-cor-1), var(--barra-cor-2));
+}
+
+.info p {
+  line-height: 1.4;
+}
+
+#detalhe-elementos {
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+#detalhe-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bolinha-cor {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #aca899;
 }
