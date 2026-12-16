@@ -1,0 +1,1265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* a página inteira fica "presa" na tela, sem rolar */
+body {
+  position: fixed;
+  inset: 0;
+  font-family: var(--fonte);
+  background: #000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   CENÁRIO
+   ========================================================= */
+
+#desktop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--altura-barra);
+  overflow: hidden;
+  background: var(--fundo-desktop);
+  z-index: 0; /* tudo do cenário fica preso aqui dentro, atrás das janelas */
+}
+
+/* brilho do sol */
+#sol {
+  position: absolute;
+  top: 6%;
+  right: 12%;
+  width: 34vmin;
+  height: 34vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cor-sol) 0%, rgba(255,250,220,0.4) 35%, rgba(255,250,220,0) 70%);
+  animation: sol-pulsar 6s ease-in-out infinite;
+}
+
+@keyframes sol-pulsar {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ----- nuvens com olhos ----- */
+#nuvens {
+  position: absolute;
+  inset: 0;
+}
+
+.nuvem {
+  position: absolute;
+  animation: nuvem-andar linear infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(90, 120, 170, 0.25));
+}
+
+.nuvem svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes nuvem-andar {
+  from { transform: translateX(0); }
+  to { transform: translateX(12vw); }
+}
+
+/* o olho pisca de vez em quando */
+.olho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 6s infinite;
+}
+
+@keyframes piscar {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+/* ----- morros ----- */
+#morros {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 52%;
+}
+
+/* ----- caminho quadriculado ----- */
+#caminho {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vmin;
+  height: 32%;
+}
+
+/* ----- porta ----- */
+#porta {
+  position: absolute;
+  left: 50%;
+  bottom: 31.5%;
+  width: 8vmin;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 10px rgba(255, 240, 180, 0.9));
+}
+
+#porta svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* sombra da porta no chão */
+#porta::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -6%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(30, 60, 20, 0.35);
+  z-index: -1;
+}
+
+/* ----- flores ----- */
+#flores {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flor {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd84a; /* miolo */
+  transform-origin: bottom center;
+  animation: flor-balancar 3s ease-in-out infinite alternate;
+}
+
+@keyframes flor-balancar {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+.capim {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-bottom: 12px solid #3f8f2a;
+  opacity: 0.8;
+}
+
+/* ----- cores dos morros (mudam com dia/noite, ver tema.css) ----- */
+#morros .m1 { stop-color: var(--morro-1); }
+#morros .m2 { stop-color: var(--morro-2); }
+#morros .m3 { stop-color: var(--morro-3); }
+#morros .m4 { stop-color: var(--morro-4); }
+#morros .m5 { stop-color: var(--morro-5); }
+#morros .m6 { stop-color: var(--morro-6); }
+#morros .m7 { stop-color: var(--morro-7); }
+
+/* ----- estrelas ----- */
+#estrelas {
+  position: absolute;
+  inset: 0 0 40% 0;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.estrela {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px white;
+  animation: estrela-piscar ease-in-out infinite alternate;
+}
+
+@keyframes estrela-piscar {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* ----- vaga-lumes ----- */
+#vaga-lumes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.vaga-lume {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff7a0;
+  box-shadow: 0 0 8px 3px rgba(255, 240, 120, 0.8);
+  animation: vaga-lume-voar ease-in-out infinite alternate;
+}
+
+@keyframes vaga-lume-voar {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translate(30px, -25px); opacity: 0.3; }
+}
+
+/* ----- PÔR DO SOL ----- */
+body.cena-tarde #sol {
+  top: 30%;
+  right: 20%;
+}
+
+body.cena-tarde .nuvem {
+  filter: drop-shadow(0 6px 10px rgba(120, 60, 80, 0.3)) sepia(0.35) saturate(1.6) hue-rotate(-15deg);
+}
+
+body.cena-tarde #caminho,
+body.cena-tarde #flores {
+  filter: brightness(0.85) sepia(0.25);
+}
+
+/* ----- NOITE ----- */
+body.cena-noite #estrelas,
+body.cena-noite #vaga-lumes {
+  opacity: 1;
+}
+
+/* o sol vira lua */
+body.cena-noite #sol {
+  top: 8%;
+  right: 14%;
+  width: 16vmin;
+  height: 16vmin;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(180, 185, 210, 0.7) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 65%, rgba(180, 185, 210, 0.6) 0 7%, transparent 8%),
+    radial-gradient(circle at 60% 30%, rgba(180, 185, 210, 0.5) 0 5%, transparent 6%),
+    radial-gradient(circle, #f4f6ff 0 60%, #dfe4ff 70%, rgba(220, 225, 255, 0) 71%);
+  box-shadow: 0 0 40px 12px rgba(200, 210, 255, 0.45);
+  animation: none;
+}
+
+body.cena-noite .nuvem {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4)) brightness(0.55) saturate(0.7);
+}
+
+body.cena-noite #caminho {
+  filter: brightness(0.45);
+}
+
+body.cena-noite #flores {
+  filter: brightness(0.5);
+}
+
+/* a porta brilha mais no escuro */
+body.cena-noite #porta {
+  filter: drop-shadow(0 0 14px rgba(255, 235, 160, 1)) drop-shadow(0 0 40px rgba(255, 220, 120, 0.8));
+}
+
+body.cena-noite #porta::after {
+  background: radial-gradient(ellipse, rgba(255, 230, 150, 0.6), rgba(255, 230, 150, 0));
+}
+
+body.cena-noite #texto-sonho {
+  color: #ff5a6e;
+  text-shadow: 0 0 8px rgba(255, 90, 110, 0.8);
+}
+
+/* ----- ícones da área de trabalho ----- */
+#icones {
+  position: absolute;
+  top: 56px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icone {
+  width: 78px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+
+.icone svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.icone span {
+  padding: 1px 3px;
+  color: white;
+  font-family: var(--fonte);
+  font-size: 12px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* selecionado (igual ao XP: fundo azul no nome) */
+.icone.selecionado span,
+.icone:active span {
+  background: #316ac5;
+  text-shadow: none;
+}
+
+.icone.selecionado svg {
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35)) brightness(0.8) sepia(0.4) hue-rotate(180deg);
+}
+
+/* ----- título VHS ----- */
+#titulo-site {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+#logo {
+  position: relative;
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(56px, 17vw, 150px);
+  letter-spacing: 2px;
+  line-height: 1;
+  animation: fita-tremer 5s infinite;
+}
+
+/* o texto principal, com degradê e brilho */
+#logo span {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background: linear-gradient(180deg, var(--titulo-cor-1) 20%, var(--titulo-cor-2) 60%, var(--titulo-cor-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0 rgba(90, 50, 140, 0.45)) drop-shadow(0 0 10px rgba(255, 200, 240, 0.9)) drop-shadow(0 0 28px rgba(150, 190, 255, 0.8));
+}
+
+/* cópias vermelha e azul atrás, deslocadas (efeito de cor separada do VHS) */
+#logo::before,
+#logo::after {
+  content: attr(data-texto);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+#logo::before {
+  color: var(--vhs-vermelho);
+  transform: translateX(-4px);
+  animation: glitch-1 4s infinite steps(1);
+}
+
+#logo::after {
+  color: var(--vhs-azul);
+  transform: translateX(4px);
+  animation: glitch-2 4s infinite steps(1);
+}
+
+@keyframes fita-tremer {
+  0%, 88%, 100% { transform: translate(0, 0) skewX(0); }
+  89% { transform: translate(-3px, 1px) skewX(-4deg); }
+  90% { transform: translate(4px, -1px) skewX(3deg); }
+  91% { transform: translate(0, 0) skewX(0); }
+}
+
+@keyframes glitch-1 {
+  0%, 85%, 100% { transform: translateX(-4px); clip-path: inset(0 0 0 0); }
+  87% { transform: translateX(-12px); clip-path: inset(20% 0 55% 0); }
+  90% { transform: translateX(8px); clip-path: inset(60% 0 10% 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 85%, 100% { transform: translateX(4px); clip-path: inset(0 0 0 0); }
+  87% { transform: translateX(12px); clip-path: inset(50% 0 20% 0); }
+  90% { transform: translateX(-8px); clip-path: inset(10% 0 70% 0); }
+}
+
+#texto-sonho {
+  margin-top: 6px;
+  color: #b3261e;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(18px, 4.5vw, 28px);
+  letter-spacing: 10px;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: acorde-piscar 3.5s ease-in-out infinite;
+}
+
+@keyframes acorde-piscar {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+/* ----- efeitos de VHS por cima de tudo do cenário ----- */
+
+/* linhas de TV antiga */
+#desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+}
+
+/* chiado (granulado) */
+#chiado {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: chiado-mexer 0.5s steps(4) infinite;
+}
+
+@keyframes chiado-mexer {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5%, 3%); }
+  50% { transform: translate(4%, -6%); }
+  75% { transform: translate(-3%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* faixa de "tracking" que desce pela tela */
+#tracking {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  height: 7%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0) 100%);
+  animation: tracking-descer 7s linear infinite;
+}
+
+@keyframes tracking-descer {
+  0% { top: -10%; }
+  60% { top: 110%; }
+  100% { top: 110%; }
+}
+
+/* bordas escurecidas */
+#vinheta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(20,10,40,0.45) 100%);
+}
+
+/* textos da tela do videocassete */
+.vhs-osd {
+  position: absolute;
+  color: white;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(20px, 5vw, 30px);
+  letter-spacing: 2px;
+  text-shadow: 2px 0 var(--vhs-vermelho), -2px 0 var(--vhs-azul), 0 0 6px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+#vhs-play {
+  top: 14px;
+  left: 16px;
+  animation: acorde-piscar 2s steps(2) infinite;
+}
+
+#vhs-data {
+  bottom: 12px;
+  left: 16px;
+}
+
+/* efeito VHS desligado nas Configurações */
+body.sem-vhs #desktop::after,
+body.sem-vhs #chiado,
+body.sem-vhs #tracking {
+  display: none;
+}
+
+/* =========================================================
+   BARRA DE TAREFAS
+   ========================================================= */
+
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--altura-barra);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+  z-index: 5000; /* sempre na frente das janelas */
+}
+
+#start-button {
+  flex-shrink: 0;
+  height: 100%;
+  padding: 0 16px;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  font-style: italic;
+  background: linear-gradient(var(--iniciar-cor-1), var(--iniciar-cor-2));
+}
+
+/* ----- player de música ----- */
+#player {
+  flex: 1;
+  min-width: 0; /* deixa o nome da música encolher no celular */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.botao-player {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: linear-gradient(#6fa8ff, #2a62d6);
+}
+
+.botao-player svg {
+  width: 12px;
+  height: 12px;
+  fill: white;
+}
+
+.botao-player:active {
+  background: linear-gradient(#2a62d6, #6fa8ff);
+}
+
+/* visor com o nome da música rolando */
+#nome-musica {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin-left: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 1px solid #0b3aa8;
+  border-radius: 3px;
+  background: #0d2257;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#nome-musica-texto {
+  display: inline-block;
+  padding-left: 100%;
+  line-height: 22px;
+  color: #9ff0ff;
+  font-family: var(--fonte-vhs);
+  font-size: 17px;
+  letter-spacing: 1px;
+  animation: letreiro 12s linear infinite;
+}
+
+@keyframes letreiro {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ----- área do relógio (tray) ----- */
+#tray {
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  color: white;
+  font-size: 13px;
+  border-left: 1px solid #1a4cc0;
+  background: linear-gradient(#1290e8, #0f6cd6);
+  box-shadow: inset 1px 0 0 #5cb6ff;
+}
+
+#relogio-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+#versao {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+#botao-volume {
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  border: none;
+  background: none;
+}
+
+#botao-volume svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ----- painel de volume (estilo XP) ----- */
+#painel-volume {
+  position: fixed;
+  right: 6px;
+  bottom: calc(var(--altura-barra) + 4px);
+  width: 90px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  background: #ece9d8;
+  border: 1px solid #7a7a7a;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35);
+  z-index: 5001;
+}
+
+.volume-titulo {
+  font-weight: bold;
+}
+
+/* barra de volume em pé */
+#volume {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 120px;
+  accent-color: var(--barra-cor-1);
+}
+
+.volume-mudo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ----- menu iniciar ----- */
+#start-menu {
+  position: fixed;
+  bottom: var(--altura-barra);
+  left: 0;
+  width: 220px;
+  background: white;
+  border: 2px solid var(--barra-cor-1);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  z-index: 5001;
+}
+
+.menu-topo {
+  text-align: center;
+  padding: 12px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+}
+
+.menu-sub {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: #d6dff7;
+}
+
+#start-menu p {
+  padding: 10px 12px;
+}
+
+#start-menu p:hover {
+  background: var(--barra-cor-1);
+  color: white;
+}
+
+/* =========================================================
+   JANELAS (vale pra todas: estéticas, configurações, mensagens)
+   ========================================================= */
+
+.janela-xp {
+  position: fixed;
+  background: #ece9d8;
+  border: 3px solid var(--barra-cor-1);
+  border-radius: 8px 8px 0 0;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(var(--barra-cor-2), var(--barra-cor-1));
+  cursor: move;
+  touch-action: none; /* no celular, arrastar não rola a página */
+  user-select: none;
+}
+
+.botoes {
+  display: flex;
+  gap: 4px;
+}
+
+#maximizar-janela {
+  width: 24px;
+  height: 24px;
+  color: white;
+  background: #3f8cf3;
+  border: 1px solid white;
+  border-radius: 4px;
+}
+
+#fechar-janela,
+.botao-fechar {
+  width: 24px;
+  height: 24px;
+  color: white;
+  background: #d9411e;
+  border: 1px solid white;
+  border-radius: 4px;
+}
+
+.conteudo {
+  padding: 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+/* botão cinza clássico */
+.botao-xp {
+  min-width: 70px;
+  padding: 4px 12px;
+  font-family: var(--fonte);
+  font-size: 13px;
+  background: linear-gradient(#ffffff, #e3e0d0);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+}
+
+.botao-xp:active {
+  background: linear-gradient(#e3e0d0, #ffffff);
+}
+
+.linha-botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ----- janela das estéticas ----- */
+#janela {
+  top: 80px;
+  left: 20px;
+  width: 90%;
+  max-width: 360px;
+}
+
+#janela.cheia {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100%;
+  max-width: none;
+  height: calc(100% - var(--altura-barra));
+  border-radius: 0;
+}
+
+#janela.cheia .titulo {
+  cursor: default;
+}
+
+#janela.cheia .conteudo {
+  max-height: none;
+  height: calc(100% - 32px);
+}
+
+/* ----- janela de configurações ----- */
+#janela-config {
+  top: 110px;
+  left: 40px;
+  width: 85%;
+  max-width: 320px;
+}
+
+#janela-config fieldset {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid #c0bcae;
+  border-radius: 4px;
+}
+
+#janela-config legend {
+  padding: 0 4px;
+  color: #0046d5;
+  font-size: 13px;
+}
+
+#janela-config label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.config-aviso {
+  color: #777;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ----- barra de ferramentas das janelas ----- */
+.barra-ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid #c0bcae;
+  background: #f4f2e8;
+}
+
+#contagem-lixeira {
+  color: #666;
+}
+
+/* ----- lixeira ----- */
+#janela-lixeira {
+  top: 90px;
+  left: 30px;
+  width: 88%;
+  max-width: 340px;
+}
+
+#lista-lixeira {
+  list-style: none;
+  background: white;
+  border: 1px solid #7f9db9;
+}
+
+#lista-lixeira li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-bottom: 1px dotted #d6d3c4;
+  cursor: pointer;
+}
+
+#lista-lixeira li:hover {
+  background: #316ac5;
+  color: white;
+}
+
+#lista-lixeira li small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.arquivo-icone {
+  flex-shrink: 0;
+  width: 22px;
+  height: 26px;
+}
+
+/* ----- bloco de notas ----- */
+#janela-notas {
+  top: 70px;
+  left: 16px;
+  width: 92%;
+  max-width: 380px;
+}
+
+#arquivo-notas {
+  font-size: 12px;
+}
+
+#texto-notas {
+  display: block;
+  width: 100%;
+  height: 45vh;
+  padding: 6px;
+  border: none;
+  border-top: 1px solid #c0bcae;
+  resize: none;
+  outline: none;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  background: white;
+}
+
+#status-notas {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #555;
+  border-top: 1px solid #c0bcae;
+}
+
+#janela-config select {
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+/* =========================================================
+   BARRA CLÁSSICA (estilo Windows 95)
+   ========================================================= */
+
+body.barra-classica #taskbar {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  box-shadow: inset 0 1px 0 #dfdfdf;
+  gap: 4px;
+  padding: 0 3px;
+}
+
+/* botão com "relevo" de Windows antigo */
+body.barra-classica #start-button {
+  height: 30px;
+  padding: 0 8px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: black;
+  font-size: 15px;
+  font-style: normal;
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+/* bandeirinha do Windows antes do "Iniciar" */
+body.barra-classica #start-button::before {
+  content: "";
+  width: 16px;
+  height: 14px;
+  background:
+    linear-gradient(#ff0000, #ff0000) 0 0 / 7px 6px no-repeat,
+    linear-gradient(#00a000, #00a000) 8px 0 / 7px 6px no-repeat,
+    linear-gradient(#0000ff, #0000ff) 0 7px / 7px 6px no-repeat,
+    linear-gradient(#ffd800, #ffd800) 8px 7px / 7px 6px no-repeat;
+  transform: skewY(-6deg);
+}
+
+body.barra-classica #start-button:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+
+body.barra-classica .botao-player {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+}
+
+body.barra-classica .botao-player svg {
+  fill: black;
+}
+
+body.barra-classica .botao-player:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+body.barra-classica #nome-musica {
+  border-radius: 0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #000000;
+  box-shadow: none;
+}
+
+body.barra-classica #nome-musica-texto {
+  color: #00ff66;
+}
+
+/* área do relógio "afundada" */
+body.barra-classica #tray {
+  height: 30px;
+  color: black;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: none;
+}
+
+body.barra-classica #botao-volume path {
+  fill: black;
+  stroke: black;
+}
+
+body.barra-classica #botao-volume #ondas-som {
+  fill: none;
+}
+
+/* menu iniciar cinza com a faixa lateral */
+body.barra-classica #start-menu {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  padding-left: 28px;
+}
+
+body.barra-classica #start-menu::before {
+  content: "indream 95";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  padding-bottom: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #c0c0c0;
+  font-weight: bold;
+  font-size: 16px;
+  background: linear-gradient(0deg, #000080, #1084d0);
+}
+
+body.barra-classica .menu-topo,
+body.barra-classica .menu-sub {
+  display: none;
+}
+
+body.barra-classica #start-menu p:hover {
+  background: #000080;
+}
+
+body.barra-classica #painel-volume {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: none;
+}
+
+/* ----- mensagens do sonho ----- */
+.janela-msg {
+  width: 270px;
+  max-width: 90vw;
+}
+
+.janela-msg .titulo {
+  font-size: 13px;
+}
+
+.msg-corpo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 12px 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.msg-corpo .linha-botoes {
+  margin-top: 0;
+  padding-bottom: 10px;
+}
+
+.msg-icone {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.janela-msg .linha-botoes {
+  padding-bottom: 10px;
+}
+
+/* aparece com uma tremidinha */
+.janela-msg {
+  animation: msg-aparecer 0.35s ease-out;
+}
+
+@keyframes msg-aparecer {
+  0% { opacity: 0; transform: scale(0.9) translateX(-6px); }
+  50% { opacity: 1; transform: scale(1.02) translateX(4px); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+#busca-esteticas {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border: 2px inset #aca899;
+}
+
+/* ----- lista ----- */
+#lista-esteticas {
+  list-style: none;
+}
+
+#lista-esteticas li {
+  padding: 8px;
+  border-bottom: 1px solid #aca899;
+  cursor: pointer;
+}
+
+#lista-esteticas li:hover {
+  background: #dfe8fb;
+}
+
+/* faixinha com as cores da estética (aparece na lista normal) */
+.faixa-cores {
+  display: flex;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #d0ccbb;
+}
+
+.faixa-cores span {
+  flex: 1;
+}
+
+/* foto/capa só aparece com a janela maximizada */
+#lista-esteticas img,
+#lista-esteticas .capa {
+  display: none;
+}
+
+#janela.cheia #lista-esteticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+#janela.cheia #lista-esteticas li {
+  border: 2px solid #aca899;
+  background: white;
+  padding: 6px;
+}
+
+#janela.cheia #lista-esteticas img,
+#janela.cheia #lista-esteticas .capa {
+  display: flex;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+/* capa em degradê para estéticas sem foto */
+.capa {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ----- detalhe ----- */
+#voltar-lista {
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+
+#detalhe-nome {
+  margin-bottom: 8px;
+}
+
+#detalhe-imagem {
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+
+#detalhe-capa {
+  width: 100%;
+  height: 150px;
+  margin-bottom: 8px;
+  border: 2px solid #aca899;
+}
+
+#detalhe-texto {
+  line-height: 1.4;
+}
+
+.info {
+  margin-top: 12px;
+}
+
+.info h3 {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  color: white;
+  background: linear-gradient(90deg, var(--barra-cor-1), var(--barra-cor-2));
+}
+
+.info p {
+  line-height: 1.4;
+}
+
+#detalhe-elementos {
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+#detalhe-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bolinha-cor {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #aca899;
+}
