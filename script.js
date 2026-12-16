@@ -1,4 +1,13 @@
 /* =========================================================
+   VERSÃO DO SITE
+   Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
+   ========================================================= */
+
+var VERSAO = "0.14";
+document.getElementById("versao").textContent = "v" + VERSAO;
+
+
+/* =========================================================
    PEGANDO OS ELEMENTOS DA PÁGINA
    ========================================================= */
 
@@ -32,6 +41,9 @@ var okConfig = document.getElementById("ok-config");
 var cfgVhs = document.getElementById("cfg-vhs");
 var cfgOlhos = document.getElementById("cfg-olhos");
 var cfgMensagens = document.getElementById("cfg-mensagens");
+var cfgCena = document.getElementById("cfg-cena");
+var cfgBarraXp = document.getElementById("cfg-barra-xp");
+var cfgBarraClassica = document.getElementById("cfg-barra-classica");
 
 
 /* =========================================================
@@ -45,7 +57,9 @@ var config = {
   olhos: true,
   mensagens: true,
   volume: 60,
-  mudo: false
+  mudo: false,
+  cena: "auto",     // "auto", "dia", "tarde" ou "noite"
+  barra: "xp"       // "xp" ou "classica"
 };
 
 function carregarConfig() {
@@ -135,6 +149,8 @@ function tornarArrastavel(jan) {
 
 tornarArrastavel(janela);
 tornarArrastavel(janelaConfig);
+tornarArrastavel(document.getElementById("janela-lixeira"));
+tornarArrastavel(document.getElementById("janela-notas"));
 
 
 /* =========================================================
@@ -172,11 +188,45 @@ function aplicarConfig() {
     document.body.classList.add("sem-vhs");
   }
 
+  // barra de tarefas XP ou clássica
+  if (config.barra === "classica") {
+    document.body.classList.add("barra-classica");
+  } else {
+    document.body.classList.remove("barra-classica");
+  }
+
+  // dia, pôr do sol ou noite
+  aplicarCena();
+
   // marca as caixinhas de acordo com o que tá salvo
   cfgVhs.checked = config.vhs;
   cfgOlhos.checked = config.olhos;
   cfgMensagens.checked = config.mensagens;
+  cfgCena.value = config.cena;
+  cfgBarraXp.checked = (config.barra === "xp");
+  cfgBarraClassica.checked = (config.barra === "classica");
 }
+
+// descobre qual cena mostrar
+function cenaDeAgora() {
+  if (config.cena !== "auto") {
+    return config.cena;
+  }
+  // automático: segue o relógio
+  var hora = new Date().getHours();
+  if (hora >= 6 && hora < 17) return "dia";
+  if (hora >= 17 && hora < 19) return "tarde";
+  return "noite";
+}
+
+function aplicarCena() {
+  var cena = cenaDeAgora();
+  document.body.classList.remove("cena-dia", "cena-tarde", "cena-noite");
+  document.body.classList.add("cena-" + cena);
+}
+
+// no automático, confere a cada minuto se já virou noite/dia
+setInterval(aplicarCena, 60000);
 
 abrirConfig.onclick = function() {
   janelaConfig.classList.remove("hidden");
@@ -214,6 +264,24 @@ cfgOlhos.onchange = function() {
 cfgMensagens.onchange = function() {
   config.mensagens = cfgMensagens.checked;
   salvarConfig();
+};
+
+cfgCena.onchange = function() {
+  config.cena = cfgCena.value;
+  salvarConfig();
+  aplicarConfig();
+};
+
+cfgBarraXp.onchange = function() {
+  config.barra = "xp";
+  salvarConfig();
+  aplicarConfig();
+};
+
+cfgBarraClassica.onchange = function() {
+  config.barra = "classica";
+  salvarConfig();
+  aplicarConfig();
 };
 
 aplicarConfig();
@@ -950,40 +1018,40 @@ var iconeAviso =
     "<circle cx='16' cy='24' r='1.8' fill='#222'/>" +
   "</svg>";
 
-function mostrarMensagemSonho() {
-  var abertas = document.querySelectorAll(".janela-msg").length;
-  if (abertas >= MAX_MENSAGENS_ABERTAS) return;
-
+// cria uma janelinha de mensagem (usada pelo sonho e pela lixeira)
+function mostrarMensagem(titulo, texto, botoes, icone) {
   var jan = document.createElement("div");
   jan.className = "janela-xp janela-msg";
 
   // monta os botões
-  var botoes = sortear(botoesSonho);
   var htmlBotoes = "";
   for (var i = 0; i < botoes.length; i++) {
-    htmlBotoes += "<button class='botao-xp'>" + botoes[i] + "</button>";
+    htmlBotoes += "<button class='botao-xp'></button>";
   }
-
-  var icone = Math.random() < 0.5 ? iconeInfo : iconeAviso;
 
   jan.innerHTML =
     "<div class='titulo'>" +
-      "<span>" + sortear(titulosSonho) + "</span>" +
+      "<span></span>" +
       "<div class='botoes'><button class='botao-fechar'>X</button></div>" +
     "</div>" +
     "<div class='msg-corpo'>" + icone + "<p></p></div>" +
     "<div class='linha-botoes'>" + htmlBotoes + "</div>";
 
-  // o texto entra com textContent (jeito seguro de colocar texto)
-  jan.querySelector(".msg-corpo p").textContent = sortear(mensagensSonho);
+  // os textos entram com textContent (jeito seguro de colocar texto)
+  jan.querySelector(".titulo span").textContent = titulo;
+  jan.querySelector(".msg-corpo p").textContent = texto;
+  var botoesCriados = jan.querySelectorAll(".linha-botoes button");
+  for (var j = 0; j < botoes.length; j++) {
+    botoesCriados[j].textContent = botoes[j];
+  }
 
   document.body.appendChild(jan);
 
   // posição aleatória, sem sair da tela
   var largura = jan.offsetWidth;
   var altura = jan.offsetHeight;
-  var maxX = Math.max(0, window.innerWidth - largura - 10);
-  var maxY = Math.max(0, window.innerHeight - 40 - altura - 10);
+  var maxX = Math.max(10, window.innerWidth - largura - 10);
+  var maxY = Math.max(10, window.innerHeight - 40 - altura - 10);
   jan.style.left = (10 + Math.random() * (maxX - 10)) + "px";
   jan.style.top = (10 + Math.random() * (maxY - 10)) + "px";
 
@@ -1001,6 +1069,14 @@ function mostrarMensagemSonho() {
   tocarPlim();
 }
 
+function mostrarMensagemSonho() {
+  var abertas = document.querySelectorAll(".janela-msg").length;
+  if (abertas >= MAX_MENSAGENS_ABERTAS) return;
+
+  var icone = Math.random() < 0.5 ? iconeInfo : iconeAviso;
+  mostrarMensagem(sortear(titulosSonho), sortear(mensagensSonho), sortear(botoesSonho), icone);
+}
+
 function agendarProximaMensagem(segundos) {
   setTimeout(function() {
     if (config.mensagens) {
@@ -1012,3 +1088,223 @@ function agendarProximaMensagem(segundos) {
 }
 
 agendarProximaMensagem(MENSAGEM_PRIMEIRA_SEG);
+
+
+/* =========================================================
+   CENÁRIO: ESTRELAS E VAGA-LUMES (aparecem de noite)
+   ========================================================= */
+
+var areaEstrelas = document.getElementById("estrelas");
+for (let i = 0; i < 60; i++) {
+  let estrela = document.createElement("div");
+  let tamanho = 1 + Math.random() * 2;
+  estrela.className = "estrela";
+  estrela.style.left = Math.random() * 100 + "%";
+  estrela.style.top = Math.random() * 100 + "%";
+  estrela.style.width = tamanho + "px";
+  estrela.style.height = tamanho + "px";
+  estrela.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+  estrela.style.animationDelay = (-Math.random() * 3) + "s";
+  areaEstrelas.appendChild(estrela);
+}
+
+var areaVagaLumes = document.getElementById("vaga-lumes");
+for (let i = 0; i < 14; i++) {
+  let vagaLume = document.createElement("div");
+  vagaLume.className = "vaga-lume";
+  vagaLume.style.left = Math.random() * 95 + "%";
+  vagaLume.style.top = (62 + Math.random() * 32) + "%";
+  vagaLume.style.animationDuration = (3 + Math.random() * 4) + "s";
+  vagaLume.style.animationDelay = (-Math.random() * 5) + "s";
+  areaVagaLumes.appendChild(vagaLume);
+}
+
+
+/* =========================================================
+   ÍCONES DA ÁREA DE TRABALHO
+   ========================================================= */
+
+var iconeLixeira = document.getElementById("icone-lixeira");
+var iconeNotas = document.getElementById("icone-notas");
+var janelaLixeira = document.getElementById("janela-lixeira");
+var janelaNotas = document.getElementById("janela-notas");
+
+function abrirJanela(jan) {
+  jan.classList.remove("hidden");
+  trazerPraFrente(jan);
+}
+
+// marca o ícone tocado (fica azul igual no XP) e abre a janela
+function clicarIcone(icone, jan) {
+  var todos = document.querySelectorAll(".icone");
+  for (var i = 0; i < todos.length; i++) {
+    todos[i].classList.remove("selecionado");
+  }
+  icone.classList.add("selecionado");
+  abrirJanela(jan);
+}
+
+iconeLixeira.onclick = function() {
+  clicarIcone(iconeLixeira, janelaLixeira);
+};
+
+iconeNotas.onclick = function() {
+  clicarIcone(iconeNotas, janelaNotas);
+};
+
+document.getElementById("fechar-lixeira").onclick = function() {
+  janelaLixeira.classList.add("hidden");
+};
+
+document.getElementById("fechar-notas").onclick = function() {
+  janelaNotas.classList.add("hidden");
+};
+
+
+/* =========================================================
+   LIXEIRA
+   Pra adicionar um arquivo, copia uma linha { ... } e muda.
+   ========================================================= */
+
+var arquivosLixeira = [
+  { nome: "infancia.jpg", data: "12/03/2006", msg: "não foi possível abrir. o arquivo está corrompido... ou você que não lembra direito." },
+  { nome: "som_do_recreio.wav", data: "05/09/2004", msg: "tocando... você ouve crianças rindo longe. o arquivo tem 0 segundos." },
+  { nome: "sonho_de_terca.txt", data: "??/??/????", msg: "\"eu estava num shopping vazio e a música não parava.\"" },
+  { nome: "porta_2.exe", data: "31/12/1999", msg: "essa porta não está pronta ainda. volte mais tarde." },
+  { nome: "eu_de_2009.png", data: "18/07/2009", msg: "a imagem abriu, mas a pessoa na foto não é você. ou é?" },
+  { nome: "piscina.mp4", data: "01/01/2001", msg: "o vídeo mostra uma piscina coberta. ninguém entra. dura 3 horas." },
+  { nome: "nao_abrir.txt", data: "hoje", msg: "você abriu." },
+  { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "a senha é o nome do seu primeiro bichinho de pelúcia." }
+];
+
+var listaLixeira = document.getElementById("lista-lixeira");
+var contagemLixeira = document.getElementById("contagem-lixeira");
+
+var iconeArquivo =
+  "<svg class='arquivo-icone' viewBox='0 0 22 26'>" +
+    "<path d='M2 1 H14 L20 7 V25 H2 Z' fill='#ffffff' stroke='#7a7a7a'/>" +
+    "<path d='M14 1 V7 H20' fill='#e6e6e6' stroke='#7a7a7a'/>" +
+    "<path d='M5 12 h11 M5 15 h11 M5 18 h8' stroke='#9cb8e0'/>" +
+  "</svg>";
+
+function mostrarLixeira() {
+  listaLixeira.innerHTML = "";
+  for (let i = 0; i < arquivosLixeira.length; i++) {
+    let arquivo = arquivosLixeira[i];
+    let item = document.createElement("li");
+    item.innerHTML = iconeArquivo + "<div><b></b><small></small></div>";
+    item.querySelector("b").textContent = arquivo.nome;
+    item.querySelector("small").textContent = "excluído em " + arquivo.data;
+    item.onclick = function() {
+      mostrarMensagem(arquivo.nome, arquivo.msg, ["OK"], iconeAviso);
+    };
+    listaLixeira.appendChild(item);
+  }
+  contagemLixeira.textContent = arquivosLixeira.length + " itens";
+}
+
+mostrarLixeira();
+
+// "esvaziar"... mas as lembranças voltam
+document.getElementById("esvaziar-lixeira").onclick = function() {
+  listaLixeira.innerHTML = "";
+  contagemLixeira.textContent = "0 itens";
+  setTimeout(function() {
+    mostrarLixeira();
+    mostrarMensagem("Lixeira", "não dá pra apagar lembranças. elas sempre voltam.", ["tudo bem"], iconeInfo);
+  }, 2500);
+};
+
+
+/* =========================================================
+   BLOCO DE NOTAS
+   O "meus_sonhos.txt" a pessoa pode escrever e fica salvo.
+   Os outros são só pra ler.
+   ========================================================= */
+
+var arquivosNotas = [
+  {
+    nome: "meus_sonhos.txt",
+    editavel: true,
+    texto: "escreva aqui os seus sonhos...\n\n"
+  },
+  {
+    nome: "lembrete.txt",
+    editavel: false,
+    texto: "lembrete:\n\n- regar as flores do campo\n- não contar as nuvens (elas não gostam)\n- fechar a porta quando sair\n- acordar\n\n(o último item está riscado faz muito tempo)"
+  },
+  {
+    nome: "para_quem_achar.txt",
+    editavel: false,
+    texto: "se você está lendo isso, você também chegou aqui.\n\no caminho quadriculado sempre leva pra mesma porta.\nnão sei o que tem do outro lado.\nquando eu chego perto, eu acordo.\n\nse você descobrir, escreve no meus_sonhos.txt\nque eu leio depois."
+  },
+  {
+    nome: "log_do_sistema.txt",
+    editavel: false,
+    texto: "[00:00] sistema iniciado\n[00:00] carregando céu... ok\n[00:01] carregando nuvens... ok (elas abriram os olhos)\n[00:01] carregando lembranças... 37% \n[00:02] erro: lembrança 'aniversario_8_anos' não encontrada\n[03:33] alguém entrou\n[03:33] alguém entrou\n[03:33] alguém entrou"
+  }
+];
+
+var seletorNotas = document.getElementById("arquivo-notas");
+var textoNotas = document.getElementById("texto-notas");
+var tituloNotas = document.getElementById("titulo-notas");
+var statusNotas = document.getElementById("status-notas");
+
+// carrega o que a pessoa já escreveu antes
+try {
+  var sonhosSalvos = localStorage.getItem("indream-meus-sonhos");
+  if (sonhosSalvos !== null) {
+    arquivosNotas[0].texto = sonhosSalvos;
+  }
+} catch (erro) {}
+
+for (let i = 0; i < arquivosNotas.length; i++) {
+  let opcao = document.createElement("option");
+  opcao.value = i;
+  opcao.textContent = arquivosNotas[i].nome;
+  seletorNotas.appendChild(opcao);
+}
+
+function abrirNota(indice) {
+  var nota = arquivosNotas[indice];
+  textoNotas.value = nota.texto;
+  textoNotas.readOnly = !nota.editavel;
+  tituloNotas.textContent = nota.nome + " - Bloco de notas";
+  statusNotas.textContent = nota.editavel ? "você pode escrever aqui (salva sozinho)" : "somente leitura";
+}
+
+seletorNotas.onchange = function() {
+  abrirNota(Number(seletorNotas.value));
+};
+
+// salva enquanto a pessoa digita
+textoNotas.oninput = function() {
+  var nota = arquivosNotas[Number(seletorNotas.value)];
+  if (!nota.editavel) return;
+  nota.texto = textoNotas.value;
+  try {
+    localStorage.setItem("indream-meus-sonhos", nota.texto);
+    statusNotas.textContent = "salvo ✓";
+  } catch (erro) {
+    statusNotas.textContent = "não deu pra salvar neste navegador";
+  }
+};
+
+abrirNota(0);
+
+// tocar no cenário tira a seleção dos ícones
+document.getElementById("desktop").addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".icone")) {
+    var todos = document.querySelectorAll(".icone");
+    for (var i = 0; i < todos.length; i++) {
+      todos[i].classList.remove("selecionado");
+    }
+  }
+});
+
+// o cenário nunca pode "rolar" (às vezes o navegador tenta sozinho)
+var cenario = document.getElementById("desktop");
+cenario.addEventListener("scroll", function() {
+  cenario.scrollTop = 0;
+  cenario.scrollLeft = 0;
+});

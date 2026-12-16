@@ -4,10 +4,17 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: var(--fonte);
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
+}
+
+/* a página inteira fica "presa" na tela, sem rolar */
+body {
+  position: fixed;
+  inset: 0;
+  font-family: var(--fonte);
   background: #000;
 }
 
@@ -20,7 +27,7 @@ body {
    ========================================================= */
 
 #desktop {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -159,6 +166,172 @@ body {
   border-right: 3px solid transparent;
   border-bottom: 12px solid #3f8f2a;
   opacity: 0.8;
+}
+
+/* ----- cores dos morros (mudam com dia/noite, ver tema.css) ----- */
+#morros .m1 { stop-color: var(--morro-1); }
+#morros .m2 { stop-color: var(--morro-2); }
+#morros .m3 { stop-color: var(--morro-3); }
+#morros .m4 { stop-color: var(--morro-4); }
+#morros .m5 { stop-color: var(--morro-5); }
+#morros .m6 { stop-color: var(--morro-6); }
+#morros .m7 { stop-color: var(--morro-7); }
+
+/* ----- estrelas ----- */
+#estrelas {
+  position: absolute;
+  inset: 0 0 40% 0;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.estrela {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px white;
+  animation: estrela-piscar ease-in-out infinite alternate;
+}
+
+@keyframes estrela-piscar {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* ----- vaga-lumes ----- */
+#vaga-lumes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.vaga-lume {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff7a0;
+  box-shadow: 0 0 8px 3px rgba(255, 240, 120, 0.8);
+  animation: vaga-lume-voar ease-in-out infinite alternate;
+}
+
+@keyframes vaga-lume-voar {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translate(30px, -25px); opacity: 0.3; }
+}
+
+/* ----- PÔR DO SOL ----- */
+body.cena-tarde #sol {
+  top: 30%;
+  right: 20%;
+}
+
+body.cena-tarde .nuvem {
+  filter: drop-shadow(0 6px 10px rgba(120, 60, 80, 0.3)) sepia(0.35) saturate(1.6) hue-rotate(-15deg);
+}
+
+body.cena-tarde #caminho,
+body.cena-tarde #flores {
+  filter: brightness(0.85) sepia(0.25);
+}
+
+/* ----- NOITE ----- */
+body.cena-noite #estrelas,
+body.cena-noite #vaga-lumes {
+  opacity: 1;
+}
+
+/* o sol vira lua */
+body.cena-noite #sol {
+  top: 8%;
+  right: 14%;
+  width: 16vmin;
+  height: 16vmin;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(180, 185, 210, 0.7) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 65%, rgba(180, 185, 210, 0.6) 0 7%, transparent 8%),
+    radial-gradient(circle at 60% 30%, rgba(180, 185, 210, 0.5) 0 5%, transparent 6%),
+    radial-gradient(circle, #f4f6ff 0 60%, #dfe4ff 70%, rgba(220, 225, 255, 0) 71%);
+  box-shadow: 0 0 40px 12px rgba(200, 210, 255, 0.45);
+  animation: none;
+}
+
+body.cena-noite .nuvem {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4)) brightness(0.55) saturate(0.7);
+}
+
+body.cena-noite #caminho {
+  filter: brightness(0.45);
+}
+
+body.cena-noite #flores {
+  filter: brightness(0.5);
+}
+
+/* a porta brilha mais no escuro */
+body.cena-noite #porta {
+  filter: drop-shadow(0 0 14px rgba(255, 235, 160, 1)) drop-shadow(0 0 40px rgba(255, 220, 120, 0.8));
+}
+
+body.cena-noite #porta::after {
+  background: radial-gradient(ellipse, rgba(255, 230, 150, 0.6), rgba(255, 230, 150, 0));
+}
+
+body.cena-noite #texto-sonho {
+  color: #ff5a6e;
+  text-shadow: 0 0 8px rgba(255, 90, 110, 0.8);
+}
+
+/* ----- ícones da área de trabalho ----- */
+#icones {
+  position: absolute;
+  top: 56px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icone {
+  width: 78px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+
+.icone svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.icone span {
+  padding: 1px 3px;
+  color: white;
+  font-family: var(--fonte);
+  font-size: 12px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* selecionado (igual ao XP: fundo azul no nome) */
+.icone.selecionado span,
+.icone:active span {
+  background: #316ac5;
+  text-shadow: none;
+}
+
+.icone.selecionado svg {
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.35)) brightness(0.8) sepia(0.4) hue-rotate(180deg);
 }
 
 /* ----- título VHS ----- */
@@ -442,6 +615,18 @@ body.sem-vhs #tracking {
   box-shadow: inset 1px 0 0 #5cb6ff;
 }
 
+#relogio-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+#versao {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
 #botao-volume {
   width: 22px;
   height: 22px;
@@ -667,6 +852,235 @@ body.sem-vhs #tracking {
   color: #777;
   font-size: 12px;
   font-style: italic;
+}
+
+/* ----- barra de ferramentas das janelas ----- */
+.barra-ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid #c0bcae;
+  background: #f4f2e8;
+}
+
+#contagem-lixeira {
+  color: #666;
+}
+
+/* ----- lixeira ----- */
+#janela-lixeira {
+  top: 90px;
+  left: 30px;
+  width: 88%;
+  max-width: 340px;
+}
+
+#lista-lixeira {
+  list-style: none;
+  background: white;
+  border: 1px solid #7f9db9;
+}
+
+#lista-lixeira li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-bottom: 1px dotted #d6d3c4;
+  cursor: pointer;
+}
+
+#lista-lixeira li:hover {
+  background: #316ac5;
+  color: white;
+}
+
+#lista-lixeira li small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.arquivo-icone {
+  flex-shrink: 0;
+  width: 22px;
+  height: 26px;
+}
+
+/* ----- bloco de notas ----- */
+#janela-notas {
+  top: 70px;
+  left: 16px;
+  width: 92%;
+  max-width: 380px;
+}
+
+#arquivo-notas {
+  font-size: 12px;
+}
+
+#texto-notas {
+  display: block;
+  width: 100%;
+  height: 45vh;
+  padding: 6px;
+  border: none;
+  border-top: 1px solid #c0bcae;
+  resize: none;
+  outline: none;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  background: white;
+}
+
+#status-notas {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #555;
+  border-top: 1px solid #c0bcae;
+}
+
+#janela-config select {
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+/* =========================================================
+   BARRA CLÁSSICA (estilo Windows 95)
+   ========================================================= */
+
+body.barra-classica #taskbar {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  box-shadow: inset 0 1px 0 #dfdfdf;
+  gap: 4px;
+  padding: 0 3px;
+}
+
+/* botão com "relevo" de Windows antigo */
+body.barra-classica #start-button {
+  height: 30px;
+  padding: 0 8px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: black;
+  font-size: 15px;
+  font-style: normal;
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+/* bandeirinha do Windows antes do "Iniciar" */
+body.barra-classica #start-button::before {
+  content: "";
+  width: 16px;
+  height: 14px;
+  background:
+    linear-gradient(#ff0000, #ff0000) 0 0 / 7px 6px no-repeat,
+    linear-gradient(#00a000, #00a000) 8px 0 / 7px 6px no-repeat,
+    linear-gradient(#0000ff, #0000ff) 0 7px / 7px 6px no-repeat,
+    linear-gradient(#ffd800, #ffd800) 8px 7px / 7px 6px no-repeat;
+  transform: skewY(-6deg);
+}
+
+body.barra-classica #start-button:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+
+body.barra-classica .botao-player {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+}
+
+body.barra-classica .botao-player svg {
+  fill: black;
+}
+
+body.barra-classica .botao-player:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+body.barra-classica #nome-musica {
+  border-radius: 0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #000000;
+  box-shadow: none;
+}
+
+body.barra-classica #nome-musica-texto {
+  color: #00ff66;
+}
+
+/* área do relógio "afundada" */
+body.barra-classica #tray {
+  height: 30px;
+  color: black;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: none;
+}
+
+body.barra-classica #botao-volume path {
+  fill: black;
+  stroke: black;
+}
+
+body.barra-classica #botao-volume #ondas-som {
+  fill: none;
+}
+
+/* menu iniciar cinza com a faixa lateral */
+body.barra-classica #start-menu {
+  border-radius: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  padding-left: 28px;
+}
+
+body.barra-classica #start-menu::before {
+  content: "indream 95";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  padding-bottom: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #c0c0c0;
+  font-weight: bold;
+  font-size: 16px;
+  background: linear-gradient(0deg, #000080, #1084d0);
+}
+
+body.barra-classica .menu-topo,
+body.barra-classica .menu-sub {
+  display: none;
+}
+
+body.barra-classica #start-menu p:hover {
+  background: #000080;
+}
+
+body.barra-classica #painel-volume {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow: none;
 }
 
 /* ----- mensagens do sonho ----- */
