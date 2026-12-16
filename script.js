@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.15";
+var VERSAO = "0.16";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -316,6 +316,8 @@ setInterval(atualizarRelogio, 1000);
 var esteticas = [
   {
     nome: "Dreamcore",
+    surgiu: 2018,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Visual de sonho, nostálgico e meio estranho.",
     detalhes: "Dreamcore lembra sonhos: imagens nostálgicas e suaves que, ao mesmo tempo, passam uma sensação estranha de já ter estado ali. É comum ver céus com nuvens, quartos vazios, brinquedos antigos e lugares de infância.",
     epoca: "Começou a circular no fim dos anos 2010 em comunidades como Tumblr e Instagram e ganhou força por volta de 2020 no TikTok, muito ligada ao weirdcore.",
@@ -326,6 +328,8 @@ var esteticas = [
   },
   {
     nome: "Weirdcore",
+    surgiu: 2018,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Imagens esquisitas, granuladas, com textos soltos.",
     detalhes: "Weirdcore mistura nostalgia com estranheza de propósito. Costuma usar imagens granuladas ou de baixa qualidade, textos soltos, olhos, símbolos e interfaces antigas de computador, passando a sensação de que algo está fora do lugar.",
     epoca: "Surgiu por volta de 2018 e 2019 em comunidades online e ficou bem conhecida entre 2020 e 2021, quando se espalhou pelo TikTok e pelo YouTube.",
@@ -336,6 +340,8 @@ var esteticas = [
   },
   {
     nome: "Frutiger Aero",
+    surgiu: 2004,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2022,    // ano aproximado em que ficou famosa
     descricao: "Bolhas, água, céu azul e tecnologia brilhante dos anos 2000.",
     detalhes: "Frutiger Aero é o visual otimista da tecnologia da segunda metade dos anos 2000: botões que parecem de vidro, bolhas, água cristalina, peixinhos, gramados verdes e céu limpo. Lembra muito o Windows Vista e o Windows 7, celulares antigos e propagandas daquela época.",
     epoca: "O estilo em si foi muito usado mais ou menos entre 2004 e 2013. O nome \"Frutiger Aero\" só apareceu depois, em 2017, e a estética virou moda de novo por volta de 2022 e 2023 no TikTok.",
@@ -346,6 +352,8 @@ var esteticas = [
   },
   {
     nome: "Vaporwave",
+    surgiu: 2010,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2012,    // ano aproximado em que ficou famosa
     descricao: "Rosa e azul neon, estátuas gregas e computador dos anos 90.",
     detalhes: "Vaporwave nasceu como um gênero de música feito com trechos de músicas antigas desacelerados, e virou uma estética visual cheia de estátuas gregas, palmeiras, grades em perspectiva, janelas do Windows 95 e letras japonesas.",
     epoca: "Surgiu como gênero musical por volta de 2010 a 2012 na internet. Um dos álbuns mais famosos é \"Floral Shoppe\", de 2011. A parte visual ficou popular ao longo dos anos 2010 em sites como Tumblr.",
@@ -356,6 +364,8 @@ var esteticas = [
   },
   {
     nome: "Espaços Liminares",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2019,    // ano aproximado em que ficou famosa
     descricao: "Lugares vazios de passagem que parecem pausados no tempo.",
     detalhes: "Espaços liminares (liminal spaces) são fotos de lugares feitos para passar, não para ficar: corredores, escadas, estacionamentos, escolas e shoppings, só que completamente vazios. Sem ninguém, o lugar fica estranhamente silencioso.",
     epoca: "A ideia viralizou por volta de 2019, junto com os \"Backrooms\", uma imagem de um corredor amarelo infinito que virou lenda na internet. Daí em diante virou um dos assuntos favoritos de quem gosta de dreamcore e weirdcore.",
@@ -366,6 +376,8 @@ var esteticas = [
   },
   {
     nome: "Y2K",
+    surgiu: 1997,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Cromado, brilho e futuro da virada do milênio.",
     detalhes: "Y2K vem de \"year 2000\" (ano 2000). É o visual da virada do milênio: tudo meio futurista, prateado, brilhante e translúcido, com muito rosa, glitter, celulares de flip e tecnologia que parecia de outro mundo.",
     epoca: "O estilo original é do fim dos anos 90 até o comecinho dos anos 2000. Ele voltou com força por volta de 2020, principalmente na moda e no TikTok.",
@@ -376,6 +388,8 @@ var esteticas = [
   },
   {
     nome: "Kidcore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Cores primárias, brinquedos e programas de criança.",
     detalhes: "Kidcore é a estética da infância colorida: cores bem fortes, brinquedos de plástico, giz de cera, adesivos, lancheiras e a vibe dos desenhos e programas infantis dos anos 90 e 2000.",
     epoca: "Ficou popular por volta de 2019 e 2020 no Tumblr e no TikTok, junto com outras estéticas de nostalgia.",
@@ -386,6 +400,8 @@ var esteticas = [
   },
   {
     nome: "Cottagecore",
+    surgiu: 2018,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Vida simples no campo, flores, chá e pão caseiro.",
     detalhes: "Cottagecore romantiza a vida tranquila no interior: casinhas de campo, jardins floridos, piqueniques, bolos caseiros, vestidos rodados, cogumelos e animais da fazenda.",
     epoca: "Já existia no Tumblr por volta de 2018, mas explodiu em 2020, quando muita gente estava presa em casa e começou a sonhar com uma vida mais calma.",
@@ -396,6 +412,8 @@ var esteticas = [
   },
   {
     nome: "Webcore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "A internet dos anos 90 e 2000: GIFs, cursores e sites pessoais.",
     detalhes: "Webcore celebra a internet antiga: páginas pessoais cheias de GIFs piscando, contadores de visita, fundos estrelados, cursores personalizados, janelas de bate-papo e aquele visual de \"site feito em casa\".",
     epoca: "Ele se inspira na internet do fim dos anos 90 e começo dos 2000. Como estética, ganhou nome e ficou popular por volta de 2019 e 2020 no Tumblr e no TikTok.",
@@ -406,6 +424,8 @@ var esteticas = [
   },
   {
     nome: "Glitchcore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Imagens bugadas, cores estouradas e distorção de propósito.",
     detalhes: "Glitchcore usa o erro como arte: imagens com pixels quebrados, cores saturadas demais, efeitos de tela travando, textos tremidos e montagens caóticas, quase sempre bem rápidas e chamativas.",
     epoca: "Ficou popular por volta de 2019 e 2020, principalmente no TikTok, muito ligado à cena de música hyperpop.",
@@ -416,6 +436,8 @@ var esteticas = [
   },
   {
     nome: "Nostalgiacore",
+    surgiu: 2020,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Coisas da infância dos anos 2000: DVDs, jogos e lanches.",
     detalhes: "Nostalgiacore junta tudo que lembra a infância de quem cresceu nos anos 2000: menus de DVD, videogames antigos, propagandas de brinquedo, lanches que não existem mais e fotos de câmera digital com data no canto.",
     epoca: "Ficou popular por volta de 2020 no TikTok, quando muita gente começou a postar lembranças de infância.",
@@ -426,6 +448,8 @@ var esteticas = [
   },
   {
     nome: "Mallsoft",
+    surgiu: 2014,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2016,    // ano aproximado em que ficou famosa
     descricao: "Shopping vazio, fonte de água e música ambiente ecoando.",
     detalhes: "Mallsoft começou como um estilo de música derivado do vaporwave: músicas de elevador e de shopping, com eco e barulho de gente ao fundo, como se você estivesse num shopping enorme e vazio. O visual segue o mesmo clima.",
     epoca: "Surgiu como um subgênero do vaporwave por volta da metade dos anos 2010, na internet.",
@@ -436,6 +460,8 @@ var esteticas = [
   },
   {
     nome: "Fairycore",
+    surgiu: 2020,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
     descricao: "Fadas, floresta encantada, cogumelos e brilho.",
     detalhes: "Fairycore é a estética do mundo das fadas: florestas cheias de musgo e flores, asas transparentes, cogumelos, orvalho, luzinhas e roupas leves com tons suaves, como se a magia fosse real.",
     epoca: "Ficou popular por volta de 2020 no TikTok e no Pinterest, junto com o cottagecore.",
@@ -524,15 +550,25 @@ function abrirDetalhe(estetica) {
     detalheElementos.appendChild(li);
   }
 
-  // bolinhas de cor
+  // bolinhas de cor (tocando, copia o código da cor)
   detalheCores.innerHTML = "";
   for (let i = 0; i < estetica.cores.length; i++) {
-    let bolinha = document.createElement("div");
-    bolinha.className = "bolinha-cor";
-    bolinha.style.background = estetica.cores[i];
-    bolinha.title = estetica.cores[i];
-    detalheCores.appendChild(bolinha);
+    let cor = estetica.cores[i];
+    let item = document.createElement("button");
+    item.className = "cor-item";
+    item.title = "copiar " + cor;
+    item.innerHTML = "<div class='bolinha-cor'></div><span></span>";
+    item.querySelector(".bolinha-cor").style.background = cor;
+    item.querySelector("span").textContent = cor;
+    item.onclick = function() {
+      copiarTexto(cor);
+    };
+    detalheCores.appendChild(item);
   }
+  let dica = document.createElement("div");
+  dica.className = "dica-copiar";
+  dica.textContent = "toque numa cor pra copiar o código";
+  detalheCores.appendChild(dica);
 
   lista.classList.add("hidden");
   detalhe.classList.remove("hidden");
@@ -1180,6 +1216,7 @@ var janelaLixeira = document.getElementById("janela-lixeira");
 var janelaNotas = document.getElementById("janela-notas");
 
 function abrirJanela(jan) {
+  mostrarApps(); // se os apps estavam escondidos, volta a mostrar
   jan.classList.remove("hidden");
   trazerPraFrente(jan);
 }
@@ -1422,22 +1459,6 @@ document.getElementById("icone-cmd").onclick = function() {
   clicarIcone(this, janelaCmd);
   focarCmd();
 };
-document.getElementById("abrir-pc-menu").onclick = function() {
-  menu.classList.add("hidden");
-  abrirJanela(janelaPc);
-  abrirPasta([]);
-};
-document.getElementById("abrir-teste-menu").onclick = function() {
-  menu.classList.add("hidden");
-  abrirJanela(janelaTeste);
-  comecarTeste();
-};
-document.getElementById("abrir-cmd-menu").onclick = function() {
-  menu.classList.add("hidden");
-  abrirJanela(janelaCmd);
-  focarCmd();
-};
-
 
 /* =========================================================
    TESTE: QUAL É A TUA ESTÉTICA?
@@ -1878,7 +1899,7 @@ var comandos = {
       "  cor <nome>     muda a cor (verde, branco, rosa, azul, amarelo)\n" +
       "  musica         toca ou pausa a música\n" +
       "  abrir <nome>   abre um programa (esteticas, lixeira, notas,\n" +
-      "                 teste, computador, config)\n" +
+      "                 teste, computador, linha, config)\n" +
       "  sonhar         mostra um sonho aleatório\n" +
       "  sair           fecha o prompt\n\n" +
       "(alguns comandos não aparecem aqui.)"
@@ -1954,15 +1975,17 @@ function comandoComArgumento(cmd, arg) {
   if (cmd === "abrir") {
     var programas = {
       esteticas: janela, lixeira: janelaLixeira, notas: janelaNotas,
-      teste: janelaTeste, computador: janelaPc, config: janelaConfig
+      teste: janelaTeste, computador: janelaPc, config: janelaConfig,
+      linha: janelaLinha
     };
     if (programas[arg]) {
       abrirJanela(programas[arg]);
       if (arg === "teste") comecarTeste();
       if (arg === "computador") abrirPasta([]);
+      if (arg === "linha") desenharLinhaDoTempo();
       escreverCmd("abrindo " + arg + "...");
     } else {
-      escreverCmd("programa não encontrado. use: esteticas, lixeira, notas, teste, computador, config");
+      escreverCmd("programa não encontrado. use: esteticas, lixeira, notas, teste, computador, linha, config");
     }
     return true;
   }
@@ -2042,3 +2065,211 @@ telaCmd.addEventListener("click", function() {
 });
 
 escreverCmd("indream [versão " + VERSAO + "]\n(C) sonho corporation. todos os direitos sonhados.\n\ndigite \"ajuda\" para ver os comandos.\n");
+
+
+/* =========================================================
+   PARTE 16
+   ========================================================= */
+
+var janelaLinha = document.getElementById("janela-linha");
+tornarArrastavel(janelaLinha);
+janelaLinha.querySelector(".botao-fechar").onclick = function() {
+  janelaLinha.classList.add("hidden");
+};
+
+// ícone de Estéticas na área de trabalho
+document.getElementById("icone-esteticas").onclick = function() {
+  clicarIcone(this, janela);
+};
+
+// ícone da Linha do tempo
+document.getElementById("icone-linha").onclick = function() {
+  clicarIcone(this, janelaLinha);
+  desenharLinhaDoTempo();
+};
+
+
+/* ----- COPIAR COR ----- */
+
+var avisoCopiado = document.getElementById("aviso-copiado");
+var tempoAviso = null;
+
+function mostrarAvisoCopiado(texto) {
+  avisoCopiado.textContent = texto;
+  avisoCopiado.classList.remove("hidden");
+  clearTimeout(tempoAviso);
+  tempoAviso = setTimeout(function() {
+    avisoCopiado.classList.add("hidden");
+  }, 1600);
+}
+
+function copiarTexto(texto) {
+  // jeito moderno
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(function() {
+      mostrarAvisoCopiado(texto + " copiada!");
+    }, function() {
+      copiarJeitoAntigo(texto);
+    });
+  } else {
+    copiarJeitoAntigo(texto);
+  }
+}
+
+// jeito antigo (funciona em navegadores mais velhos)
+function copiarJeitoAntigo(texto) {
+  var campo = document.createElement("textarea");
+  campo.value = texto;
+  campo.style.position = "fixed";
+  campo.style.opacity = "0";
+  document.body.appendChild(campo);
+  campo.select();
+  try {
+    document.execCommand("copy");
+    mostrarAvisoCopiado(texto + " copiada!");
+  } catch (erro) {
+    mostrarAvisoCopiado("não deu pra copiar: " + texto);
+  }
+  campo.remove();
+}
+
+
+/* ----- PLAY ▶ = ESCONDER / MOSTRAR OS APPS ----- */
+
+var botaoPlay = document.getElementById("vhs-play");
+
+function esconderApps() {
+  document.body.classList.add("apps-escondidos");
+  botaoPlay.textContent = "❚❚ PAUSE";
+}
+
+function mostrarApps() {
+  document.body.classList.remove("apps-escondidos");
+  botaoPlay.textContent = "PLAY ▶";
+}
+
+botaoPlay.onclick = function() {
+  if (document.body.classList.contains("apps-escondidos")) {
+    mostrarApps();
+  } else {
+    esconderApps();
+  }
+};
+
+
+/* ----- MENU: CRÉDITOS E COMUNIDADE (em breve) ----- */
+
+document.getElementById("abrir-creditos").onclick = function() {
+  menu.classList.add("hidden");
+  mostrarMensagem("Créditos", "em breve...\nessa parte ainda está sendo sonhada.", ["OK"], iconeInfo);
+};
+
+document.getElementById("abrir-comunidade").onclick = function() {
+  menu.classList.add("hidden");
+  mostrarMensagem("Comunidade", "em breve...\nlogo outras pessoas vão poder sonhar aqui com você.", ["OK"], iconeInfo);
+};
+
+
+/* ----- ACORDAR (antigo "Desligar") ----- */
+
+function acordar() {
+  menu.classList.add("hidden");
+
+  // pausa a música, porque a pessoa "acordou"
+  if (tocando) botaoTocar.click();
+
+  // 1) a tela encolhe igual TV de tubo desligando
+  document.body.classList.add("tv-desligando");
+
+  setTimeout(function() {
+    // 2) fica tudo preto com as mensagens
+    document.body.classList.remove("tv-desligando");
+    document.body.classList.add("acordado");
+
+    var tela = document.createElement("div");
+    tela.id = "tela-acordar";
+    tela.innerHTML =
+      "<p id='acordar-1'>você acordou.</p>" +
+      "<p id='acordar-2'>...ou não?</p>" +
+      "<button id='voltar-dormir'>voltar a dormir</button>";
+    document.body.appendChild(tela);
+
+    setTimeout(function() { document.getElementById("acordar-1").classList.add("aparecer"); }, 600);
+    setTimeout(function() { document.getElementById("acordar-2").classList.add("aparecer"); }, 3000);
+    setTimeout(function() { document.getElementById("voltar-dormir").classList.add("aparecer"); }, 4500);
+
+    document.getElementById("voltar-dormir").onclick = voltarADormir;
+  }, 750);
+}
+
+function voltarADormir() {
+  var tela = document.getElementById("tela-acordar");
+  if (tela) tela.remove();
+  document.body.classList.remove("acordado");
+
+  // 3) a TV liga de novo (a mesma animação, ao contrário)
+  document.body.classList.add("tv-ligando");
+  setTimeout(function() {
+    document.body.classList.remove("tv-ligando");
+  }, 750);
+}
+
+document.getElementById("botao-acordar").onclick = acordar;
+
+
+/* ----- LINHA DO TEMPO ----- */
+
+var areaLinha = document.getElementById("linha-do-tempo");
+
+function desenharLinhaDoTempo() {
+  // junta tudo por ano: { 2020: [ {estetica, tipo}, ... ], ... }
+  var porAno = {};
+
+  for (var i = 0; i < esteticas.length; i++) {
+    var est = esteticas[i];
+    if (!porAno[est.surgiu]) porAno[est.surgiu] = [];
+
+    if (est.surgiu === est.famosa) {
+      porAno[est.surgiu].push({ estetica: est, tipo: "surgiu e ficou famosa" });
+    } else {
+      porAno[est.surgiu].push({ estetica: est, tipo: "surgiu" });
+      if (!porAno[est.famosa]) porAno[est.famosa] = [];
+      porAno[est.famosa].push({ estetica: est, tipo: "ficou famosa" });
+    }
+  }
+
+  // anos em ordem
+  var anos = Object.keys(porAno).map(Number).sort(function(a, b) { return a - b; });
+
+  areaLinha.innerHTML = "";
+
+  for (let a = 0; a < anos.length; a++) {
+    let ano = anos[a];
+    let linhaAno = document.createElement("div");
+    linhaAno.className = "ano-linha";
+    linhaAno.innerHTML = "<div class='ano-numero'>" + ano + "</div><div class='ano-eventos'></div>";
+    let eventos = linhaAno.querySelector(".ano-eventos");
+
+    for (let e = 0; e < porAno[ano].length; e++) {
+      let evento = porAno[ano][e];
+      let chip = document.createElement("button");
+      chip.className = "evento-linha" + (evento.tipo === "surgiu" ? " surgiu" : "");
+      chip.innerHTML = "<span class='evento-cor'></span><span><b></b><br><span class='evento-tipo'></span></span>";
+      chip.querySelector(".evento-cor").style.background = degradeDasCores(evento.estetica.cores);
+      chip.querySelector("b").textContent = evento.estetica.nome;
+      chip.querySelector(".evento-tipo").textContent = evento.tipo;
+      chip.onclick = function() {
+        mostrarEsteticaPeloNome(evento.estetica.nome);
+      };
+      eventos.appendChild(chip);
+    }
+
+    areaLinha.appendChild(linhaAno);
+  }
+
+  // marca o ano de hoje no final
+  var hoje = document.createElement("div");
+  hoje.className = "ano-linha ano-hoje";
+  hoje.innerHTML = "<div class='ano-numero'>" + new Date().getFullYear() + "</div><div class='ano-eventos'><span class='evento-tipo'>hoje: todas elas vivem aqui no indream ✨</span></div>";
+  areaLinha.appendChild(hoje);
+}

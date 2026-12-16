@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.15">
-  <link rel="stylesheet" href="estilo.css?v=0.15">
+  <link rel="stylesheet" href="tema.css?v=0.16">
+  <link rel="stylesheet" href="estilo.css?v=0.16">
 </head>
 <body>
 
@@ -92,6 +92,18 @@
         <span>Meu Computador</span>
       </button>
 
+      <button class="icone" id="icone-esteticas">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="8" width="36" height="32" rx="2" fill="#ffffff" stroke="#6a6a6a"/>
+          <rect x="6" y="8" width="36" height="6" fill="#2a62d6"/>
+          <rect x="10" y="18" width="13" height="9" fill="#8cc2fb"/>
+          <rect x="25" y="18" width="13" height="9" fill="#ff8fd8"/>
+          <rect x="10" y="29" width="13" height="8" fill="#86d957"/>
+          <rect x="25" y="29" width="13" height="8" fill="#b4a7ff"/>
+        </svg>
+        <span>Estéticas</span>
+      </button>
+
       <button class="icone" id="icone-lixeira">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <defs>
@@ -138,13 +150,26 @@
         </svg>
         <span>Prompt de comando</span>
       </button>
+
+      <button class="icone" id="icone-linha">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="10" width="40" height="28" rx="2" fill="#fff" stroke="#6a6a6a"/>
+          <path d="M8 26 H40" stroke="#2a62d6" stroke-width="2.5"/>
+          <circle cx="13" cy="26" r="3.5" fill="#ff8fd8"/>
+          <circle cx="22" cy="26" r="3.5" fill="#86d957"/>
+          <circle cx="31" cy="26" r="3.5" fill="#8cc2fb"/>
+          <circle cx="39" cy="26" r="3.5" fill="#ffd23f"/>
+          <path d="M13 22 v-6 M22 30 v6 M31 22 v-6" stroke="#999" stroke-width="1.5"/>
+        </svg>
+        <span>Linha do tempo</span>
+      </button>
     </div>
 
     <!-- efeitos de VHS -->
     <div id="chiado"></div>
     <div id="tracking"></div>
     <div id="vinheta"></div>
-    <div class="vhs-osd" id="vhs-play">PLAY ▶</div>
+    <button class="vhs-osd" id="vhs-play" title="Esconder/mostrar os apps">PLAY ▶</button>
     <div class="vhs-osd" id="vhs-data">--:--</div>
   </div>
 
@@ -216,9 +241,9 @@
       </fieldset>
 
       <fieldset>
-        <legend>Barra de tarefas</legend>
+        <legend>Estilo do Windows</legend>
         <label><input type="radio" name="cfg-barra" value="xp" id="cfg-barra-xp"> Windows XP</label>
-        <label><input type="radio" name="cfg-barra" value="classica" id="cfg-barra-classica"> Clássica (Windows 95)</label>
+        <label><input type="radio" name="cfg-barra" value="classica" id="cfg-barra-classica"> Clássico (Windows 95)</label>
       </fieldset>
 
       <fieldset>
@@ -324,16 +349,33 @@
     <div id="pc-status"></div>
   </div>
 
+  <!-- ===== LINHA DO TEMPO ===== -->
+  <div id="janela-linha" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Linha do tempo das estéticas</span>
+      <div class="botoes">
+        <button class="botao-fechar">X</button>
+      </div>
+    </div>
+    <div class="barra-ferramentas">
+      <span class="legenda-linha"><i class="bola-surgiu"></i> surgiu</span>
+      <span class="legenda-linha"><i class="bola-famosa"></i> ficou famosa</span>
+      <span class="legenda-aviso">anos aproximados</span>
+    </div>
+    <div class="conteudo">
+      <div id="linha-do-tempo"></div>
+    </div>
+  </div>
+
   <!-- ===== MENU INICIAR ===== -->
   <div id="start-menu" class="hidden">
     <div class="menu-topo">indream</div>
     <div class="menu-sub">comunidade</div>
     <p id="abrir-janela">Estéticas</p>
-    <p id="abrir-pc-menu">Meu Computador</p>
-    <p id="abrir-teste-menu">Qual é a tua estética?</p>
-    <p id="abrir-cmd-menu">Prompt de comando</p>
     <p id="abrir-config">Configurações</p>
-    <p>Desligar</p>
+    <p id="abrir-creditos">Créditos <small>(em breve)</small></p>
+    <p id="abrir-comunidade">Comunidade <small>(em breve)</small></p>
+    <p id="botao-acordar">Acordar</p>
   </div>
 
   <!-- ===== CONTROLE DE VOLUME (abre pelo alto-falante) ===== -->
@@ -373,6 +415,9 @@
     </div>
   </div>
 
-  <script src="script.js?v=0.15"></script>
+  <!-- aviso de "copiado!" -->
+  <div id="aviso-copiado" class="hidden">cor copiada!</div>
+
+  <script src="script.js?v=0.16"></script>
 </body>
 </html>

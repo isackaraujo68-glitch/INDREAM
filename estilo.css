@@ -290,9 +290,13 @@ body.cena-noite #texto-sonho {
   position: absolute;
   top: 52px;
   left: 6px;
+  max-height: calc(100% - 110px);
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
   gap: 4px;
+  transition: opacity 0.3s;
 }
 
 .icone {
@@ -492,10 +496,34 @@ body.cena-noite #texto-sonho {
   pointer-events: none;
 }
 
+/* PLAY ▶ agora é um botão: esconde/mostra os apps */
 #vhs-play {
-  top: 14px;
-  left: 16px;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
   animation: acorde-piscar 2s steps(2) infinite;
+}
+
+#vhs-play:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* apps escondidos: some ícones, janelas e menus */
+body.apps-escondidos #icones,
+body.apps-escondidos .janela-xp,
+body.apps-escondidos #start-menu,
+body.apps-escondidos #painel-volume {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.apps-escondidos #vhs-play {
+  animation: none;
 }
 
 #vhs-data {
@@ -1528,10 +1556,382 @@ body.barra-classica #painel-volume {
   gap: 8px;
 }
 
+.cor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.cor-item:hover {
+  background: white;
+  border-color: #c0bcae;
+}
+
 .bolinha-cor {
   width: 30px;
   height: 30px;
   border-radius: 50%;
   border: 2px solid white;
   box-shadow: 0 0 0 1px #aca899;
+}
+
+.dica-copiar {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #777;
+}
+
+/* aviso "cor copiada!" */
+#aviso-copiado {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--altura-barra) + 16px);
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  color: black;
+  font-size: 13px;
+  background: #ffffe1; /* amarelinho de balão do Windows */
+  border: 1px solid #000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 9000;
+  animation: aviso-aparecer 0.2s ease-out;
+}
+
+@keyframes aviso-aparecer {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+#start-menu small {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* =========================================================
+   LINHA DO TEMPO
+   ========================================================= */
+
+#janela-linha {
+  top: 60px;
+  left: 14px;
+  width: 93%;
+  max-width: 420px;
+}
+
+#janela-linha .conteudo {
+  max-height: 60vh;
+  background: white;
+}
+
+.legenda-linha {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legenda-linha i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.bola-surgiu {
+  background: white;
+  border: 2px solid #2a62d6;
+}
+
+.bola-famosa {
+  background: #2a62d6;
+  border: 2px solid #2a62d6;
+}
+
+.legenda-aviso {
+  margin-left: auto;
+  color: #888;
+  font-style: italic;
+}
+
+#linha-do-tempo {
+  position: relative;
+  padding: 4px 0 10px 64px;
+}
+
+/* a linha vertical */
+#linha-do-tempo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8cc2fb, #ff8fd8, #b4a7ff, #86d957);
+}
+
+.ano-linha {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.ano-numero {
+  position: absolute;
+  left: -64px;
+  top: 2px;
+  width: 44px;
+  text-align: right;
+  font-family: var(--fonte-vhs);
+  font-size: 20px;
+  color: #0046d5;
+}
+
+/* bolinha do ano em cima da linha */
+.ano-linha::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #2a62d6;
+}
+
+.ano-eventos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.evento-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid #c0bcae;
+  border-radius: 14px;
+  background: #fafaf5;
+  font-family: var(--fonte);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.evento-linha:hover {
+  border-color: #316ac5;
+  background: #eef4ff;
+}
+
+.evento-cor {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.evento-linha.surgiu .evento-cor {
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #888;
+}
+
+.evento-tipo {
+  font-size: 10px;
+  color: #888;
+}
+
+.ano-hoje .ano-numero {
+  color: #b0307a;
+}
+
+/* =========================================================
+   ACORDAR (a tela desliga igual TV de tubo)
+   ========================================================= */
+
+html {
+  background: #000;
+}
+
+body.tv-desligando {
+  animation: tv-desligar 0.7s ease-in forwards;
+}
+
+body.tv-ligando {
+  animation: tv-desligar 0.7s ease-out reverse forwards;
+}
+
+@keyframes tv-desligar {
+  0% { transform: scale(1, 1); filter: brightness(1); }
+  45% { transform: scale(1, 0.004); filter: brightness(4); }
+  75% { transform: scale(0.3, 0.004); filter: brightness(6); }
+  100% { transform: scale(0, 0); filter: brightness(8); }
+}
+
+/* depois de acordar, só a tela preta aparece */
+body.acordado > *:not(#tela-acordar) {
+  visibility: hidden;
+}
+
+#tela-acordar {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #000;
+  color: #d8d8d8;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(26px, 7vw, 44px);
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+#tela-acordar p {
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+#tela-acordar p.aparecer {
+  opacity: 1;
+}
+
+#tela-acordar button {
+  opacity: 0;
+  margin-top: 20px;
+  padding: 8px 18px;
+  color: #d8d8d8;
+  font-family: var(--fonte-vhs);
+  font-size: 22px;
+  letter-spacing: 2px;
+  background: none;
+  border: 1px solid #666;
+  cursor: pointer;
+  transition: opacity 1.5s;
+}
+
+#tela-acordar button.aparecer {
+  opacity: 1;
+}
+
+#tela-acordar button:hover {
+  background: #222;
+}
+
+/* =========================================================
+   JANELAS NO ESTILO WINDOWS 95 (quando escolhe "Clássico")
+   ========================================================= */
+
+body.barra-classica .janela-xp {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #404040 #404040 #dfdfdf;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080, 2px 2px 0 rgba(0, 0, 0, 0.35);
+  padding: 2px;
+}
+
+body.barra-classica .titulo {
+  padding: 3px 3px 3px 6px;
+  font-size: 13px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+/* botões da barra de título: quadradinhos cinza com relevo */
+body.barra-classica #maximizar-janela,
+body.barra-classica #fechar-janela,
+body.barra-classica .botao-fechar {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  color: black;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  border-radius: 0;
+}
+
+body.barra-classica #maximizar-janela:active,
+body.barra-classica #fechar-janela:active,
+body.barra-classica .botao-fechar:active,
+body.barra-classica .botao-xp:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+body.barra-classica .botao-xp {
+  font-family: var(--fonte);
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  border-radius: 0;
+  box-shadow: inset -1px -1px 0 #808080;
+}
+
+body.barra-classica .barra-ferramentas,
+body.barra-classica #status-notas,
+body.barra-classica #pc-status,
+body.barra-classica #teste-rodape {
+  background: #c0c0c0;
+  border-color: #808080;
+}
+
+/* campos "afundados" */
+body.barra-classica #busca-esteticas,
+body.barra-classica #pc-endereco,
+body.barra-classica #pc-itens,
+body.barra-classica #lista-lixeira,
+body.barra-classica #texto-notas,
+body.barra-classica #teste-barra {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  border-radius: 0;
+}
+
+body.barra-classica #teste-progresso {
+  background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px);
+}
+
+body.barra-classica #janela-config fieldset {
+  border: 2px groove #ffffff;
+  border-radius: 0;
+}
+
+body.barra-classica #janela-config legend,
+body.barra-classica #teste-tela h2,
+body.barra-classica .ano-numero {
+  color: #000080;
+}
+
+body.barra-classica .info h3 {
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+body.barra-classica #lista-lixeira li:hover,
+body.barra-classica #lista-esteticas li:hover {
+  background: #000080;
+  color: white;
+}
+
+body.barra-classica #janela.cheia #lista-esteticas li {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+body.barra-classica .teste-opcao.escolhida {
+  background: #000080;
+  color: white;
+  border-color: #000080;
 }
