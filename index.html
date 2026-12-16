@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="tema.css?v=0.15">
+  <link rel="stylesheet" href="estilo.css?v=0.15">
 </head>
 <body>
 
@@ -81,6 +81,17 @@
 
     <!-- ícones da área de trabalho -->
     <div id="icones">
+      <button class="icone" id="icone-pc">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="6" width="38" height="27" rx="2" fill="#d8d4c4" stroke="#6a6a6a"/>
+          <rect x="9" y="10" width="30" height="19" fill="#3a8ee6"/>
+          <path d="M9 24 Q18 17 26 22 T39 20 V29 H9Z" fill="#6cc24a"/>
+          <rect x="18" y="33" width="12" height="4" fill="#bfbbab"/>
+          <rect x="10" y="37" width="28" height="5" rx="1" fill="#d8d4c4" stroke="#6a6a6a"/>
+        </svg>
+        <span>Meu Computador</span>
+      </button>
+
       <button class="icone" id="icone-lixeira">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <defs>
@@ -106,6 +117,26 @@
           <path d="M14 4 v6 M20 4 v6 M26 4 v6 M32 4 v6" stroke="#444" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span>Bloco de notas</span>
+      </button>
+
+      <button class="icone" id="icone-teste">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="#ffd6ec" stroke="#b05a8a"/>
+          <circle cx="24" cy="24" r="11" fill="#cfe8ff" stroke="#4a7fd0"/>
+          <text x="24" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2a3a8a" font-family="Georgia">?</text>
+          <path d="M38 8 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z" fill="#ffd23f" stroke="#b08a00"/>
+        </svg>
+        <span>Qual é a tua estética?</span>
+      </button>
+
+      <button class="icone" id="icone-cmd">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="8" width="38" height="32" rx="2" fill="#111" stroke="#6a6a6a"/>
+          <rect x="5" y="8" width="38" height="6" fill="#2a62d6"/>
+          <path d="M10 21 l5 4 -5 4" stroke="#c0c0c0" stroke-width="2.2" fill="none"/>
+          <rect x="18" y="28" width="9" height="2.2" fill="#c0c0c0"/>
+        </svg>
+        <span>Prompt de comando</span>
       </button>
     </div>
 
@@ -237,11 +268,70 @@
     <div id="status-notas">pronto</div>
   </div>
 
+  <!-- ===== TESTE DE ESTÉTICA ===== -->
+  <div id="janela-teste" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Assistente: Qual é a tua estética?</span>
+      <div class="botoes">
+        <button class="botao-fechar">X</button>
+      </div>
+    </div>
+    <div id="teste-corpo">
+      <div id="teste-lado"></div>
+      <div id="teste-tela"></div>
+    </div>
+    <div id="teste-rodape">
+      <div id="teste-barra"><div id="teste-progresso"></div></div>
+      <div class="teste-botoes">
+        <button class="botao-xp" id="teste-voltar">&lt; Voltar</button>
+        <button class="botao-xp" id="teste-avancar">Avançar &gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROMPT DE COMANDO ===== -->
+  <div id="janela-cmd" class="janela-xp hidden">
+    <div class="titulo">
+      <span>C:\WINDOWS\system32\cmd.exe</span>
+      <div class="botoes">
+        <button class="botao-fechar">X</button>
+      </div>
+    </div>
+    <div id="cmd-tela">
+      <div id="cmd-saida"></div>
+      <div id="cmd-linha">
+        <span id="cmd-prompt">C:\indream&gt;</span>
+        <input id="cmd-entrada" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MEU COMPUTADOR ===== -->
+  <div id="janela-pc" class="janela-xp hidden">
+    <div class="titulo">
+      <span id="titulo-pc">Meu Computador</span>
+      <div class="botoes">
+        <button class="botao-fechar">X</button>
+      </div>
+    </div>
+    <div class="barra-ferramentas">
+      <button class="botao-xp" id="pc-voltar">⬅ Voltar</button>
+      <div id="pc-endereco">Meu Computador</div>
+    </div>
+    <div class="conteudo">
+      <div id="pc-itens"></div>
+    </div>
+    <div id="pc-status"></div>
+  </div>
+
   <!-- ===== MENU INICIAR ===== -->
   <div id="start-menu" class="hidden">
     <div class="menu-topo">indream</div>
     <div class="menu-sub">comunidade</div>
     <p id="abrir-janela">Estéticas</p>
+    <p id="abrir-pc-menu">Meu Computador</p>
+    <p id="abrir-teste-menu">Qual é a tua estética?</p>
+    <p id="abrir-cmd-menu">Prompt de comando</p>
     <p id="abrir-config">Configurações</p>
     <p>Desligar</p>
   </div>
@@ -283,6 +373,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=0.15"></script>
 </body>
 </html>

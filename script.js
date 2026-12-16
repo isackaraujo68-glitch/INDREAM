@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.14";
+var VERSAO = "0.15";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -392,6 +392,56 @@ var esteticas = [
     sensacao: "Paz e aconchego. Parece um domingo de tarde sem pressa, com cheirinho de bolo e sol entrando pela janela.",
     elementos: ["Casinhas de campo e jardins", "Flores do campo e cogumelos", "Piquenique, chá e pão caseiro", "Vestidos rodados e bordados", "Animais como galinhas, coelhos e sapos"],
     cores: ["#f6e7c8", "#c8d5a3", "#e8a8a0", "#8a6f4e", "#fffaf0"],
+    imagem: ""
+  },
+  {
+    nome: "Webcore",
+    descricao: "A internet dos anos 90 e 2000: GIFs, cursores e sites pessoais.",
+    detalhes: "Webcore celebra a internet antiga: páginas pessoais cheias de GIFs piscando, contadores de visita, fundos estrelados, cursores personalizados, janelas de bate-papo e aquele visual de \"site feito em casa\".",
+    epoca: "Ele se inspira na internet do fim dos anos 90 e começo dos 2000. Como estética, ganhou nome e ficou popular por volta de 2019 e 2020 no Tumblr e no TikTok.",
+    sensacao: "Nostalgia de uma internet mais livre e bagunçada, quando cada um fazia seu cantinho do jeito que queria.",
+    elementos: ["GIFs animados e brilhos", "Janelas de computador e ícones antigos", "Contadores de visita e \"em construção\"", "Cursores de estrelinha", "Fundos com estrelas ou padrões repetidos"],
+    cores: ["#0000ee", "#00ffff", "#ff00ff", "#c0c0c0", "#000000"],
+    imagem: ""
+  },
+  {
+    nome: "Glitchcore",
+    descricao: "Imagens bugadas, cores estouradas e distorção de propósito.",
+    detalhes: "Glitchcore usa o erro como arte: imagens com pixels quebrados, cores saturadas demais, efeitos de tela travando, textos tremidos e montagens caóticas, quase sempre bem rápidas e chamativas.",
+    epoca: "Ficou popular por volta de 2019 e 2020, principalmente no TikTok, muito ligado à cena de música hyperpop.",
+    sensacao: "Energia, caos e um pouco de sobrecarga. É como se o sonho estivesse travando enquanto você assiste.",
+    elementos: ["Pixels quebrados e telas travadas", "Cores neon estouradas", "Texto tremido e repetido", "Montagens rápidas e caóticas", "Emojis e brilhos exagerados"],
+    cores: ["#ff00c8", "#00ff3c", "#00e5ff", "#fff200", "#120024"],
+    imagem: ""
+  },
+  {
+    nome: "Nostalgiacore",
+    descricao: "Coisas da infância dos anos 2000: DVDs, jogos e lanches.",
+    detalhes: "Nostalgiacore junta tudo que lembra a infância de quem cresceu nos anos 2000: menus de DVD, videogames antigos, propagandas de brinquedo, lanches que não existem mais e fotos de câmera digital com data no canto.",
+    epoca: "Ficou popular por volta de 2020 no TikTok, quando muita gente começou a postar lembranças de infância.",
+    sensacao: "Saudade boa, aquele aperto no peito de \"eu lembro disso!\". Às vezes dá uma melancolia por ser algo que não volta mais.",
+    elementos: ["Menus de DVD e fitas VHS", "Videogames e celulares antigos", "Fotos com data laranja no canto", "Propagandas e programas da TV", "Brinquedos e lanches da época"],
+    cores: ["#ffcc66", "#66ccff", "#ff6699", "#99cc33", "#f5f0e1"],
+    imagem: ""
+  },
+  {
+    nome: "Mallsoft",
+    descricao: "Shopping vazio, fonte de água e música ambiente ecoando.",
+    detalhes: "Mallsoft começou como um estilo de música derivado do vaporwave: músicas de elevador e de shopping, com eco e barulho de gente ao fundo, como se você estivesse num shopping enorme e vazio. O visual segue o mesmo clima.",
+    epoca: "Surgiu como um subgênero do vaporwave por volta da metade dos anos 2010, na internet.",
+    sensacao: "Calma estranha e solidão. Parece andar sozinho num shopping fechado, com a música ainda tocando para ninguém.",
+    elementos: ["Shoppings vazios e praças de alimentação", "Fontes de água e plantas artificiais", "Escadas rolantes", "Luz suave e pisos brilhantes", "Música de elevador com eco"],
+    cores: ["#f2d0e0", "#a8e0e0", "#f5efe6", "#7fb3a6", "#d9c3a5"],
+    imagem: ""
+  },
+  {
+    nome: "Fairycore",
+    descricao: "Fadas, floresta encantada, cogumelos e brilho.",
+    detalhes: "Fairycore é a estética do mundo das fadas: florestas cheias de musgo e flores, asas transparentes, cogumelos, orvalho, luzinhas e roupas leves com tons suaves, como se a magia fosse real.",
+    epoca: "Ficou popular por volta de 2020 no TikTok e no Pinterest, junto com o cottagecore.",
+    sensacao: "Encantamento e leveza. Parece entrar numa floresta onde qualquer coisa mágica pode acontecer.",
+    elementos: ["Asas de fada e brilho", "Cogumelos e musgo", "Flores do campo e orvalho", "Luzinhas na floresta", "Roupas leves e coroas de flores"],
+    cores: ["#e8d5f2", "#b5e3c3", "#fff1f8", "#c9a7e8", "#7fae7a"],
     imagem: ""
   }
 ];
@@ -1174,7 +1224,7 @@ var arquivosLixeira = [
   { nome: "eu_de_2009.png", data: "18/07/2009", msg: "a imagem abriu, mas a pessoa na foto não é você. ou é?" },
   { nome: "piscina.mp4", data: "01/01/2001", msg: "o vídeo mostra uma piscina coberta. ninguém entra. dura 3 horas." },
   { nome: "nao_abrir.txt", data: "hoje", msg: "você abriu." },
-  { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "a senha é o nome do seu primeiro bichinho de pelúcia." }
+  { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "eu escondi a senha num lugar do D:. procure onde ficam os lugares." }
 ];
 
 var listaLixeira = document.getElementById("lista-lixeira");
@@ -1308,3 +1358,687 @@ cenario.addEventListener("scroll", function() {
   cenario.scrollTop = 0;
   cenario.scrollLeft = 0;
 });
+
+
+/* =========================================================
+   PARTE 15: JANELAS NOVAS
+   ========================================================= */
+
+var janelaTeste = document.getElementById("janela-teste");
+var janelaCmd = document.getElementById("janela-cmd");
+var janelaPc = document.getElementById("janela-pc");
+
+// liga o X e o arrastar das janelas novas
+var janelasNovas = [janelaTeste, janelaCmd, janelaPc];
+for (let i = 0; i < janelasNovas.length; i++) {
+  let jan = janelasNovas[i];
+  tornarArrastavel(jan);
+  jan.querySelector(".botao-fechar").onclick = function() {
+    jan.classList.add("hidden");
+  };
+}
+
+// abre um texto no Bloco de notas (usado pelo Meu Computador)
+function abrirTextoNoBloco(nome, texto) {
+  var indice = -1;
+  for (var i = 0; i < arquivosNotas.length; i++) {
+    if (arquivosNotas[i].nome === nome) indice = i;
+  }
+  if (indice === -1) {
+    arquivosNotas.push({ nome: nome, editavel: false, texto: texto });
+    indice = arquivosNotas.length - 1;
+    var opcao = document.createElement("option");
+    opcao.value = indice;
+    opcao.textContent = nome;
+    seletorNotas.appendChild(opcao);
+  }
+  seletorNotas.value = indice;
+  abrirNota(indice);
+  abrirJanela(janelaNotas);
+}
+
+// abre uma estética direto no detalhe (usado pelo teste)
+function mostrarEsteticaPeloNome(nome) {
+  for (var i = 0; i < esteticas.length; i++) {
+    if (esteticas[i].nome === nome) {
+      busca.value = "";
+      mostrarEsteticas(esteticas);
+      abrirJanela(janela);
+      abrirDetalhe(esteticas[i]);
+    }
+  }
+}
+
+// ícones e menu Iniciar
+document.getElementById("icone-pc").onclick = function() {
+  clicarIcone(this, janelaPc);
+  abrirPasta([]);
+};
+document.getElementById("icone-teste").onclick = function() {
+  clicarIcone(this, janelaTeste);
+  comecarTeste();
+};
+document.getElementById("icone-cmd").onclick = function() {
+  clicarIcone(this, janelaCmd);
+  focarCmd();
+};
+document.getElementById("abrir-pc-menu").onclick = function() {
+  menu.classList.add("hidden");
+  abrirJanela(janelaPc);
+  abrirPasta([]);
+};
+document.getElementById("abrir-teste-menu").onclick = function() {
+  menu.classList.add("hidden");
+  abrirJanela(janelaTeste);
+  comecarTeste();
+};
+document.getElementById("abrir-cmd-menu").onclick = function() {
+  menu.classList.add("hidden");
+  abrirJanela(janelaCmd);
+  focarCmd();
+};
+
+
+/* =========================================================
+   TESTE: QUAL É A TUA ESTÉTICA?
+   Cada resposta dá pontos pra uma ou mais estéticas.
+   No final, a que tiver mais pontos ganha.
+   ========================================================= */
+
+var perguntasTeste = [
+  {
+    texto: "Qual lugar te dá mais paz?",
+    opcoes: [
+      { texto: "Um campo aberto com céu azul", pontos: { "Dreamcore": 2, "Frutiger Aero": 1, "Cottagecore": 1 } },
+      { texto: "Um shopping vazio de madrugada", pontos: { "Mallsoft": 2, "Vaporwave": 1, "Espaços Liminares": 1 } },
+      { texto: "Uma floresta cheia de cogumelos", pontos: { "Fairycore": 2, "Cottagecore": 1 } },
+      { texto: "Um quarto cheio de brinquedos", pontos: { "Kidcore": 2, "Nostalgiacore": 1 } }
+    ]
+  },
+  {
+    texto: "Escolha uma combinação de cores:",
+    opcoes: [
+      { texto: "Azul do céu e verde grama", pontos: { "Frutiger Aero": 2, "Dreamcore": 1 } },
+      { texto: "Rosa e azul neon", pontos: { "Vaporwave": 2, "Y2K": 1 } },
+      { texto: "Cores estouradas e piscando", pontos: { "Glitchcore": 2, "Kidcore": 1 } },
+      { texto: "Bege e amarelo de luz fluorescente", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } }
+    ]
+  },
+  {
+    texto: "Que som combina contigo?",
+    opcoes: [
+      { texto: "Música de elevador com eco", pontos: { "Mallsoft": 2, "Vaporwave": 1 } },
+      { texto: "Abertura de desenho animado", pontos: { "Kidcore": 2, "Nostalgiacore": 1 } },
+      { texto: "Barulho de internet discada", pontos: { "Webcore": 2, "Y2K": 1 } },
+      { texto: "Passarinhos e vento nas folhas", pontos: { "Fairycore": 2, "Cottagecore": 1 } }
+    ]
+  },
+  {
+    texto: "Escolha um objeto:",
+    opcoes: [
+      { texto: "Um celular de flip brilhante", pontos: { "Y2K": 2, "Nostalgiacore": 1 } },
+      { texto: "Um GIF piscando num site antigo", pontos: { "Webcore": 2, "Glitchcore": 1 } },
+      { texto: "Um DVD de filme da infância", pontos: { "Nostalgiacore": 2, "Kidcore": 1 } },
+      { texto: "Uma porta no meio do nada", pontos: { "Dreamcore": 2, "Weirdcore": 1 } }
+    ]
+  },
+  {
+    texto: "Que sensação você procura?",
+    opcoes: [
+      { texto: "Paz e aconchego", pontos: { "Cottagecore": 2, "Fairycore": 1 } },
+      { texto: "Estranheza curiosa", pontos: { "Weirdcore": 2, "Espaços Liminares": 1 } },
+      { texto: "Energia e caos", pontos: { "Glitchcore": 2, "Kidcore": 1 } },
+      { texto: "Um futuro limpo e otimista", pontos: { "Frutiger Aero": 2, "Y2K": 1 } }
+    ]
+  },
+  {
+    texto: "Qual seria tua foto de perfil?",
+    opcoes: [
+      { texto: "Foto granulada escrito \"você está aí?\"", pontos: { "Weirdcore": 2, "Dreamcore": 1 } },
+      { texto: "Estátua grega com fundo rosa", pontos: { "Vaporwave": 2 } },
+      { texto: "Personagem com brilho e estrelinhas", pontos: { "Y2K": 1, "Fairycore": 1, "Webcore": 1 } },
+      { texto: "Um corredor vazio e iluminado", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } }
+    ]
+  },
+  {
+    texto: "Qual tua hora favorita?",
+    opcoes: [
+      { texto: "3 da manhã", pontos: { "Espaços Liminares": 2, "Weirdcore": 1 } },
+      { texto: "Meio-dia de sol", pontos: { "Frutiger Aero": 1, "Kidcore": 1, "Dreamcore": 1 } },
+      { texto: "Fim de tarde", pontos: { "Vaporwave": 1, "Cottagecore": 1, "Nostalgiacore": 1 } },
+      { texto: "Noite com estrelas", pontos: { "Fairycore": 2, "Dreamcore": 1 } }
+    ]
+  },
+  {
+    texto: "Na internet, você...",
+    opcoes: [
+      { texto: "Teria um site pessoal cheio de GIFs", pontos: { "Webcore": 3 } },
+      { texto: "Faz edits com efeitos bugados", pontos: { "Glitchcore": 2, "Y2K": 1 } },
+      { texto: "Salva fotos de lugares estranhos", pontos: { "Weirdcore": 1, "Espaços Liminares": 1, "Dreamcore": 1 } },
+      { texto: "Assiste propagandas antigas", pontos: { "Nostalgiacore": 1, "Frutiger Aero": 1, "Mallsoft": 1 } }
+    ]
+  }
+];
+
+var telaTeste = document.getElementById("teste-tela");
+var progressoTeste = document.getElementById("teste-progresso");
+var botaoVoltarTeste = document.getElementById("teste-voltar");
+var botaoAvancarTeste = document.getElementById("teste-avancar");
+
+var passoTeste = 0;       // 0 = início, 1..8 = perguntas, 9 = resultado
+var respostasTeste = [];  // guarda qual opção foi escolhida em cada pergunta
+
+function comecarTeste() {
+  passoTeste = 0;
+  respostasTeste = [];
+  desenharTeste();
+}
+
+function calcularResultado() {
+  var placar = {};
+  for (var i = 0; i < esteticas.length; i++) {
+    placar[esteticas[i].nome] = 0;
+  }
+  for (var p = 0; p < perguntasTeste.length; p++) {
+    var opcao = perguntasTeste[p].opcoes[respostasTeste[p]];
+    for (var nome in opcao.pontos) {
+      placar[nome] = placar[nome] + opcao.pontos[nome];
+    }
+  }
+  // acha a maior pontuação (empate: sorteia entre as empatadas)
+  var maior = -1;
+  var vencedoras = [];
+  for (var est in placar) {
+    if (placar[est] > maior) {
+      maior = placar[est];
+      vencedoras = [est];
+    } else if (placar[est] === maior) {
+      vencedoras.push(est);
+    }
+  }
+  var nomeVencedora = sortear(vencedoras);
+  for (var k = 0; k < esteticas.length; k++) {
+    if (esteticas[k].nome === nomeVencedora) return esteticas[k];
+  }
+}
+
+function desenharTeste() {
+  var total = perguntasTeste.length;
+  telaTeste.innerHTML = "";
+  progressoTeste.style.width = (passoTeste / (total + 1) * 100) + "%";
+  botaoVoltarTeste.disabled = (passoTeste === 0);
+  botaoAvancarTeste.textContent = "Avançar >";
+  botaoAvancarTeste.disabled = false;
+
+  // tela de início
+  if (passoTeste === 0) {
+    telaTeste.innerHTML =
+      "<h2>Bem-vindo ao assistente de estéticas</h2>" +
+      "<p>Este assistente vai descobrir qual estética combina mais com você.</p><br>" +
+      "<p>São " + total + " perguntas rápidas. Não existe resposta errada, só escolha o que parecer mais com você.</p><br>" +
+      "<p>Clique em <b>Avançar</b> para continuar.</p>";
+    return;
+  }
+
+  // tela de resultado
+  if (passoTeste > total) {
+    var resultado = calcularResultado();
+    progressoTeste.style.width = "100%";
+    botaoAvancarTeste.textContent = "Refazer";
+
+    var capa = "";
+    if (resultado.imagem !== "") {
+      capa = "<img class='teste-resultado-capa' src='" + resultado.imagem + "' alt=''>";
+    } else {
+      capa = "<div class='teste-resultado-capa' style='background:" + degradeDasCores(resultado.cores) + "'></div>";
+    }
+
+    telaTeste.innerHTML =
+      "<p>Concluído! A tua estética é:</p>" +
+      "<div class='teste-resultado-nome'></div>" +
+      capa +
+      "<p class='teste-resultado-desc'></p>" +
+      "<div class='linha-botoes'><button class='botao-xp' id='teste-ver'>Ver estética</button></div>";
+    telaTeste.querySelector(".teste-resultado-nome").textContent = resultado.nome;
+    telaTeste.querySelector(".teste-resultado-desc").textContent = resultado.sensacao;
+    document.getElementById("teste-ver").onclick = function() {
+      mostrarEsteticaPeloNome(resultado.nome);
+    };
+    tocarPlim();
+    return;
+  }
+
+  // tela de pergunta
+  var pergunta = perguntasTeste[passoTeste - 1];
+  var cabecalho = document.createElement("div");
+  cabecalho.innerHTML = "<div class='teste-num'>Pergunta " + passoTeste + " de " + total + "</div><h2></h2>";
+  cabecalho.querySelector("h2").textContent = pergunta.texto;
+  telaTeste.appendChild(cabecalho);
+
+  botaoAvancarTeste.disabled = (respostasTeste[passoTeste - 1] === undefined);
+
+  for (let i = 0; i < pergunta.opcoes.length; i++) {
+    let linha = document.createElement("label");
+    linha.className = "teste-opcao";
+    if (respostasTeste[passoTeste - 1] === i) linha.classList.add("escolhida");
+    linha.innerHTML = "<input type='radio' name='resposta'><span></span>";
+    linha.querySelector("span").textContent = pergunta.opcoes[i].texto;
+    linha.querySelector("input").checked = (respostasTeste[passoTeste - 1] === i);
+    linha.onclick = function() {
+      respostasTeste[passoTeste - 1] = i;
+      var todas = telaTeste.querySelectorAll(".teste-opcao");
+      for (var t = 0; t < todas.length; t++) todas[t].classList.remove("escolhida");
+      linha.classList.add("escolhida");
+      botaoAvancarTeste.disabled = false;
+    };
+    telaTeste.appendChild(linha);
+  }
+}
+
+botaoAvancarTeste.onclick = function() {
+  if (passoTeste > perguntasTeste.length) {
+    comecarTeste();
+    return;
+  }
+  passoTeste++;
+  desenharTeste();
+};
+
+botaoVoltarTeste.onclick = function() {
+  if (passoTeste > 0) {
+    passoTeste--;
+    desenharTeste();
+  }
+};
+
+
+/* =========================================================
+   MEU COMPUTADOR
+   Cada item tem um "tipo":
+     "disco" ou "pasta" -> tem "itens" dentro
+     "txt"              -> abre no Bloco de notas
+     "img" / "som" / "exe" -> mostra uma mensagem
+   ========================================================= */
+
+var meuComputador = [
+  {
+    nome: "Disquete 3½ (A:)", tipo: "disquete",
+    msg: "A:\\ não está acessível. O dispositivo não está pronto.\n\ninsira um disquete... ou uma lembrança."
+  },
+  {
+    nome: "Lembranças (C:)", tipo: "disco",
+    itens: [
+      {
+        nome: "Infância", tipo: "pasta",
+        itens: [
+          { nome: "aniversario_8_anos.jpg", tipo: "img", msg: "a foto está toda borrada. dá pra ver um bolo e uma vela... mas ninguém em volta." },
+          { nome: "desenho_da_casa.bmp", tipo: "img", msg: "um desenho de giz de cera: uma casa, um sol e uma porta no meio do campo. igual à do lado de fora." },
+          { nome: "musica_do_recreio.mid", tipo: "som", msg: "tocando...\n\nvocê reconhece a música, mas não lembra de onde." },
+          { nome: "diario.txt", tipo: "txt", texto: "querido diário,\n\nhoje eu sonhei de novo com o campo.\na grama era macia e o céu tinha olhos,\nmas eles não davam medo.\n\nacho que eles só queriam que eu não fosse embora." }
+        ]
+      },
+      {
+        nome: "Escola", tipo: "pasta",
+        itens: [
+          { nome: "corredor_bloco_b.jpg", tipo: "img", msg: "um corredor vazio com luz amarelada. o relógio da parede marca 3:33." },
+          { nome: "trabalho_de_ciencias.doc", tipo: "exe", msg: "este arquivo foi criado numa versão do sonho que não existe mais." },
+          { nome: "bilhete.txt", tipo: "txt", texto: "se você achar isso, não conta pra ninguém:\n\no prompt de comando entende mais palavras do que ele mostra no \"ajuda\".\n\ntenta perguntar \"onde estou\"." }
+        ]
+      },
+      {
+        nome: "Fotos 2006", tipo: "pasta",
+        itens: [
+          { nome: "praia.jpg", tipo: "img", msg: "o mar está parado. tipo uma foto dentro da foto." },
+          { nome: "eu_e_ninguem.jpg", tipo: "img", msg: "tem um espaço vazio do seu lado, como se alguém tivesse sido apagado." },
+          { nome: "ceu.jpg", tipo: "img", msg: "só céu azul. dá uma paz enorme olhar." }
+        ]
+      },
+      { nome: "leia_me.txt", tipo: "txt", texto: "C:\\ é onde ficam as lembranças.\nD:\\ é onde ficam os sonhos.\n\nàs vezes elas se misturam." }
+    ]
+  },
+  {
+    nome: "Sonhos (D:)", tipo: "disco",
+    itens: [
+      {
+        nome: "Sonhos repetidos", tipo: "pasta",
+        itens: [
+          { nome: "a_escada_infinita.txt", tipo: "txt", texto: "eu desço a escada e ela nunca termina.\nem cada andar tem a mesma planta e o mesmo quadro torto.\n\nno andar 47 tinha uma porta aberta.\neu acordei antes de entrar." },
+          { nome: "a_piscina.txt", tipo: "txt", texto: "a piscina é coberta e a água é perfeitamente parada.\nnão tem ninguém, mas o eco das vozes continua." }
+        ]
+      },
+      {
+        nome: "Lugares", tipo: "pasta",
+        itens: [
+          { nome: "campo.jpg", tipo: "img", msg: "o campo do lado de fora. as flores parecem se mexer quando você não está olhando." },
+          { nome: "shopping_vazio.jpg", tipo: "img", msg: "a música ainda está tocando lá dentro." },
+          { nome: "senha.txt", tipo: "txt", texto: "pra quem veio da lixeira:\n\na senha é a coisa que mais te observa aqui.\n(ela fica no céu)\n\nno prompt de comando, digite:\ndesbloquear <senha>" }
+        ]
+      },
+      {
+        nome: "Pessoas sem rosto", tipo: "pasta",
+        itens: []
+      }
+    ]
+  }
+];
+
+// pasta secreta, só aparece depois de digitar a senha certa no prompt
+var pastaSecreta = {
+  nome: "???", tipo: "pasta",
+  itens: [
+    { nome: "do_outro_lado.txt", tipo: "txt", texto: "você conseguiu.\n\ndo outro lado da porta tem... outro campo.\nigualzinho a esse.\nsó que lá, as nuvens estão de olhos fechados.\n\nainda não terminei de construir esse lugar.\nvolte em outra versão.\n\n- indream" },
+    { nome: "porta_1.exe", tipo: "exe", msg: "carregando porta_1.exe...\n\n████████░░ 80%\n\nerro: a porta ainda está sendo construída." }
+  ]
+};
+
+function segredoDesbloqueado() {
+  try {
+    return localStorage.getItem("indream-segredo") === "sim";
+  } catch (erro) {
+    return false;
+  }
+}
+
+var caminhoPc = []; // lista dos índices das pastas abertas
+
+var pcItens = document.getElementById("pc-itens");
+var pcEndereco = document.getElementById("pc-endereco");
+var pcStatus = document.getElementById("pc-status");
+var tituloPc = document.getElementById("titulo-pc");
+
+var iconesPc = {
+  disco: "<svg viewBox='0 0 40 40'><rect x='3' y='12' width='34' height='18' rx='3' fill='#d8d4c4' stroke='#6a6a6a'/><rect x='6' y='22' width='20' height='3' fill='#9a9a9a'/><circle cx='31' cy='24' r='2' fill='#3fbd3f'/></svg>",
+  disquete: "<svg viewBox='0 0 40 40'><rect x='6' y='5' width='28' height='30' rx='2' fill='#2b3a67'/><rect x='12' y='5' width='16' height='10' fill='#c0c0c0'/><rect x='10' y='20' width='20' height='13' fill='#f2f2f2'/></svg>",
+  pasta: "<svg viewBox='0 0 40 40'><path d='M3 10 h12 l3 4 h19 v20 H3z' fill='#f5d36b' stroke='#b8952c'/><path d='M3 16 h34 v18 H3z' fill='#fbe08a' stroke='#b8952c'/></svg>",
+  txt: "<svg viewBox='0 0 40 40'><path d='M8 3 h17 l7 7 v27 H8z' fill='#fff' stroke='#7a7a7a'/><path d='M12 15 h16 M12 19 h16 M12 23 h16 M12 27 h10' stroke='#9cb8e0' stroke-width='1.5'/></svg>",
+  img: "<svg viewBox='0 0 40 40'><rect x='4' y='7' width='32' height='26' fill='#fff' stroke='#7a7a7a'/><rect x='7' y='10' width='26' height='20' fill='#8cc2fb'/><path d='M7 25 l8 -7 6 5 5 -4 7 6 v5 H7z' fill='#6cc24a'/></svg>",
+  som: "<svg viewBox='0 0 40 40'><path d='M8 3 h17 l7 7 v27 H8z' fill='#fff' stroke='#7a7a7a'/><path d='M17 28 v-12 l9 -2 v12' stroke='#2a62d6' stroke-width='2' fill='none'/><circle cx='15' cy='28' r='3' fill='#2a62d6'/><circle cx='24' cy='26' r='3' fill='#2a62d6'/></svg>",
+  exe: "<svg viewBox='0 0 40 40'><rect x='4' y='6' width='32' height='28' fill='#ece9d8' stroke='#6a6a6a'/><rect x='4' y='6' width='32' height='6' fill='#2a62d6'/><rect x='10' y='18' width='20' height='3' fill='#9a9a9a'/><rect x='10' y='24' width='14' height='3' fill='#9a9a9a'/></svg>"
+};
+
+// pega a lista de itens da pasta atual
+function itensDaPasta(caminho) {
+  var lista = meuComputador.slice();
+  var nomes = ["Meu Computador"];
+  for (var i = 0; i < caminho.length; i++) {
+    var item = lista[caminho[i]];
+    nomes.push(item.nome);
+    lista = item.itens.slice();
+    // a pasta secreta aparece dentro de D: quando desbloqueada
+    if (item.nome === "Sonhos (D:)" && segredoDesbloqueado()) {
+      lista.push(pastaSecreta);
+    }
+  }
+  return { itens: lista, nomes: nomes };
+}
+
+function abrirPasta(caminho) {
+  caminhoPc = caminho;
+  var pasta = itensDaPasta(caminho);
+
+  pcItens.innerHTML = "";
+  pcEndereco.textContent = pasta.nomes.join(" \\ ");
+  tituloPc.textContent = pasta.nomes[pasta.nomes.length - 1];
+  document.getElementById("pc-voltar").disabled = (caminho.length === 0);
+  pcStatus.textContent = pasta.itens.length + " objeto(s)";
+
+  if (pasta.itens.length === 0) {
+    pcItens.innerHTML = "<div class='pc-vazio'>Esta pasta está vazia.<br>(ou eles não querem ser vistos)</div>";
+    return;
+  }
+
+  for (let i = 0; i < pasta.itens.length; i++) {
+    let item = pasta.itens[i];
+    let botaoItem = document.createElement("button");
+    botaoItem.className = "pc-item";
+    botaoItem.innerHTML = (iconesPc[item.tipo] || iconesPc.txt) + "<span></span>";
+    botaoItem.querySelector("span").textContent = item.nome;
+    botaoItem.onclick = function() {
+      abrirItemPc(item, caminho.concat([i]));
+    };
+    pcItens.appendChild(botaoItem);
+  }
+}
+
+function abrirItemPc(item, novoCaminho) {
+  if (item.tipo === "disco" || item.tipo === "pasta") {
+    abrirPasta(novoCaminho);
+  } else if (item.tipo === "txt") {
+    abrirTextoNoBloco(item.nome, item.texto);
+  } else if (item.tipo === "disquete") {
+    mostrarMensagem("Meu Computador", item.msg, ["Repetir", "Cancelar"], iconeAviso);
+  } else {
+    mostrarMensagem(item.nome, item.msg, ["OK"], iconeInfo);
+  }
+}
+
+document.getElementById("pc-voltar").onclick = function() {
+  if (caminhoPc.length > 0) {
+    abrirPasta(caminhoPc.slice(0, -1));
+  }
+};
+
+
+/* =========================================================
+   PROMPT DE COMANDO
+   - "comandos": aparecem no "ajuda"
+   - "segredos": NÃO aparecem no "ajuda"
+
+   PRA ADICIONAR UM SEGREDO SEU, é só colocar uma linha assim
+   dentro de "segredos" (tudo minúsculo e sem acento):
+     "palavra": "o que vai aparecer na tela",
+   ========================================================= */
+
+var segredos = {
+  "onde estou": "C:\\Lembranças\\???\n\nlocal não encontrado.\nvocê está entre o C: e o D:.",
+  "quem esta ai": "só você.\n\n(por enquanto)",
+  "porta": "a porta já está aberta.\nvocê só precisa andar até ela.",
+  "dormir": "você já está dormindo.",
+  "ola": "olá.\nfaz tempo que ninguém digita aqui.",
+  "oi": "oi.\nvocê voltou.",
+  "333": "[03:33] alguém entrou\n[03:33] alguém entrou\n[03:33] alguém entrou\n[03:33] você entrou",
+  "3:33": "[03:33] alguém entrou\n[03:33] alguém entrou\n[03:33] alguém entrou\n[03:33] você entrou",
+  "socorro": "calma. aqui é seguro.\nas nuvens estão cuidando de você.",
+  "nuvem": "as nuvens piscaram pra você.",
+  "segredo": "segredos não se pedem.\nse encontram.\n\n(dica: lixeira)"
+};
+
+var saidaCmd = document.getElementById("cmd-saida");
+var entradaCmd = document.getElementById("cmd-entrada");
+var telaCmd = document.getElementById("cmd-tela");
+var historicoCmd = [];
+var posicaoHistorico = 0;
+
+function escreverCmd(texto) {
+  var linha = document.createElement("div");
+  linha.textContent = texto;
+  saidaCmd.appendChild(linha);
+  telaCmd.scrollTop = telaCmd.scrollHeight;
+}
+
+function focarCmd() {
+  setTimeout(function() { entradaCmd.focus(); }, 50);
+}
+
+// tira acento e deixa minúsculo (pra "Olá" e "ola" funcionarem igual)
+function normalizar(texto) {
+  return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[?!.]/g, "").replace(/\s+/g, " ").trim();
+}
+
+var comandos = {
+  "ajuda": function() {
+    escreverCmd(
+      "comandos disponíveis:\n\n" +
+      "  ajuda          mostra esta lista\n" +
+      "  dir            lista as pastas\n" +
+      "  cls            limpa a tela\n" +
+      "  data           mostra a data\n" +
+      "  hora           mostra a hora\n" +
+      "  ver            mostra a versão do indream\n" +
+      "  cor <nome>     muda a cor (verde, branco, rosa, azul, amarelo)\n" +
+      "  musica         toca ou pausa a música\n" +
+      "  abrir <nome>   abre um programa (esteticas, lixeira, notas,\n" +
+      "                 teste, computador, config)\n" +
+      "  sonhar         mostra um sonho aleatório\n" +
+      "  sair           fecha o prompt\n\n" +
+      "(alguns comandos não aparecem aqui.)"
+    );
+  },
+  "dir": function() {
+    escreverCmd(
+      " Pasta de C:\\indream\n\n" +
+      "  <DIR>   Lembranças\n" +
+      "  <DIR>   Sonhos\n" +
+      "  <DIR>   Lixeira\n" +
+      "          ceu.exe\n" +
+      "          porta.lnk\n" +
+      "          nao_acordar.bat\n\n" +
+      "  6 item(s)   ∞ bytes disponíveis"
+    );
+  },
+  "cls": function() {
+    saidaCmd.innerHTML = "";
+  },
+  "data": function() {
+    escreverCmd("a data atual é: " + new Date().toLocaleDateString("pt-BR") + "\n(ou pelo menos parece)");
+  },
+  "hora": function() {
+    escreverCmd("a hora atual é: " + new Date().toLocaleTimeString("pt-BR") + "\n(no sonho, o tempo passa diferente)");
+  },
+  "ver": function() {
+    escreverCmd("indream [versão " + VERSAO + "]\n(C) sonho corporation. todos os direitos sonhados.");
+  },
+  "musica": function() {
+    botaoTocar.click();
+    escreverCmd(tocando ? "♪ tocando: " + faixas[faixaAtual].nome : "música pausada.");
+  },
+  "sonhar": function() {
+    escreverCmd("> " + sortear(mensagensSonho));
+  },
+  "sair": function() {
+    janelaCmd.classList.add("hidden");
+  },
+  "acordar": function() {
+    var flash = document.createElement("div");
+    flash.id = "flash-acordar";
+    document.body.appendChild(flash);
+    setTimeout(function() { flash.remove(); }, 1300);
+    escreverCmd("tentando acordar...\n\n...\n\nfalhou. você ainda está aqui.");
+  },
+  "olhos": function() {
+    // todas as nuvens piscam juntas
+    var olhos = document.querySelectorAll(".olho");
+    for (var i = 0; i < olhos.length; i++) {
+      olhos[i].style.animationDuration = "0.6s";
+    }
+    setTimeout(function() {
+      for (var j = 0; j < olhos.length; j++) olhos[j].style.animationDuration = "";
+    }, 3000);
+    escreverCmd("elas estão olhando.");
+  }
+};
+
+// comandos que precisam de algo depois, tipo "cor verde"
+function comandoComArgumento(cmd, arg) {
+  if (cmd === "cor") {
+    var cores = { verde: "#33ff66", branco: "#ffffff", rosa: "#ff8fd8", azul: "#6fb7ff", amarelo: "#ffe066", cinza: "#c0c0c0" };
+    if (cores[arg]) {
+      telaCmd.style.setProperty("--cmd-cor", cores[arg]);
+      escreverCmd("cor alterada para " + arg + ".");
+    } else {
+      escreverCmd("cores: verde, branco, rosa, azul, amarelo, cinza");
+    }
+    return true;
+  }
+
+  if (cmd === "abrir") {
+    var programas = {
+      esteticas: janela, lixeira: janelaLixeira, notas: janelaNotas,
+      teste: janelaTeste, computador: janelaPc, config: janelaConfig
+    };
+    if (programas[arg]) {
+      abrirJanela(programas[arg]);
+      if (arg === "teste") comecarTeste();
+      if (arg === "computador") abrirPasta([]);
+      escreverCmd("abrindo " + arg + "...");
+    } else {
+      escreverCmd("programa não encontrado. use: esteticas, lixeira, notas, teste, computador, config");
+    }
+    return true;
+  }
+
+  if (cmd === "desbloquear") {
+    if (arg === "nuvem" || arg === "nuvens" || arg === "olho" || arg === "olhos") {
+      try { localStorage.setItem("indream-segredo", "sim"); } catch (erro) {}
+      escreverCmd("senha aceita.\n\numa pasta nova apareceu em Sonhos (D:).\nas nuvens estão felizes.");
+      tocarPlim();
+    } else if (arg === "") {
+      escreverCmd("desbloquear o quê?");
+    } else {
+      escreverCmd("senha incorreta.\n(ela fica no céu)");
+    }
+    return true;
+  }
+
+  return false;
+}
+
+function executarCmd(textoDigitado) {
+  escreverCmd("C:\\indream>" + textoDigitado);
+
+  var texto = normalizar(textoDigitado);
+  if (texto === "") return;
+
+  historicoCmd.push(textoDigitado);
+  posicaoHistorico = historicoCmd.length;
+
+  // 1) comando normal
+  if (comandos[texto]) {
+    comandos[texto]();
+    return;
+  }
+
+  // 2) segredo
+  if (segredos[texto]) {
+    escreverCmd(segredos[texto]);
+    return;
+  }
+
+  // 3) comando com argumento
+  var partes = texto.split(" ");
+  var cmd = partes[0];
+  var arg = partes.slice(1).join(" ");
+  if (comandoComArgumento(cmd, arg)) return;
+
+  escreverCmd("'" + textoDigitado + "' não é reconhecido como um comando interno\nou externo, um programa operável ou um sonho.");
+}
+
+entradaCmd.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    executarCmd(entradaCmd.value);
+    entradaCmd.value = "";
+  } else if (e.key === "ArrowUp") {
+    // seta pra cima: comando anterior
+    if (posicaoHistorico > 0) {
+      posicaoHistorico--;
+      entradaCmd.value = historicoCmd[posicaoHistorico];
+    }
+    e.preventDefault();
+  } else if (e.key === "ArrowDown") {
+    if (posicaoHistorico < historicoCmd.length - 1) {
+      posicaoHistorico++;
+      entradaCmd.value = historicoCmd[posicaoHistorico];
+    } else {
+      posicaoHistorico = historicoCmd.length;
+      entradaCmd.value = "";
+    }
+    e.preventDefault();
+  }
+});
+
+// tocar na tela preta foca o lugar de digitar
+telaCmd.addEventListener("click", function() {
+  entradaCmd.focus();
+});
+
+escreverCmd("indream [versão " + VERSAO + "]\n(C) sonho corporation. todos os direitos sonhados.\n\ndigite \"ajuda\" para ver os comandos.\n");
