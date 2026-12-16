@@ -1,0 +1,68 @@
+/* ===== TEMA =====
+   Aqui ficam as cores e medidas principais do site.
+   Mudou aqui, muda no site todo. */
+
+:root {
+  /* céu do cenário */
+  --fundo-desktop: linear-gradient(180deg, #4f8fe8 0%, #8cc2fb 28%, #cfe6fb 50%, #f6e9ef 60%, #f9efe0 70%);
+
+  /* brilho do sol */
+  --cor-sol: rgba(255, 250, 220, 0.95);
+
+  /* barra de tarefas e botão Iniciar (estilo XP) */
+  --barra-cor-1: #245edb;
+  --barra-cor-2: #3f8cf3;
+  --iniciar-cor-1: #3c9a3c;
+  --iniciar-cor-2: #2d7d2d;
+  --altura-barra: 40px;
+
+  /* fontes */
+  --fonte: Tahoma, Verdana, sans-serif;
+  --fonte-vhs: "VT323", "Courier New", monospace;
+  --fonte-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* cores do título VHS */
+  --titulo-cor-1: #ffffff;
+  --titulo-cor-2: #ffb8df;
+  --titulo-cor-3: #a9c8ff;
+  --vhs-vermelho: #ff2f6d;
+  --vhs-azul: #29e6ff;
+}
+
+/* ===== CORES DO CENÁRIO =====
+   Dia é o padrão. Pôr do sol e noite trocam as cores
+   quando o body ganha a classe "cena-tarde" ou "cena-noite". */
+
+:root {
+  --morro-1: #b9e3c4;
+  --morro-2: #8ccc9a;
+  --morro-3: #8fd66a;
+  --morro-4: #5fae3e;
+  --morro-5: #86d957;
+  --morro-6: #5cb33a;
+  --morro-7: #3a7f24;
+}
+
+body.cena-tarde {
+  --fundo-desktop: linear-gradient(180deg, #3b3f8f 0%, #a05a9e 25%, #f08a7a 45%, #ffc38a 58%, #ffe3b0 68%);
+  --cor-sol: rgba(255, 200, 120, 0.95);
+  --morro-1: #c9a3a8;
+  --morro-2: #a98a8f;
+  --morro-3: #9bb85e;
+  --morro-4: #6e8f3a;
+  --morro-5: #a3b84f;
+  --morro-6: #6f9136;
+  --morro-7: #3f5c22;
+}
+
+body.cena-noite {
+  --fundo-desktop: linear-gradient(180deg, #05061a 0%, #0f1645 35%, #26306e 55%, #3b3f7a 65%);
+  --cor-sol: rgba(235, 240, 255, 0.95);
+  --morro-1: #2b3a5c;
+  --morro-2: #22304d;
+  --morro-3: #1f4a3a;
+  --morro-4: #173a2c;
+  --morro-5: #1e5236;
+  --morro-6: #163d28;
+  --morro-7: #0d2618;
+}
