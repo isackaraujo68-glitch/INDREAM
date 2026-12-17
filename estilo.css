@@ -3009,3 +3009,14 @@ body.janelas-escuras .evento-sumiu {
 #leitura-assunto { margin-top: 8px; }
 #leitura-de { font-size: 12px; opacity: 0.75; }
 #leitura-texto { margin-top: 10px; white-space: pre-wrap; }
+
+
+/* =========================================================
+   PARTE 19.5
+   ========================================================= */
+
+/* ----- Mensagens: foto e botões (a janela volta ao tamanho da 0.19) ----- */
+#leitura-imagem { max-width: 100%; margin: 10px auto; border: 2px solid rgba(128, 128, 128, 0.5); }
+#leitura-opcoes { margin-top: 12px; }
+#leitura-opcoes button { margin: 0 8px 8px 0; }
+#leitura-resposta { margin-top: 10px; white-space: pre-wrap; }

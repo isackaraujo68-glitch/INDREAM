@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.19";
+var VERSAO = "0.19.6";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -2695,7 +2695,7 @@ function gravarDesenhos(lista) {
 // opções do filtro
 function montarFiltroGaleria() {
   var valorAntes = galeriaFiltro.value || "todas";
-  galeriaFiltro.innerHTML = "<option value='todas'>Todas</option><option value='desenhos'>Meus desenhos</option>";
+  galeriaFiltro.innerHTML = "<option value='todas'>Todas</option><option value='desenhos'>Meus desenhos</option><option value='achados'>???</option>";
   for (var i = 0; i < esteticas.length; i++) {
     var opcao = document.createElement("option");
     opcao.value = esteticas[i].nome;
@@ -2732,6 +2732,8 @@ function juntarItensGaleria(filtro) {
       lista.push({ tipo: "desenho", src: desenhos[d].imagem, legenda: "meu desenho · " + desenhos[d].quando, indice: d });
     }
   }
+
+  if (filtro === "todas" || filtro === "achados") lista = lista.concat(achadosGaleria());
 
   return lista;
 }
@@ -3464,7 +3466,7 @@ modoCampoBotao.onclick = function() {
    --------------------------------------------------------- */
 
 var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas",
-  "happypills", "mae", "bebe", "isac", "acorde5"];
+  "happypills", "mae", "bebe", "isac", "acorde5", "pilulas", "voluntario", "recompensa", "morse", "participar"];
 
 function segredosAchados() {
   try {
@@ -4228,3 +4230,144 @@ document.getElementById("fechar-mensagens").onclick = function() {
 tornarArrastavel(janelaMensagens);
 desenharMensagens();
 agendarMensagem();
+
+
+/* =========================================================
+   PARTE 19.5
+   ========================================================= */
+
+/* ----- mensagem da i.s.a.c (chega sozinha, logo no começo) ----- */
+caixaMensagens.push({
+  de: "i.s.a.c (empresa)",
+  assunto: "você já teve um dia triste e cinza?",
+  texto: "olá, voluntário(a).\n\nsabemos que alguns dias são tristes e cinzentos.\npor isso criamos as happy pills: pequenas pílulas feitas para deixar o dia feliz novamente.\n\nvocê gostaria de participar dos testes?\n\nas happy pills serão disponibilizadas ao público junto com a confirmação dos testes. quem se voluntariar receberá recompensas da empresa.\n\ni.s.a.c — sempre olhe pelo lado bom.",
+  imagem: "fotos/happy-pills.png",
+  pergunta: true,
+  fixa: true,
+  sim: "cadastro recebido!\n\nobrigado por escolher ser feliz. as happy pills serão disponibilizadas assim que os testes forem confirmados, e você receberá a sua recompensa da i.s.a.c.\n\nfique atento(a) às suas mensagens.",
+  nao: "tudo bem.\n\na oferta continua aqui, caso você mude de ideia."
+});
+var idHappy = caixaMensagens.length - 1;
+if (!estadoMsgs.respostas) estadoMsgs.respostas = {};
+
+// as mensagens "fixa" chegam antes das aleatórias
+function receberMensagem() {
+  var faltam = [], fixas = [];
+  for (var i = 1; i < caixaMensagens.length; i++) {
+    if (estadoMsgs.recebidas.indexOf(i) < 0) {
+      faltam.push(i);
+      if (caixaMensagens[i].fixa) fixas.push(i);
+    }
+  }
+  if (faltam.length === 0) return false;
+  var sorteio = fixas.length ? fixas : faltam;
+  estadoMsgs.recebidas.push(sorteio[Math.floor(Math.random() * sorteio.length)]);
+  salvarMsgs();
+  desenharMensagens();
+  return true;
+}
+
+setTimeout(function() {
+  if (estadoMsgs.recebidas.indexOf(idHappy) < 0) {
+    estadoMsgs.recebidas.push(idHappy);
+    salvarMsgs();
+    desenharMensagens();
+  }
+}, 60000);
+
+function abrirMensagem(id) {
+  var m = caixaMensagens[id];
+  document.getElementById("leitura-de").textContent = "De: " + m.de;
+  document.getElementById("leitura-assunto").textContent = m.assunto;
+  document.getElementById("leitura-texto").textContent = m.texto;
+
+  var img = document.getElementById("leitura-imagem");
+  if (m.imagem) { img.src = m.imagem; img.style.display = "block"; } else { img.style.display = "none"; }
+
+  var opcoes = document.getElementById("leitura-opcoes");
+  var resposta = document.getElementById("leitura-resposta");
+  opcoes.innerHTML = "";
+  resposta.textContent = "";
+  if (m.pergunta) {
+    var r = estadoMsgs.respostas[id];
+    if (r) {
+      resposta.textContent = (r === "sim") ? m.sim : m.nao;
+    } else {
+      [["Quero participar", "sim"], ["Não, obrigado", "nao"]].forEach(function(o) {
+        var b = document.createElement("button");
+        b.className = "botao-xp";
+        b.textContent = o[0];
+        b.onclick = function() {
+          estadoMsgs.respostas[id] = o[1];
+          salvarMsgs();
+          if (o[1] === "sim") registrarSegredo("participar");
+          abrirMensagem(id);
+        };
+        opcoes.appendChild(b);
+      });
+    }
+  }
+
+  if (estadoMsgs.lidas.indexOf(id) < 0) { estadoMsgs.lidas.push(id); salvarMsgs(); }
+  listaMsgs.classList.add("hidden");
+  painelLeitura.classList.remove("hidden");
+  desenharMensagens();
+}
+
+/* ----- segredos novos no prompt ----- */
+comandos["pilulas"] = function() {
+  escreverCmd("happy pills — fase de testes\n\nvoluntários: poucos.\nefeitos observados: [arquivo corrompido]\n\nsempre olhe pelo lado bom.");
+  registrarSegredo("pilulas");
+};
+comandos["voluntario"] = function() {
+  escreverCmd("lista de voluntários:\n\n1. ???\n2. ???\n3. você?\n\n(o campo de assinatura está em branco)");
+  registrarSegredo("voluntario");
+};
+comandos["recompensa"] = function() {
+  escreverCmd("recompensa i.s.a.c:\n\numa pílula.\numa vaga.\num lugar na fila.\n\nnão pergunte pra onde a fila anda.");
+  registrarSegredo("recompensa");
+};
+comandos["morse"] = function() {
+  escreverCmd("pontos e traços.\n\nquem escreveu o marcos_esta_aqui.pdf\nsabia que você ia procurar.");
+  registrarSegredo("morse");
+};
+comandos["testes"] = function() {
+  escreverCmd("testes em andamento.\nparticipantes: ?\nconfirmados: 0\n\nlogo você vai ver o resultado.");
+};
+
+/* ----- coisas estranhas na Galeria ----- */
+function svgGaleria(corpo) {
+  return "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>" + corpo + "</svg>");
+}
+
+function achadosGaleria() {
+  var olhos = "<rect width='400' height='300' fill='#d9d4c7'/>";
+  for (var y = 0; y < 4; y++) {
+    for (var x = 0; x < 6; x++) {
+      var cx = 40 + x * 64, cy = 40 + y * 70;
+      olhos += "<ellipse cx='" + cx + "' cy='" + cy + "' rx='22' ry='13' fill='#fff' stroke='#222'/><circle cx='" + (cx - 9) + "' cy='" + cy + "' r='7' fill='#222'/>";
+    }
+  }
+  return [
+    { tipo: "foto", legenda: "IMG_0003.jpg · não lembro de ter tirado essa.",
+      src: svgGaleria("<rect width='400' height='300' fill='#9aa0a6'/><rect y='190' width='400' height='110' fill='#7d8a74'/><rect x='198' y='181' width='4' height='15' fill='#111'/><circle cx='200' cy='178' r='3.5' fill='#111'/>") },
+    { tipo: "foto", legenda: "IMG_0007.jpg · todos olhando pra mesma direção.", src: svgGaleria(olhos) },
+    { tipo: "foto", legenda: "piscina_2.jpg · não tem ninguém. a água está parada.",
+      src: svgGaleria("<rect width='400' height='300' fill='#6ec6e8'/><path d='M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300' stroke='#b8e8f7' stroke-width='3'/><text x='340' y='286' font-size='14' fill='#fff' font-family='monospace'>3:33</text>") },
+    { tipo: "foto", legenda: "sem_titulo.bmp · feliz?",
+      src: svgGaleria("<rect width='400' height='300' fill='#8d9298'/><g transform='rotate(-25 200 150)'><rect x='140' y='125' width='120' height='50' rx='25' fill='#fff'/><rect x='200' y='125' width='60' height='50' rx='25' fill='#f4d35e'/></g><text x='186' y='260' font-size='30' fill='#fff' font-family='monospace'>:)</text>") },
+    { tipo: "foto", legenda: "IMG_0033.jpg · essa porta não estava aí ontem.",
+      src: svgGaleria("<rect width='400' height='300' fill='#26262b'/><polygon points='170,60 230,60 230,260 170,260' fill='#fff3b0'/><polygon points='170,60 130,75 130,245 170,260' fill='#5b4636'/><rect x='120' y='260' width='160' height='4' fill='#111'/>") }
+  ];
+}
+
+
+/* ----- PARTE 19.6: mais texto nas mensagens ----- */
+var textosExtras = {"0": "este é o seu endereço aqui dentro. ele não aparece em nenhum mapa, mas todo mundo que passa por aqui acaba achando o caminho.\n\nse você sentir que já leu essa mensagem antes, está tudo certo. é normal.", "1": "p.s.: a gente também não sabe por que tem olhos. foi a primeira coisa que aprendemos a fazer.\n\nquando você não está olhando, a gente conversa sobre o tamanho das nuvens dos outros. a gente acha que as suas são as mais bonitas.", "2": "se você escutar o sinal de novo, não precisa correr. o recreio acabou, mas ninguém vai te chamar atenção.\n\nas crianças ainda estão lá. elas só ficaram quietas pra você poder pensar.", "3": "a gente tirou aquela foto numa tarde de verão. você estava sorrindo e olhando pra algo fora do quadro.\n\neu fiquei tentando descobrir o que era. até hoje não consegui.\n\nse você lembrar, me conta.", "4": "p.s.: quando eu abrir, vai ter luz. bastante luz.\nnão precisa trazer nada. só traga a vontade de entrar.\n\npela minha experiência, ninguém nunca traz.", "5": "previsão pros próximos dias:\n\nsegunda: chuva sem barulho.\nterça: chuva de lembranças pequenas.\nquarta: o céu fica de olho fechado.\nquinta: tudo igual, mas um pouco mais lento.\n\nmantenha as janelas abertas.", "6": "obs.: se você respondeu e a mensagem não foi enviada, ela foi enviada mesmo assim.\n\nnão tem como cancelar. a gente já leu.", "7": "condições: válido para uma lembrança por pessoa. não cumulativo com outras saudades. proibido o uso em dias de chuva.\n\nboa compra.\n\n(a loja está sempre aberta. o funcionário nunca sai.)", "8": "caso o aviso não tenha sido lido, ele será reenviado.\n\ncaso ele tenha sido lido, ele será reenviado também.\n\nobrigado pela compreensão.", "9": "a gente fez as contas: 3:33 aparece uma vez por dia e uma vez por noite.\nvocê só costuma ver uma delas.\n\npra quem olha a outra, deixamos a luz acesa."};
+for (var chaveExtra in textosExtras) {
+  if (caixaMensagens[chaveExtra]) caixaMensagens[chaveExtra].texto += "\n\n" + textosExtras[chaveExtra];
+}
+
+// mensagens novas (copie uma linha e mude pra adicionar mais)
+var mensagensNovas196 = [{"de": "caixa_de_entrada", "assunto": "você tem 0 mensagens", "texto": "isso é estranho.\nvocê tem 0 mensagens, mas tem várias abertas.\n\nacho que o sistema se confundiu. ele faz isso quando você fica tempo demais no mesmo lugar.\n\nse quiser, pode piscar. a gente finge que não viu.\n\np.s.: não adianta tentar contar de novo. o número muda."}, {"de": "colega_do_bloco_b", "assunto": "o corredor", "texto": "lembra do corredor do bloco B? aquele com a luz amarelada?\n\nontem eu voltei lá. o relógio da parede continuava marcando 3:33.\nacho que ele nunca andou.\n\nas portas das salas estão todas abertas, mas não tem ninguém dentro. só as cadeiras viradas pra frente, esperando a aula começar.\n\neu não entrei. fiquei só olhando.\n\nse você quiser ir comigo, é só falar. mas vamos de dia."}, {"de": "radio_do_sonho", "assunto": "pedido de música", "texto": "alguém pediu uma música pra você.\nnão sabemos o nome dela. não sabemos quem pediu.\n\nela está tocando agora, bem baixinho, no fundo de todas as outras. se você prestar atenção, dá pra ouvir.\n\nmas não presta atenção demais.\n\nquem escutou muito tempo disse que a música parece uma lembrança que ainda não aconteceu."}, {"de": "nuvem_03", "assunto": "desculpa pelo susto", "texto": "ontem a gente piscou todas ao mesmo tempo. foi sem querer.\n\na gente estava treinando. é difícil piscar em grupo quando cada uma olha pra um lugar.\n\nse você se assustou, pedimos desculpas. se você gostou, pedimos ainda mais desculpas, porque não vai se repetir.\n\nobrigado por olhar de volta."}, {"de": "sistema", "assunto": "backup concluído", "texto": "backup das lembranças: 100%\n\narquivos salvos: 4.213\narquivos que você lembra: 11\narquivos que você jura que nunca viu: 3\n\nlocal do backup: C:\\Lembranças\\???\n\nnão é possível restaurar. mas é possível visitar."}, {"de": "cafe_do_fim_da_rua", "assunto": "cardápio de hoje", "texto": "hoje temos:\n\n- café com saudade (pequeno)\n- café com saudade (grande)\n- pão de queijo da casa da avó\n- suco de laranja que você tomava no recreio\n- sobremesa surpresa (não pergunte)\n\naceitamos pagamento em lembranças. troco em lembranças também.\n\nfechamos quando você acordar."}, {"de": "andar_47", "assunto": "a escada", "texto": "oi. sou do andar 47.\n\nvocê desceu a escada aquela noite e parou na minha porta, lembra? ela estava aberta.\nacho que você ficou com medo. normal.\n\nmas eu só queria avisar que a porta ainda está aberta. eu deixei acesa a luz da sala, caso você mude de ideia.\n\nnão tem pressa. a escada não acaba mesmo."}, {"de": "voce_de_amanha", "assunto": "não conta pra mim", "texto": "eu sei que você está lendo isso hoje.\nmas eu estou escrevendo amanhã.\n\né complicado, mas acredita: tá tudo bem.\n\nsó não conta pra mim o que você sonhou. eu quero ser surpreendido(a)."}];
+for (var iNova = 0; iNova < mensagensNovas196.length; iNova++) caixaMensagens.push(mensagensNovas196[iNova]);
