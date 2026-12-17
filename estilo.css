@@ -58,6 +58,7 @@ body {
 #nuvens {
   position: absolute;
   inset: 0;
+  pointer-events: none; /* deixa tocar no sol através das nuvens */
 }
 
 .nuvem {
@@ -1934,4 +1935,490 @@ body.barra-classica .teste-opcao.escolhida {
   background: #000080;
   color: white;
   border-color: #000080;
+}
+
+/* =========================================================
+   GALERIA
+   ========================================================= */
+
+#janela-galeria {
+  top: 50px;
+  left: 10px;
+  width: 95%;
+  max-width: 520px;
+}
+
+#galeria-contagem {
+  margin-left: auto;
+  color: #666;
+}
+
+#galeria-palco {
+  position: relative;
+  height: 42vh;
+  max-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b1b24;
+}
+
+#galeria-imagem {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+#galeria-capa {
+  width: 70%;
+  height: 70%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  color: white;
+  font-size: 13px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  border: 3px solid white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.galeria-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 50px;
+  color: white;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+.galeria-seta:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#galeria-anterior { left: 6px; }
+#galeria-proxima { right: 6px; }
+
+#galeria-legenda {
+  padding: 6px 10px;
+  font-size: 13px;
+  text-align: center;
+  background: #f4f2e8;
+  border-bottom: 1px solid #c0bcae;
+}
+
+#galeria-miniaturas {
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  overflow-x: auto;
+  background: white;
+}
+
+.miniatura {
+  flex-shrink: 0;
+  width: 56px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+.miniatura.atual {
+  border-color: #316ac5;
+}
+
+.galeria-acoes {
+  margin: 0;
+  padding: 6px;
+}
+
+/* =========================================================
+   RÁDIO DO SONHO
+   ========================================================= */
+
+#janela-radio {
+  top: 70px;
+  left: 20px;
+  width: 92%;
+  max-width: 400px;
+}
+
+#radio-corpo {
+  padding: 8px;
+  background: linear-gradient(180deg, #2b2350, #13102a);
+}
+
+#radio-visual {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #4a4280;
+  border-radius: 4px;
+  background: #07061a;
+}
+
+#radio-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 4px 8px;
+  color: #9ff0ff;
+  font-family: var(--fonte-vhs);
+  font-size: 20px;
+  background: #07061a;
+  border: 1px solid #4a4280;
+}
+
+#radio-nome {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#radio-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radio-botao {
+  width: 38px;
+  height: 38px;
+  color: white;
+  font-size: 16px;
+  border: 1px solid #8a80d0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8a7ae0, #3a2f80);
+  cursor: pointer;
+}
+
+.radio-play {
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  background: radial-gradient(circle at 35% 30%, #ff9ad8, #a0307a);
+}
+
+.radio-botao.ligado {
+  box-shadow: 0 0 8px 2px #ff8fd8;
+}
+
+#radio-volume {
+  flex: 1;
+  min-width: 60px;
+  accent-color: #ff8fd8;
+}
+
+#radio-lista {
+  list-style: none;
+  margin-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  border: 1px solid #4a4280;
+}
+
+#radio-lista li {
+  padding: 6px 8px;
+  color: #c9c3ff;
+  font-family: var(--fonte-vhs);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#radio-lista li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#radio-lista li.atual {
+  color: #ff8fd8;
+  background: rgba(255, 143, 216, 0.12);
+}
+
+/* =========================================================
+   PAINT
+   ========================================================= */
+
+#janela-paint {
+  top: 40px;
+  left: 6px;
+  width: 97%;
+  max-width: 660px;
+}
+
+.paint-ferramentas {
+  flex-wrap: wrap;
+}
+
+.paint-ferramenta {
+  width: 34px;
+  height: 30px;
+  font-size: 16px;
+  background: linear-gradient(#ffffff, #e3e0d0);
+  border: 1px solid #8a8a8a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.paint-ferramenta.ativa {
+  background: #c9dcff;
+  border-color: #316ac5;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+#paint-area {
+  padding: 6px;
+  background: #808080;
+}
+
+#paint-tela {
+  display: block;
+  width: 100%;
+  max-width: calc(46vh * 640 / 440); /* mantém o formato sem deixar faixas */
+  height: auto;
+  margin: 0 auto;
+  background: white;
+  touch-action: none; /* desenhar com o dedo não rola a página */
+  cursor: crosshair;
+}
+
+.paint-cores-barra {
+  gap: 8px;
+}
+
+#paint-cor-atual {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+#paint-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.paint-cor {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #555;
+  cursor: pointer;
+}
+
+.paint-salvar {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* =========================================================
+   CAMPO DE NUVENS
+   ========================================================= */
+
+#janela-campo {
+  top: 60px;
+  left: 14px;
+  width: auto;
+  max-width: 96vw;
+}
+
+#campo-recorde {
+  font-size: 11px;
+  color: #666;
+}
+
+#campo-corpo {
+  padding: 8px;
+  background: #c0c0c0;
+}
+
+#campo-placar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 5px;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.campo-led {
+  min-width: 52px;
+  padding: 0 4px;
+  color: #ff2020;
+  font-family: var(--fonte-vhs);
+  font-size: 28px;
+  line-height: 1;
+  text-align: center;
+  background: #000;
+}
+
+#campo-rosto {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  line-height: 1;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  cursor: pointer;
+}
+
+#campo-grade {
+  display: grid;
+  border: 3px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.celula {
+  width: var(--tam-celula, 34px);
+  height: var(--tam-celula, 34px);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: calc(var(--tam-celula, 34px) * 0.55);
+  font-weight: bold;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+}
+
+.celula.aberta {
+  border: 1px solid #9a9a9a;
+  background: #e4e4ea;
+  cursor: default;
+}
+
+.celula.marcada {
+  color: #d01010;
+}
+
+.celula.nuvem-explodiu {
+  background: #ff8fa8;
+}
+
+.celula svg {
+  width: 80%;
+  height: 80%;
+}
+
+.n1 { color: #1a3fd0; }
+.n2 { color: #1f7a1f; }
+.n3 { color: #d01010; }
+.n4 { color: #0a1a7a; }
+.n5 { color: #7a1010; }
+.n6 { color: #108080; }
+.n7 { color: #000; }
+.n8 { color: #707070; }
+
+#campo-dica {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #333;
+  text-align: center;
+}
+
+/* =========================================================
+   SEGREDOS
+   ========================================================= */
+
+/* rebobinar a fita */
+#rebobinar {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  padding: 14px 16px;
+  color: white;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(26px, 6vw, 40px);
+  text-shadow: 2px 0 var(--vhs-vermelho), -2px 0 var(--vhs-azul);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 9px);
+  animation: rew-linhas 0.25s linear infinite;
+}
+
+@keyframes rew-linhas {
+  from { background-position: 0 0; }
+  to { background-position: 0 -36px; }
+}
+
+body.rebobinando #desktop {
+  animation: rew-tremer 0.18s steps(2) infinite;
+  filter: saturate(1.6) contrast(1.2);
+}
+
+@keyframes rew-tremer {
+  0% { transform: translate(0, 0) skewX(0); }
+  50% { transform: translate(-6px, 3px) skewX(-2deg); }
+  100% { transform: translate(5px, -2px) skewX(2deg); }
+}
+
+/* o sol (ou a lua) vira um olho */
+#sol svg {
+  position: absolute;
+  left: 15%;
+  top: 30%;
+  width: 70%;
+  height: 40%;
+}
+
+body.titulo-glitch #logo {
+  animation: fita-tremer 0.3s infinite;
+}
+
+body.titulo-glitch #logo::before,
+body.titulo-glitch #logo::after {
+  animation-duration: 0.4s;
+}
+
+/* nuvens coloridas (código secreto) */
+body.nuvens-arco-iris #nuvens {
+  animation: arco-iris 2s linear infinite;
+}
+
+@keyframes arco-iris {
+  from { filter: hue-rotate(0deg) saturate(3) sepia(0.5); }
+  to { filter: hue-rotate(360deg) saturate(3) sepia(0.5); }
+}
+
+/* Windows 95 nos apps novos */
+body.barra-classica #galeria-legenda,
+body.barra-classica #campo-corpo {
+  background: #c0c0c0;
+}
+
+/* celular em pé: ícones um pouco menores pra caber mais em cada coluna */
+@media (max-width: 600px) {
+  .icone {
+    width: 68px;
+    padding: 2px;
+  }
+
+  .icone svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .icone span {
+    font-size: 10px;
+  }
 }

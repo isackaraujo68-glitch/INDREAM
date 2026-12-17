@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.16">
-  <link rel="stylesheet" href="estilo.css?v=0.16">
+  <link rel="stylesheet" href="tema.css?v=0.17">
+  <link rel="stylesheet" href="estilo.css?v=0.17">
 </head>
 <body>
 
@@ -162,6 +162,59 @@
           <path d="M13 22 v-6 M22 30 v6 M31 22 v-6" stroke="#999" stroke-width="1.5"/>
         </svg>
         <span>Linha do tempo</span>
+      </button>
+
+      <button class="icone" id="icone-galeria">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="9" width="40" height="30" rx="2" fill="#fff" stroke="#6a6a6a"/>
+          <rect x="8" y="13" width="32" height="22" fill="#8cc2fb"/>
+          <circle cx="33" cy="19" r="3.5" fill="#fff4a8"/>
+          <path d="M8 31 l9 -9 7 6 5 -4 11 9 v2 H8z" fill="#6cc24a"/>
+        </svg>
+        <span>Galeria</span>
+      </button>
+
+      <button class="icone" id="icone-radio">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="14" width="40" height="26" rx="4" fill="#ff8fd8" stroke="#8a3a6a"/>
+          <circle cx="16" cy="27" r="8" fill="#2b1a3a"/>
+          <circle cx="16" cy="27" r="3" fill="#b4a7ff"/>
+          <rect x="28" y="20" width="12" height="5" rx="1" fill="#9ff0ff"/>
+          <circle cx="31" cy="32" r="2" fill="#2b1a3a"/>
+          <circle cx="37" cy="32" r="2" fill="#2b1a3a"/>
+          <path d="M12 14 L30 4" stroke="#6a6a6a" stroke-width="2"/>
+        </svg>
+        <span>Rádio do sonho</span>
+      </button>
+
+      <button class="icone" id="icone-paint">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 5 C12 5 4 13 4 23 c0 9 7 15 14 13 4 -1 2 -6 6 -7 4 -1 8 3 13 0 C44 26 44 5 24 5z" fill="#f5e6c8" stroke="#8a7a62"/>
+          <circle cx="14" cy="17" r="3.5" fill="#ff3b30"/>
+          <circle cx="24" cy="12" r="3.5" fill="#ffcc00"/>
+          <circle cx="34" cy="16" r="3.5" fill="#34c759"/>
+          <circle cx="12" cy="27" r="3.5" fill="#007aff"/>
+          <path d="M30 44 L42 28" stroke="#8a5a2a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 28 l3 -4" stroke="#ff71ce" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>Paint</span>
+      </button>
+
+      <button class="icone" id="icone-campo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" fill="#c0c0c0" stroke="#6a6a6a"/>
+          <path d="M4 17 H44 M4 30 H44 M17 4 V44 M30 4 V44" stroke="#808080"/>
+          <rect x="5" y="5" width="12" height="12" fill="#e8e8e8"/>
+          <text x="23.5" y="27" font-size="10" font-weight="bold" fill="#1a3fd0" font-family="Tahoma">1</text>
+          <g transform="translate(31 30)">
+            <ellipse cx="6.5" cy="8" rx="6" ry="3.5" fill="#fff"/>
+            <circle cx="4" cy="6" r="3.5" fill="#fff"/>
+            <circle cx="8" cy="5" r="4" fill="#fff"/>
+            <ellipse cx="6.5" cy="7" rx="3" ry="1.6" fill="#fff" stroke="#333" stroke-width="0.8"/>
+            <circle cx="6.5" cy="7" r="1" fill="#3a6fd0"/>
+          </g>
+        </svg>
+        <span>Campo de Nuvens</span>
       </button>
     </div>
 
@@ -367,6 +420,118 @@
     </div>
   </div>
 
+  <!-- ===== GALERIA ===== -->
+  <div id="janela-galeria" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Visualizador de imagens do sonho</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div class="barra-ferramentas">
+      <label>Mostrar:
+        <select id="galeria-filtro"></select>
+      </label>
+      <span id="galeria-contagem"></span>
+    </div>
+    <div id="galeria-palco">
+      <img id="galeria-imagem" alt="" class="hidden">
+      <div id="galeria-capa" class="hidden"></div>
+      <button class="galeria-seta" id="galeria-anterior" aria-label="anterior">◀</button>
+      <button class="galeria-seta" id="galeria-proxima" aria-label="próxima">▶</button>
+    </div>
+    <div id="galeria-legenda"></div>
+    <div id="galeria-miniaturas"></div>
+    <div class="linha-botoes galeria-acoes">
+      <button class="botao-xp" id="galeria-baixar">Baixar</button>
+      <button class="botao-xp" id="galeria-apagar">Apagar desenho</button>
+    </div>
+  </div>
+
+  <!-- ===== RÁDIO DO SONHO ===== -->
+  <div id="janela-radio" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Rádio do sonho</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div id="radio-corpo">
+      <canvas id="radio-visual" width="400" height="160"></canvas>
+      <div id="radio-info">
+        <div id="radio-nome">nenhuma música tocando</div>
+        <div id="radio-tempo">00:00</div>
+      </div>
+      <div id="radio-controles">
+        <button class="radio-botao" id="radio-anterior" title="Anterior">⏮</button>
+        <button class="radio-botao radio-play" id="radio-tocar" title="Tocar">▶</button>
+        <button class="radio-botao" id="radio-proxima" title="Próxima">⏭</button>
+        <button class="radio-botao" id="radio-aleatorio" title="Aleatório">🔀</button>
+        <input type="range" id="radio-volume" min="0" max="100">
+      </div>
+      <ul id="radio-lista"></ul>
+    </div>
+  </div>
+
+  <!-- ===== PAINT ===== -->
+  <div id="janela-paint" class="janela-xp hidden">
+    <div class="titulo">
+      <span>sem título - Paint do sonho</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div class="barra-ferramentas paint-ferramentas">
+      <button class="paint-ferramenta ativa" data-ferramenta="pincel" title="Pincel">🖌️</button>
+      <button class="paint-ferramenta" data-ferramenta="borracha" title="Borracha">🧽</button>
+      <button class="paint-ferramenta" data-ferramenta="balde" title="Balde de tinta">🪣</button>
+      <select id="paint-tamanho" title="Tamanho">
+        <option value="3">fino</option>
+        <option value="8" selected>médio</option>
+        <option value="18">grosso</option>
+        <option value="36">enorme</option>
+      </select>
+      <button class="botao-xp" id="paint-desfazer" title="Desfazer">↶</button>
+      <button class="botao-xp" id="paint-limpar">Limpar</button>
+    </div>
+    <div id="paint-area">
+      <canvas id="paint-tela" width="640" height="440"></canvas>
+    </div>
+    <div class="barra-ferramentas paint-cores-barra">
+      <div id="paint-cor-atual" title="cor atual"></div>
+      <div id="paint-paleta"></div>
+    </div>
+    <div class="barra-ferramentas">
+      <label>Paleta:
+        <select id="paint-paletas"></select>
+      </label>
+      <div class="paint-salvar">
+        <button class="botao-xp" id="paint-salvar">Salvar na galeria</button>
+        <button class="botao-xp" id="paint-baixar">Baixar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CAMPO DE NUVENS ===== -->
+  <div id="janela-campo" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Campo de Nuvens</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div class="barra-ferramentas">
+      <select id="campo-nivel">
+        <option value="0">Cochilo</option>
+        <option value="1">Sono profundo</option>
+        <option value="2">Pesadelo</option>
+      </select>
+      <button class="botao-xp" id="campo-modo">⛏ abrir</button>
+      <span id="campo-recorde"></span>
+    </div>
+    <div id="campo-corpo">
+      <div id="campo-placar">
+        <div class="campo-led" id="campo-restantes">000</div>
+        <button id="campo-rosto">🙂</button>
+        <div class="campo-led" id="campo-tempo">000</div>
+      </div>
+      <div id="campo-grade"></div>
+      <div id="campo-dica">toque pra abrir · segure (ou botão direito) pra marcar ⚑</div>
+    </div>
+  </div>
+
   <!-- ===== MENU INICIAR ===== -->
   <div id="start-menu" class="hidden">
     <div class="menu-topo">indream</div>
@@ -415,9 +580,12 @@
     </div>
   </div>
 
+  <!-- efeito de rebobinar (segredo) -->
+  <div id="rebobinar" class="hidden">◀◀ REW</div>
+
   <!-- aviso de "copiado!" -->
   <div id="aviso-copiado" class="hidden">cor copiada!</div>
 
-  <script src="script.js?v=0.16"></script>
+  <script src="script.js?v=0.17"></script>
 </body>
 </html>

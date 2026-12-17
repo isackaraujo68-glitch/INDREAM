@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.16";
+var VERSAO = "0.17";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -324,7 +324,8 @@ var esteticas = [
     sensacao: "Conforto e estranheza ao mesmo tempo. Parece uma lembrança de infância que você não sabe se aconteceu de verdade, como estar dentro de um sonho bom que pode virar esquisito a qualquer momento.",
     elementos: ["Céu azul com nuvens fofas", "Campos verdes e portas no meio do nada", "Piscinas e corredores vazios", "Brinquedos e quartos de criança", "Frases soltas tipo \"acorde\" ou \"você está seguro aqui\""],
     cores: ["#8cc2fb", "#ffffff", "#ffd6ec", "#86d957", "#fff4c9"],
-    imagem: "fotos/dreamcore.jpg"
+    imagem: "fotos/dreamcore.jpg",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Weirdcore",
@@ -336,7 +337,8 @@ var esteticas = [
     sensacao: "Desconforto curioso. A imagem parece normal, mas tem algo errado que você não consegue explicar. Dá aquele frio na barriga de \"onde eu tô?\".",
     elementos: ["Fotos de baixa qualidade e granuladas", "Textos com fontes simples jogados na imagem", "Olhos e rostos fora do lugar", "Setas, estrelas e símbolos de computador antigo", "Lugares comuns que parecem errados"],
     cores: ["#1e2a78", "#e8e8e8", "#c4302b", "#2f6b2f", "#f2e64b"],
-    imagem: "fotos/weirdcore.jpg"
+    imagem: "fotos/weirdcore.jpg",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Frutiger Aero",
@@ -348,7 +350,8 @@ var esteticas = [
     sensacao: "Frescor e esperança. Parece um futuro limpo, saudável e tecnológico, com um gostinho de nostalgia de quem cresceu mexendo naqueles computadores.",
     elementos: ["Bolhas e gotas de água", "Botões brilhantes que parecem vidro", "Peixes, aquários e natureza", "Céu azul com gramado verde (tipo papel de parede do Windows)", "Ícones e interfaces translúcidas"],
     cores: ["#1fa2ff", "#a6e3ff", "#7ed957", "#ffffff", "#c8f7c5"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Vaporwave",
@@ -360,7 +363,8 @@ var esteticas = [
     sensacao: "Nostalgia de um passado que parece ter saído de uma propaganda. É uma mistura de calma, ironia e um pouco de melancolia, como estar num shopping vazio de madrugada.",
     elementos: ["Estátuas gregas", "Palmeiras e pôr do sol", "Grade em perspectiva até o horizonte", "Janelas e ícones de computador antigo", "Letras japonesas e textos com espaços largos"],
     cores: ["#ff71ce", "#01cdfe", "#05ffa1", "#b967ff", "#fffb96"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Espaços Liminares",
@@ -372,7 +376,8 @@ var esteticas = [
     sensacao: "Solidão e estranheza. Você sente que deveria ter gente ali, mas não tem. É familiar e ao mesmo tempo dá vontade de sair logo.",
     elementos: ["Corredores longos e vazios", "Luz fluorescente amarelada", "Carpete e paredes iguais", "Piscinas cobertas sem ninguém", "Escolas e shoppings fechados"],
     cores: ["#d9c77a", "#f2e9c4", "#9c9b8a", "#6fa8c7", "#ffffff"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Y2K",
@@ -384,7 +389,8 @@ var esteticas = [
     sensacao: "Animação e otimismo com o futuro. É divertido, chamativo e um pouco exagerado, como se tudo fosse virar ficção científica.",
     elementos: ["Letras cromadas e prateadas", "Plástico translúcido colorido", "Glitter, estrelas e borboletas", "Celulares de flip e MP3", "Tons de rosa, lilás e azul gelo"],
     cores: ["#c0c0c0", "#ff8fd8", "#b4a7ff", "#9ff0ff", "#ffffff"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Kidcore",
@@ -396,7 +402,8 @@ var esteticas = [
     sensacao: "Alegria e nostalgia de criança. Pode ser só fofinho, mas às vezes é colorido demais de um jeito que fica meio estranho, e é aí que ele encosta no dreamcore.",
     elementos: ["Cores primárias (vermelho, azul, amarelo)", "Brinquedos de plástico e blocos de montar", "Giz de cera e desenhos de criança", "Adesivos, arco-íris e estrelinhas", "Quartos e parquinhos coloridos"],
     cores: ["#ff3b30", "#ffcc00", "#007aff", "#34c759", "#ff9500"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Cottagecore",
@@ -408,7 +415,8 @@ var esteticas = [
     sensacao: "Paz e aconchego. Parece um domingo de tarde sem pressa, com cheirinho de bolo e sol entrando pela janela.",
     elementos: ["Casinhas de campo e jardins", "Flores do campo e cogumelos", "Piquenique, chá e pão caseiro", "Vestidos rodados e bordados", "Animais como galinhas, coelhos e sapos"],
     cores: ["#f6e7c8", "#c8d5a3", "#e8a8a0", "#8a6f4e", "#fffaf0"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Webcore",
@@ -420,7 +428,8 @@ var esteticas = [
     sensacao: "Nostalgia de uma internet mais livre e bagunçada, quando cada um fazia seu cantinho do jeito que queria.",
     elementos: ["GIFs animados e brilhos", "Janelas de computador e ícones antigos", "Contadores de visita e \"em construção\"", "Cursores de estrelinha", "Fundos com estrelas ou padrões repetidos"],
     cores: ["#0000ee", "#00ffff", "#ff00ff", "#c0c0c0", "#000000"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Glitchcore",
@@ -432,7 +441,8 @@ var esteticas = [
     sensacao: "Energia, caos e um pouco de sobrecarga. É como se o sonho estivesse travando enquanto você assiste.",
     elementos: ["Pixels quebrados e telas travadas", "Cores neon estouradas", "Texto tremido e repetido", "Montagens rápidas e caóticas", "Emojis e brilhos exagerados"],
     cores: ["#ff00c8", "#00ff3c", "#00e5ff", "#fff200", "#120024"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Nostalgiacore",
@@ -444,7 +454,8 @@ var esteticas = [
     sensacao: "Saudade boa, aquele aperto no peito de \"eu lembro disso!\". Às vezes dá uma melancolia por ser algo que não volta mais.",
     elementos: ["Menus de DVD e fitas VHS", "Videogames e celulares antigos", "Fotos com data laranja no canto", "Propagandas e programas da TV", "Brinquedos e lanches da época"],
     cores: ["#ffcc66", "#66ccff", "#ff6699", "#99cc33", "#f5f0e1"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Mallsoft",
@@ -456,7 +467,8 @@ var esteticas = [
     sensacao: "Calma estranha e solidão. Parece andar sozinho num shopping fechado, com a música ainda tocando para ninguém.",
     elementos: ["Shoppings vazios e praças de alimentação", "Fontes de água e plantas artificiais", "Escadas rolantes", "Luz suave e pisos brilhantes", "Música de elevador com eco"],
     cores: ["#f2d0e0", "#a8e0e0", "#f5efe6", "#7fb3a6", "#d9c3a5"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
     nome: "Fairycore",
@@ -468,7 +480,8 @@ var esteticas = [
     sensacao: "Encantamento e leveza. Parece entrar numa floresta onde qualquer coisa mágica pode acontecer.",
     elementos: ["Asas de fada e brilho", "Cogumelos e musgo", "Flores do campo e orvalho", "Luzinhas na floresta", "Roupas leves e coroas de flores"],
     cores: ["#e8d5f2", "#b5e3c3", "#fff1f8", "#c9a7e8", "#7fae7a"],
-    imagem: ""
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   }
 ];
 
@@ -866,8 +879,26 @@ function iniciarAudio() {
   eco.connect(volumeEco);
   volumeEco.connect(saidaPrincipal);
 
+  // "ouvido" que o visualizador do Rádio usa pra ver o som
+  analisador = audioCtx.createAnalyser();
+  analisador.fftSize = 512;
+  analisador.smoothingTimeConstant = 0.8;
+  saidaPrincipal.connect(analisador);
+
+  // faz os MP3 também passarem pelo mesmo caminho (pro visualizador ver eles)
+  try {
+    var fonteArquivo = audioCtx.createMediaElementSource(audioArquivo);
+    fonteArquivo.connect(saidaPrincipal);
+    arquivoRoteado = true;
+  } catch (erro) {
+    arquivoRoteado = false;
+  }
+
   aplicarVolume();
 }
+
+var analisador = null;
+var arquivoRoteado = false;
 
 // toca uma nota com volume subindo e descendo devagar
 function tocarNota(destino, freq, tipo, inicio, duracao, volume, ataque) {
@@ -947,6 +978,13 @@ function comecarFaixa() {
   agendador = setInterval(agendarMusica, 250);
 }
 
+// avisa o Rádio sempre que a música muda
+var comecarFaixaOriginal = comecarFaixa;
+comecarFaixa = function() {
+  comecarFaixaOriginal();
+  atualizarRadio();
+};
+
 function mostrarBotaoPlay() {
   if (tocando) {
     iconePlay.classList.add("hidden");
@@ -956,6 +994,21 @@ function mostrarBotaoPlay() {
     iconePause.classList.add("hidden");
   }
 }
+
+// próxima faixa (no modo aleatório, sorteia uma)
+function proximaFaixa() {
+  if (radioAleatorio && faixas.length > 1) {
+    var nova = faixaAtual;
+    while (nova === faixaAtual) {
+      nova = Math.floor(Math.random() * faixas.length);
+    }
+    faixaAtual = nova;
+  } else {
+    faixaAtual = (faixaAtual + 1) % faixas.length;
+  }
+}
+
+var radioAleatorio = false;
 
 botaoTocar.onclick = function() {
   iniciarAudio();
@@ -967,7 +1020,7 @@ botaoTocar.onclick = function() {
 
 botaoProxima.onclick = function() {
   iniciarAudio();
-  faixaAtual = (faixaAtual + 1) % faixas.length;
+  proximaFaixa();
   comecarFaixa();
 };
 
@@ -997,7 +1050,8 @@ function aplicarVolume() {
   if (saidaPrincipal) {
     saidaPrincipal.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.05);
   }
-  audioArquivo.volume = vol;
+  // se o MP3 passa pelo caminho do som, o volume já é controlado lá
+  audioArquivo.volume = arquivoRoteado ? 1 : vol;
 
   // some com as "ondinhas" do ícone quando tá mudo
   ondasSom.style.display = (vol === 0) ? "none" : "";
@@ -1261,6 +1315,7 @@ var arquivosLixeira = [
   { nome: "eu_de_2009.png", data: "18/07/2009", msg: "a imagem abriu, mas a pessoa na foto não é você. ou é?" },
   { nome: "piscina.mp4", data: "01/01/2001", msg: "o vídeo mostra uma piscina coberta. ninguém entra. dura 3 horas." },
   { nome: "nao_abrir.txt", data: "hoje", msg: "você abriu." },
+  { nome: "rew.vhs", data: "13/08/1998", msg: "uma fita velha sem etiqueta. escrito à caneta: \"se digitar o nome do sonho no teclado, a fita rebobina.\"" },
   { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "eu escondi a senha num lugar do D:. procure onde ficam os lugares." }
 ];
 
@@ -1703,6 +1758,7 @@ var meuComputador = [
         itens: [
           { nome: "corredor_bloco_b.jpg", tipo: "img", msg: "um corredor vazio com luz amarelada. o relógio da parede marca 3:33." },
           { nome: "trabalho_de_ciencias.doc", tipo: "exe", msg: "este arquivo foi criado numa versão do sonho que não existe mais." },
+          { nome: "fofoca.txt", tipo: "txt", texto: "dizem que o sol também tem um olho.\n\né só tocar nele várias vezes seguidas.\n7, eu acho." },
           { nome: "bilhete.txt", tipo: "txt", texto: "se você achar isso, não conta pra ninguém:\n\no prompt de comando entende mais palavras do que ele mostra no \"ajuda\".\n\ntenta perguntar \"onde estou\"." }
         ]
       },
@@ -1899,7 +1955,8 @@ var comandos = {
       "  cor <nome>     muda a cor (verde, branco, rosa, azul, amarelo)\n" +
       "  musica         toca ou pausa a música\n" +
       "  abrir <nome>   abre um programa (esteticas, lixeira, notas,\n" +
-      "                 teste, computador, linha, config)\n" +
+      "                 teste, computador, linha, galeria,\n" +
+      "                 radio, paint, campo, config)\n" +
       "  sonhar         mostra um sonho aleatório\n" +
       "  sair           fecha o prompt\n\n" +
       "(alguns comandos não aparecem aqui.)"
@@ -1976,16 +2033,19 @@ function comandoComArgumento(cmd, arg) {
     var programas = {
       esteticas: janela, lixeira: janelaLixeira, notas: janelaNotas,
       teste: janelaTeste, computador: janelaPc, config: janelaConfig,
-      linha: janelaLinha
+      linha: janelaLinha, galeria: janelaGaleria, radio: janelaRadio,
+      paint: janelaPaint, campo: janelaCampo
     };
     if (programas[arg]) {
       abrirJanela(programas[arg]);
       if (arg === "teste") comecarTeste();
       if (arg === "computador") abrirPasta([]);
       if (arg === "linha") desenharLinhaDoTempo();
+      if (arg === "galeria") abrirGaleria();
+      if (arg === "campo") novoJogoCampo();
       escreverCmd("abrindo " + arg + "...");
     } else {
-      escreverCmd("programa não encontrado. use: esteticas, lixeira, notas, teste, computador, linha, config");
+      escreverCmd("programa não encontrado. use: esteticas, lixeira, notas, teste, computador, linha, galeria, radio, paint, campo, config");
     }
     return true;
   }
@@ -1993,6 +2053,7 @@ function comandoComArgumento(cmd, arg) {
   if (cmd === "desbloquear") {
     if (arg === "nuvem" || arg === "nuvens" || arg === "olho" || arg === "olhos") {
       try { localStorage.setItem("indream-segredo", "sim"); } catch (erro) {}
+      registrarSegredo("senha");
       escreverCmd("senha aceita.\n\numa pasta nova apareceu em Sonhos (D:).\nas nuvens estão felizes.");
       tocarPlim();
     } else if (arg === "") {
@@ -2273,3 +2334,1002 @@ function desenharLinhaDoTempo() {
   hoje.innerHTML = "<div class='ano-numero'>" + new Date().getFullYear() + "</div><div class='ano-eventos'><span class='evento-tipo'>hoje: todas elas vivem aqui no indream ✨</span></div>";
   areaLinha.appendChild(hoje);
 }
+
+
+/* =========================================================
+   PARTE 17: GALERIA, RÁDIO, PAINT, CAMPO DE NUVENS E SEGREDOS
+   ========================================================= */
+
+var janelaGaleria = document.getElementById("janela-galeria");
+var janelaRadio = document.getElementById("janela-radio");
+var janelaPaint = document.getElementById("janela-paint");
+var janelaCampo = document.getElementById("janela-campo");
+
+var janelas17 = [janelaGaleria, janelaRadio, janelaPaint, janelaCampo];
+for (let i = 0; i < janelas17.length; i++) {
+  let jan = janelas17[i];
+  tornarArrastavel(jan);
+  jan.querySelector(".botao-fechar").onclick = function() {
+    jan.classList.add("hidden");
+  };
+}
+
+document.getElementById("icone-galeria").onclick = function() {
+  clicarIcone(this, janelaGaleria);
+  abrirGaleria();
+};
+document.getElementById("icone-radio").onclick = function() {
+  clicarIcone(this, janelaRadio);
+  atualizarRadio();
+  desenharVisualizador();
+};
+document.getElementById("icone-paint").onclick = function() {
+  clicarIcone(this, janelaPaint);
+};
+document.getElementById("icone-campo").onclick = function() {
+  clicarIcone(this, janelaCampo);
+  if (!campoIniciado) novoJogoCampo();
+};
+
+
+/* ---------------------------------------------------------
+   GALERIA
+   Fotos vêm de: "imagem" + "galeria" de cada estética
+   e dos desenhos salvos no Paint.
+   --------------------------------------------------------- */
+
+var galeriaFiltro = document.getElementById("galeria-filtro");
+var galeriaImagem = document.getElementById("galeria-imagem");
+var galeriaCapa = document.getElementById("galeria-capa");
+var galeriaLegenda = document.getElementById("galeria-legenda");
+var galeriaMiniaturas = document.getElementById("galeria-miniaturas");
+var galeriaContagem = document.getElementById("galeria-contagem");
+var galeriaBaixar = document.getElementById("galeria-baixar");
+var galeriaApagar = document.getElementById("galeria-apagar");
+
+var itensGaleria = [];
+var posicaoGaleria = 0;
+
+// desenhos salvos no navegador
+function lerDesenhos() {
+  try {
+    return JSON.parse(localStorage.getItem("indream-desenhos") || "[]");
+  } catch (erro) {
+    return [];
+  }
+}
+
+function gravarDesenhos(lista) {
+  localStorage.setItem("indream-desenhos", JSON.stringify(lista));
+}
+
+// opções do filtro
+function montarFiltroGaleria() {
+  var valorAntes = galeriaFiltro.value || "todas";
+  galeriaFiltro.innerHTML = "<option value='todas'>Todas</option><option value='desenhos'>Meus desenhos</option>";
+  for (var i = 0; i < esteticas.length; i++) {
+    var opcao = document.createElement("option");
+    opcao.value = esteticas[i].nome;
+    opcao.textContent = esteticas[i].nome;
+    galeriaFiltro.appendChild(opcao);
+  }
+  galeriaFiltro.value = valorAntes;
+}
+
+function juntarItensGaleria(filtro) {
+  var lista = [];
+
+  if (filtro !== "desenhos") {
+    for (var i = 0; i < esteticas.length; i++) {
+      var est = esteticas[i];
+      if (filtro !== "todas" && filtro !== est.nome) continue;
+
+      var fotos = [];
+      if (est.imagem) fotos.push(est.imagem);
+      if (est.galeria) fotos = fotos.concat(est.galeria);
+
+      if (fotos.length === 0) {
+        lista.push({ tipo: "capa", cores: est.cores, legenda: est.nome + " (sem fotos ainda)" });
+      }
+      for (var f = 0; f < fotos.length; f++) {
+        lista.push({ tipo: "foto", src: fotos[f], legenda: est.nome + (fotos.length > 1 ? " · " + (f + 1) + "/" + fotos.length : "") });
+      }
+    }
+  }
+
+  if (filtro === "todas" || filtro === "desenhos") {
+    var desenhos = lerDesenhos();
+    for (var d = 0; d < desenhos.length; d++) {
+      lista.push({ tipo: "desenho", src: desenhos[d].imagem, legenda: "meu desenho · " + desenhos[d].quando, indice: d });
+    }
+  }
+
+  return lista;
+}
+
+function abrirGaleria(filtro) {
+  montarFiltroGaleria();
+  if (filtro) galeriaFiltro.value = filtro;
+  itensGaleria = juntarItensGaleria(galeriaFiltro.value);
+  posicaoGaleria = 0;
+  desenharMiniaturas();
+  mostrarItemGaleria();
+}
+
+function desenharMiniaturas() {
+  galeriaMiniaturas.innerHTML = "";
+  for (let i = 0; i < itensGaleria.length; i++) {
+    let item = itensGaleria[i];
+    let mini = document.createElement("button");
+    mini.className = "miniatura";
+    mini.title = item.legenda;
+    if (item.tipo === "capa") {
+      mini.style.background = degradeDasCores(item.cores);
+    } else {
+      mini.style.backgroundImage = "url('" + item.src + "')";
+    }
+    mini.onclick = function() {
+      posicaoGaleria = i;
+      mostrarItemGaleria();
+    };
+    galeriaMiniaturas.appendChild(mini);
+  }
+}
+
+function mostrarItemGaleria() {
+  galeriaContagem.textContent = itensGaleria.length + " imagem(ns)";
+
+  if (itensGaleria.length === 0) {
+    galeriaImagem.classList.add("hidden");
+    galeriaCapa.classList.remove("hidden");
+    galeriaCapa.style.background = "#333";
+    galeriaCapa.textContent = "nada aqui ainda";
+    galeriaLegenda.textContent = "desenhe algo no Paint e salve na galeria!";
+    galeriaBaixar.disabled = true;
+    galeriaApagar.classList.add("hidden");
+    return;
+  }
+
+  var item = itensGaleria[posicaoGaleria];
+  galeriaLegenda.textContent = item.legenda;
+
+  if (item.tipo === "capa") {
+    galeriaImagem.classList.add("hidden");
+    galeriaCapa.classList.remove("hidden");
+    galeriaCapa.style.background = degradeDasCores(item.cores);
+    galeriaCapa.textContent = "sem fotos ainda";
+  } else {
+    galeriaCapa.classList.add("hidden");
+    galeriaImagem.classList.remove("hidden");
+    galeriaImagem.src = item.src;
+  }
+
+  galeriaBaixar.disabled = (item.tipo === "capa");
+  galeriaApagar.classList.toggle("hidden", item.tipo !== "desenho");
+
+  // marca a miniatura atual
+  var minis = galeriaMiniaturas.querySelectorAll(".miniatura");
+  for (var i = 0; i < minis.length; i++) {
+    minis[i].classList.toggle("atual", i === posicaoGaleria);
+  }
+  if (minis[posicaoGaleria]) {
+    minis[posicaoGaleria].scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+}
+
+document.getElementById("galeria-anterior").onclick = function() {
+  if (itensGaleria.length === 0) return;
+  posicaoGaleria = (posicaoGaleria - 1 + itensGaleria.length) % itensGaleria.length;
+  mostrarItemGaleria();
+};
+
+document.getElementById("galeria-proxima").onclick = function() {
+  if (itensGaleria.length === 0) return;
+  posicaoGaleria = (posicaoGaleria + 1) % itensGaleria.length;
+  mostrarItemGaleria();
+};
+
+galeriaFiltro.onchange = function() {
+  abrirGaleria();
+};
+
+function baixarImagem(src, nomeArquivo) {
+  var link = document.createElement("a");
+  link.href = src;
+  link.download = nomeArquivo;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+galeriaBaixar.onclick = function() {
+  var item = itensGaleria[posicaoGaleria];
+  if (!item || item.tipo === "capa") return;
+  if (item.tipo === "desenho") {
+    baixarImagem(item.src, "indream-desenho.jpg");
+  } else {
+    baixarImagem(item.src, item.src.split("/").pop());
+  }
+};
+
+galeriaApagar.onclick = function() {
+  var item = itensGaleria[posicaoGaleria];
+  if (!item || item.tipo !== "desenho") return;
+  var desenhos = lerDesenhos();
+  desenhos.splice(item.indice, 1);
+  try { gravarDesenhos(desenhos); } catch (erro) {}
+  abrirGaleria();
+};
+
+
+/* ---------------------------------------------------------
+   RÁDIO DO SONHO
+   Usa as mesmas faixas e o mesmo som do player da barra.
+   --------------------------------------------------------- */
+
+var radioNome = document.getElementById("radio-nome");
+var radioTempo = document.getElementById("radio-tempo");
+var radioTocar = document.getElementById("radio-tocar");
+var radioAleatorioBotao = document.getElementById("radio-aleatorio");
+var radioVolume = document.getElementById("radio-volume");
+var radioLista = document.getElementById("radio-lista");
+var radioCanvas = document.getElementById("radio-visual");
+var radioPincel = radioCanvas.getContext("2d");
+var inicioFaixa = Date.now();
+var visualizadorLigado = false;
+
+function montarListaRadio() {
+  radioLista.innerHTML = "";
+  for (let i = 0; i < faixas.length; i++) {
+    let li = document.createElement("li");
+    li.textContent = (i + 1) + ". " + faixas[i].nome;
+    li.onclick = function() {
+      iniciarAudio();
+      faixaAtual = i;
+      if (tocando) {
+        comecarFaixa();
+      } else {
+        botaoTocar.click();
+      }
+    };
+    radioLista.appendChild(li);
+  }
+}
+
+function atualizarRadio() {
+  inicioFaixa = Date.now();
+  radioNome.textContent = tocando ? "♪ " + faixas[faixaAtual].nome : "pausado · " + faixas[faixaAtual].nome;
+  radioTocar.textContent = tocando ? "❚❚" : "▶";
+  radioAleatorioBotao.classList.toggle("ligado", radioAleatorio);
+  radioVolume.value = config.volume;
+
+  var itens = radioLista.querySelectorAll("li");
+  for (var i = 0; i < itens.length; i++) {
+    itens[i].classList.toggle("atual", i === faixaAtual);
+  }
+}
+
+radioTocar.onclick = function() { botaoTocar.click(); };
+document.getElementById("radio-anterior").onclick = function() { botaoAnterior.click(); };
+document.getElementById("radio-proxima").onclick = function() { botaoProxima.click(); };
+
+radioAleatorioBotao.onclick = function() {
+  radioAleatorio = !radioAleatorio;
+  atualizarRadio();
+};
+
+radioVolume.oninput = function() {
+  config.volume = Number(radioVolume.value);
+  barraVolume.value = config.volume;
+  salvarConfig();
+  aplicarVolume();
+};
+
+// quando mexe no volume da barra, o do rádio acompanha
+barraVolume.addEventListener("input", function() {
+  radioVolume.value = config.volume;
+});
+
+// desenha as barrinhas que dançam com a música
+function desenharVisualizador() {
+  if (visualizadorLigado) return;
+  visualizadorLigado = true;
+
+  function quadro() {
+    // só desenha com a janela aberta (economiza bateria)
+    if (janelaRadio.classList.contains("hidden")) {
+      visualizadorLigado = false;
+      return;
+    }
+
+    var w = radioCanvas.width;
+    var h = radioCanvas.height;
+    radioPincel.fillStyle = "rgba(7, 6, 26, 0.35)"; // deixa um rastro suave
+    radioPincel.fillRect(0, 0, w, h);
+
+    var barras = 32;
+    var dados = null;
+    if (analisador && tocando) {
+      dados = new Uint8Array(analisador.frequencyBinCount);
+      analisador.getByteFrequencyData(dados);
+    }
+
+    var largura = w / barras;
+    var t = Date.now() / 1000;
+    for (var i = 0; i < barras; i++) {
+      var valor;
+      if (dados) {
+        // as músicas são mais graves, então espalha as barras nas frequências baixas
+        var faixa = Math.floor(1 + Math.pow(i / barras, 1.5) * 45);
+        valor = Math.pow(dados[faixa] / 255, 0.8);
+      } else {
+        valor = 0.06 + 0.04 * Math.sin(t * 2 + i * 0.5); // "respirando" quando tá parado
+      }
+      var altura = Math.max(2, valor * h * 0.9);
+      var cor = "hsl(" + (300 - i * 5) + ", 90%, 70%)";
+      radioPincel.fillStyle = cor;
+      // barras espelhadas a partir do meio
+      radioPincel.fillRect(i * largura + 1, h / 2 - altura / 2, largura - 2, altura);
+    }
+
+    // tempo tocando
+    if (tocando) {
+      var seg = Math.floor((Date.now() - inicioFaixa) / 1000);
+      radioTempo.textContent = String(Math.floor(seg / 60)).padStart(2, "0") + ":" + String(seg % 60).padStart(2, "0");
+    }
+
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+}
+
+montarListaRadio();
+atualizarRadio();
+
+
+/* ---------------------------------------------------------
+   PAINT DO SONHO
+   --------------------------------------------------------- */
+
+var telaPaint = document.getElementById("paint-tela");
+var pincelPaint = telaPaint.getContext("2d");
+var corAtualPaint = "#000000";
+var ferramentaPaint = "pincel";
+var desfazerPaint = [];
+var desenhandoPaint = false;
+var ultimoPonto = null;
+
+var paletaClassica = ["#000000", "#808080", "#c0c0c0", "#ffffff", "#ff0000", "#ff8000", "#ffff00", "#00c000",
+  "#00c0c0", "#0000ff", "#8000ff", "#ff00ff", "#804000", "#ffc0cb"];
+
+function limparPaint() {
+  pincelPaint.fillStyle = "#ffffff";
+  pincelPaint.fillRect(0, 0, telaPaint.width, telaPaint.height);
+}
+
+function guardarParaDesfazer() {
+  desfazerPaint.push(pincelPaint.getImageData(0, 0, telaPaint.width, telaPaint.height));
+  if (desfazerPaint.length > 15) desfazerPaint.shift();
+}
+
+function escolherCorPaint(cor) {
+  corAtualPaint = cor;
+  document.getElementById("paint-cor-atual").style.background = cor;
+}
+
+// paletas: clássica + uma de cada estética
+var seletorPaletas = document.getElementById("paint-paletas");
+var areaPaleta = document.getElementById("paint-paleta");
+
+function montarSeletorPaletas() {
+  seletorPaletas.innerHTML = "<option value='classica'>Clássica</option>";
+  for (var i = 0; i < esteticas.length; i++) {
+    var opcao = document.createElement("option");
+    opcao.value = i;
+    opcao.textContent = esteticas[i].nome;
+    seletorPaletas.appendChild(opcao);
+  }
+}
+
+function mostrarPaleta() {
+  var cores = seletorPaletas.value === "classica" ? paletaClassica : esteticas[Number(seletorPaletas.value)].cores.concat(["#000000", "#ffffff"]);
+  areaPaleta.innerHTML = "";
+  for (let i = 0; i < cores.length; i++) {
+    let botaoCor = document.createElement("button");
+    botaoCor.className = "paint-cor";
+    botaoCor.style.background = cores[i];
+    botaoCor.title = cores[i];
+    botaoCor.onclick = function() { escolherCorPaint(cores[i]); };
+    areaPaleta.appendChild(botaoCor);
+  }
+}
+
+seletorPaletas.onchange = mostrarPaleta;
+
+// ferramentas
+var botoesFerramenta = document.querySelectorAll(".paint-ferramenta");
+for (let i = 0; i < botoesFerramenta.length; i++) {
+  botoesFerramenta[i].onclick = function() {
+    for (var j = 0; j < botoesFerramenta.length; j++) botoesFerramenta[j].classList.remove("ativa");
+    botoesFerramenta[i].classList.add("ativa");
+    ferramentaPaint = botoesFerramenta[i].dataset.ferramenta;
+  };
+}
+
+// converte o toque/mouse pra posição dentro do desenho
+function pontoNoPaint(e) {
+  var caixa = telaPaint.getBoundingClientRect();
+  return {
+    x: (e.clientX - caixa.left) * (telaPaint.width / caixa.width),
+    y: (e.clientY - caixa.top) * (telaPaint.height / caixa.height)
+  };
+}
+
+function riscar(de, para) {
+  pincelPaint.strokeStyle = ferramentaPaint === "borracha" ? "#ffffff" : corAtualPaint;
+  pincelPaint.lineWidth = Number(document.getElementById("paint-tamanho").value);
+  pincelPaint.lineCap = "round";
+  pincelPaint.lineJoin = "round";
+  pincelPaint.beginPath();
+  pincelPaint.moveTo(de.x, de.y);
+  pincelPaint.lineTo(para.x, para.y);
+  pincelPaint.stroke();
+}
+
+telaPaint.addEventListener("pointerdown", function(e) {
+  e.preventDefault();
+  var ponto = pontoNoPaint(e);
+  guardarParaDesfazer();
+
+  if (ferramentaPaint === "balde") {
+    baldeDeTinta(Math.floor(ponto.x), Math.floor(ponto.y), corAtualPaint);
+    return;
+  }
+
+  desenhandoPaint = true;
+  ultimoPonto = ponto;
+  riscar(ponto, { x: ponto.x + 0.1, y: ponto.y + 0.1 }); // um pontinho já no toque
+  telaPaint.setPointerCapture(e.pointerId);
+});
+
+telaPaint.addEventListener("pointermove", function(e) {
+  if (!desenhandoPaint) return;
+  var ponto = pontoNoPaint(e);
+  riscar(ultimoPonto, ponto);
+  ultimoPonto = ponto;
+});
+
+function pararDeDesenhar() {
+  desenhandoPaint = false;
+}
+telaPaint.addEventListener("pointerup", pararDeDesenhar);
+telaPaint.addEventListener("pointercancel", pararDeDesenhar);
+
+// balde de tinta: pinta a área parecida em volta do ponto
+function baldeDeTinta(x, y, corHex) {
+  var w = telaPaint.width;
+  var h = telaPaint.height;
+  var imagem = pincelPaint.getImageData(0, 0, w, h);
+  var d = imagem.data;
+
+  var nova = [parseInt(corHex.substr(1, 2), 16), parseInt(corHex.substr(3, 2), 16), parseInt(corHex.substr(5, 2), 16)];
+  var i0 = (y * w + x) * 4;
+  var alvo = [d[i0], d[i0 + 1], d[i0 + 2]];
+  if (alvo[0] === nova[0] && alvo[1] === nova[1] && alvo[2] === nova[2]) return;
+
+  function parecida(i) {
+    return Math.abs(d[i] - alvo[0]) + Math.abs(d[i + 1] - alvo[1]) + Math.abs(d[i + 2] - alvo[2]) < 60;
+  }
+
+  var visitado = new Uint8Array(w * h);
+  var pilha = [x, y];
+  while (pilha.length) {
+    var py = pilha.pop();
+    var px = pilha.pop();
+    if (px < 0 || py < 0 || px >= w || py >= h) continue;
+    var idx = py * w + px;
+    if (visitado[idx]) continue;
+    visitado[idx] = 1;
+    var i = idx * 4;
+    if (!parecida(i)) continue;
+    d[i] = nova[0];
+    d[i + 1] = nova[1];
+    d[i + 2] = nova[2];
+    d[i + 3] = 255;
+    pilha.push(px + 1, py, px - 1, py, px, py + 1, px, py - 1);
+  }
+  pincelPaint.putImageData(imagem, 0, 0);
+}
+
+document.getElementById("paint-desfazer").onclick = function() {
+  if (desfazerPaint.length) {
+    pincelPaint.putImageData(desfazerPaint.pop(), 0, 0);
+  }
+};
+
+document.getElementById("paint-limpar").onclick = function() {
+  guardarParaDesfazer();
+  limparPaint();
+};
+
+document.getElementById("paint-salvar").onclick = function() {
+  var desenhos = lerDesenhos();
+  if (desenhos.length >= 12) {
+    mostrarMensagem("Paint", "a galeria de desenhos está cheia (12).\napague algum na Galeria pra salvar outro.", ["OK"], iconeAviso);
+    return;
+  }
+  var agora = new Date();
+  desenhos.push({
+    imagem: telaPaint.toDataURL("image/jpeg", 0.85),
+    quando: agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+  });
+  try {
+    gravarDesenhos(desenhos);
+    mostrarMensagem("Paint", "desenho salvo na Galeria! ✨", ["ver na galeria", "OK"], iconeInfo);
+    // o primeiro botão abre a galeria nos desenhos
+    var msgs = document.querySelectorAll(".janela-msg");
+    var ultima = msgs[msgs.length - 1];
+    ultima.querySelector(".linha-botoes button").addEventListener("click", function() {
+      abrirJanela(janelaGaleria);
+      abrirGaleria("desenhos");
+    });
+  } catch (erro) {
+    mostrarMensagem("Paint", "não deu pra salvar: o navegador está sem espaço.", ["OK"], iconeAviso);
+  }
+};
+
+document.getElementById("paint-baixar").onclick = function() {
+  baixarImagem(telaPaint.toDataURL("image/png"), "meu-sonho.png");
+};
+
+limparPaint();
+montarSeletorPaletas();
+mostrarPaleta();
+escolherCorPaint("#000000");
+
+
+/* ---------------------------------------------------------
+   CAMPO DE NUVENS (Campo Minado do sonho)
+   No lugar das bombas, nuvens com olhos.
+   Se uma nuvem te ver, você acorda!
+   --------------------------------------------------------- */
+
+var niveisCampo = [
+  { nome: "Cochilo", linhas: 8, colunas: 8, nuvens: 8 },
+  { nome: "Sono profundo", linhas: 9, colunas: 9, nuvens: 13 },
+  { nome: "Pesadelo", linhas: 10, colunas: 10, nuvens: 20 }
+];
+
+var gradeCampo = document.getElementById("campo-grade");
+var rostoCampo = document.getElementById("campo-rosto");
+var restantesCampo = document.getElementById("campo-restantes");
+var tempoCampo = document.getElementById("campo-tempo");
+var modoCampoBotao = document.getElementById("campo-modo");
+var nivelCampoSeletor = document.getElementById("campo-nivel");
+var recordeCampo = document.getElementById("campo-recorde");
+
+var campo = null;          // guarda o jogo atual
+var campoIniciado = false;
+var modoMarcar = false;
+var relogioCampo = null;
+
+var nuvemPequena =
+  "<svg viewBox='0 0 24 18'><ellipse cx='12' cy='12' rx='11' ry='5.5' fill='#fff'/><circle cx='7' cy='9' r='5' fill='#fff'/>" +
+  "<circle cx='14' cy='7' r='6' fill='#fff'/><ellipse cx='12' cy='10' rx='5' ry='2.6' fill='#fff' stroke='#333' stroke-width='1'/>" +
+  "<circle cx='12' cy='10' r='1.7' fill='#3a6fd0'/></svg>";
+
+function led(numero) {
+  numero = Math.max(-99, Math.min(999, numero));
+  return String(numero).padStart(3, "0");
+}
+
+function novoJogoCampo() {
+  campoIniciado = true;
+  var nivel = niveisCampo[Number(nivelCampoSeletor.value)];
+  clearInterval(relogioCampo);
+
+  campo = {
+    nivel: nivel,
+    nuvem: [], aberta: [], marcada: [], vizinhas: [],
+    total: nivel.linhas * nivel.colunas,
+    comecou: false, acabou: false,
+    segundos: 0, marcadas: 0
+  };
+  for (var i = 0; i < campo.total; i++) {
+    campo.nuvem.push(false); campo.aberta.push(false); campo.marcada.push(false); campo.vizinhas.push(0);
+  }
+
+  rostoCampo.textContent = "😴";
+  restantesCampo.textContent = led(nivel.nuvens);
+  tempoCampo.textContent = led(0);
+
+  // tamanho das casinhas cabendo na tela do celular
+  var espaco = Math.min(window.innerWidth * 0.92, 440) - 30;
+  var tam = Math.max(24, Math.min(36, Math.floor(espaco / nivel.colunas)));
+  gradeCampo.style.setProperty("--tam-celula", tam + "px");
+  gradeCampo.style.gridTemplateColumns = "repeat(" + nivel.colunas + ", " + tam + "px)";
+
+  gradeCampo.innerHTML = "";
+  for (let c = 0; c < campo.total; c++) {
+    let cel = document.createElement("button");
+    cel.className = "celula";
+    ligarCelula(cel, c);
+    gradeCampo.appendChild(cel);
+  }
+
+  mostrarRecorde();
+}
+
+function vizinhosDe(i) {
+  var nivel = campo.nivel;
+  var l = Math.floor(i / nivel.colunas);
+  var c = i % nivel.colunas;
+  var lista = [];
+  for (var dl = -1; dl <= 1; dl++) {
+    for (var dc = -1; dc <= 1; dc++) {
+      if (dl === 0 && dc === 0) continue;
+      var nl = l + dl, nc = c + dc;
+      if (nl >= 0 && nc >= 0 && nl < nivel.linhas && nc < nivel.colunas) lista.push(nl * nivel.colunas + nc);
+    }
+  }
+  return lista;
+}
+
+// as nuvens só são colocadas depois do primeiro toque (nunca perde de primeira)
+function espalharNuvens(seguro) {
+  var proibidas = vizinhosDe(seguro).concat([seguro]);
+  var colocadas = 0;
+  while (colocadas < campo.nivel.nuvens) {
+    var i = Math.floor(Math.random() * campo.total);
+    if (campo.nuvem[i] || proibidas.indexOf(i) !== -1) continue;
+    campo.nuvem[i] = true;
+    colocadas++;
+  }
+  for (var j = 0; j < campo.total; j++) {
+    var viz = vizinhosDe(j);
+    var conta = 0;
+    for (var k = 0; k < viz.length; k++) if (campo.nuvem[viz[k]]) conta++;
+    campo.vizinhas[j] = conta;
+  }
+  campo.comecou = true;
+  relogioCampo = setInterval(function() {
+    campo.segundos++;
+    tempoCampo.textContent = led(campo.segundos);
+  }, 1000);
+}
+
+function ligarCelula(cel, i) {
+  var segurar = null;
+  var segurou = false;
+
+  // segurar o dedo = marcar
+  cel.addEventListener("pointerdown", function() {
+    if (campo.acabou) return;
+    segurou = false;
+    rostoCampo.textContent = "😮";
+    segurar = setTimeout(function() {
+      segurou = true;
+      marcarCelula(i);
+      if (navigator.vibrate) navigator.vibrate(30);
+    }, 450);
+  });
+
+  function soltar() {
+    clearTimeout(segurar);
+    if (!campo.acabou) rostoCampo.textContent = "😴";
+  }
+  cel.addEventListener("pointerup", soltar);
+  cel.addEventListener("pointerleave", soltar);
+  cel.addEventListener("pointercancel", soltar);
+
+  cel.addEventListener("click", function() {
+    if (segurou) return; // já marcou segurando
+    if (modoMarcar) {
+      marcarCelula(i);
+    } else {
+      abrirCelula(i);
+    }
+  });
+
+  // botão direito do mouse = marcar
+  cel.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    clearTimeout(segurar);
+    segurou = true;
+    marcarCelula(i);
+  });
+}
+
+function marcarCelula(i) {
+  if (campo.acabou || campo.aberta[i]) return;
+  campo.marcada[i] = !campo.marcada[i];
+  campo.marcadas += campo.marcada[i] ? 1 : -1;
+  restantesCampo.textContent = led(campo.nivel.nuvens - campo.marcadas);
+  desenharCelula(i);
+}
+
+function abrirCelula(i) {
+  if (campo.acabou || campo.marcada[i] || campo.aberta[i]) return;
+  if (!campo.comecou) espalharNuvens(i);
+
+  if (campo.nuvem[i]) {
+    perderCampo(i);
+    return;
+  }
+
+  // abre a casinha e, se for zero, as vizinhas também
+  var pilha = [i];
+  while (pilha.length) {
+    var atual = pilha.pop();
+    if (campo.aberta[atual] || campo.marcada[atual]) continue;
+    campo.aberta[atual] = true;
+    desenharCelula(atual);
+    if (campo.vizinhas[atual] === 0) {
+      pilha = pilha.concat(vizinhosDe(atual));
+    }
+  }
+
+  // ganhou?
+  var fechadasSemNuvem = 0;
+  for (var j = 0; j < campo.total; j++) {
+    if (!campo.aberta[j] && !campo.nuvem[j]) fechadasSemNuvem++;
+  }
+  if (fechadasSemNuvem === 0) ganharCampo();
+}
+
+function desenharCelula(i) {
+  var cel = gradeCampo.children[i];
+  cel.className = "celula";
+  cel.innerHTML = "";
+  if (campo.aberta[i]) {
+    cel.classList.add("aberta");
+    if (campo.nuvem[i]) {
+      cel.innerHTML = nuvemPequena;
+    } else if (campo.vizinhas[i] > 0) {
+      cel.textContent = campo.vizinhas[i];
+      cel.classList.add("n" + campo.vizinhas[i]);
+    }
+  } else if (campo.marcada[i]) {
+    cel.classList.add("marcada");
+    cel.textContent = "⚑";
+  }
+}
+
+function perderCampo(i) {
+  campo.acabou = true;
+  clearInterval(relogioCampo);
+  rostoCampo.textContent = "😳";
+
+  for (var j = 0; j < campo.total; j++) {
+    if (campo.nuvem[j]) {
+      campo.aberta[j] = true;
+      desenharCelula(j);
+    }
+  }
+  gradeCampo.children[i].classList.add("nuvem-explodiu");
+
+  // as nuvens do céu piscam todas juntas
+  var olhos = document.querySelectorAll(".olho");
+  for (var k = 0; k < olhos.length; k++) olhos[k].style.animationDuration = "0.5s";
+  setTimeout(function() {
+    for (var k2 = 0; k2 < olhos.length; k2++) olhos[k2].style.animationDuration = "";
+  }, 2500);
+
+  setTimeout(function() {
+    mostrarMensagem("Campo de Nuvens", "uma nuvem te viu.\nvocê acordou!", ["dormir de novo", "OK"], iconeAviso);
+    var msgs = document.querySelectorAll(".janela-msg");
+    msgs[msgs.length - 1].querySelector(".linha-botoes button").addEventListener("click", novoJogoCampo);
+  }, 500);
+}
+
+function ganharCampo() {
+  campo.acabou = true;
+  clearInterval(relogioCampo);
+  rostoCampo.textContent = "😇";
+
+  // marca as nuvens que faltaram
+  for (var j = 0; j < campo.total; j++) {
+    if (campo.nuvem[j] && !campo.marcada[j]) {
+      campo.marcada[j] = true;
+      desenharCelula(j);
+    }
+  }
+  restantesCampo.textContent = led(0);
+
+  // recorde
+  var chave = "indream-recorde-" + nivelCampoSeletor.value;
+  var recordeAntigo = null;
+  try { recordeAntigo = localStorage.getItem(chave); } catch (erro) {}
+  var novoRecorde = (recordeAntigo === null || campo.segundos < Number(recordeAntigo));
+  if (novoRecorde) {
+    try { localStorage.setItem(chave, campo.segundos); } catch (erro) {}
+  }
+  mostrarRecorde();
+
+  var texto = "você dormiu em paz. 😌\ntempo: " + campo.segundos + "s" + (novoRecorde ? "\nnovo recorde!" : "");
+  if (campo.nivel.nome === "Pesadelo") {
+    texto += "\n\nvocê venceu o pesadelo.\nas nuvens agora te respeitam.";
+    registrarSegredo("pesadelo");
+  }
+  mostrarMensagem("Campo de Nuvens", texto, ["OK"], iconeInfo);
+}
+
+function mostrarRecorde() {
+  var recorde = null;
+  try { recorde = localStorage.getItem("indream-recorde-" + nivelCampoSeletor.value); } catch (erro) {}
+  recordeCampo.textContent = recorde === null ? "" : "recorde: " + recorde + "s";
+}
+
+rostoCampo.onclick = novoJogoCampo;
+nivelCampoSeletor.onchange = novoJogoCampo;
+
+modoCampoBotao.onclick = function() {
+  modoMarcar = !modoMarcar;
+  modoCampoBotao.textContent = modoMarcar ? "⚑ marcar" : "⛏ abrir";
+};
+
+
+/* ---------------------------------------------------------
+   SEGREDOS
+   O comando "segredos" no prompt mostra quantos já achou.
+   --------------------------------------------------------- */
+
+var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3"];
+
+function segredosAchados() {
+  try {
+    return JSON.parse(localStorage.getItem("indream-segredos-achados") || "[]");
+  } catch (erro) {
+    return [];
+  }
+}
+
+function registrarSegredo(nome) {
+  var achados = segredosAchados();
+  if (achados.indexOf(nome) === -1) {
+    achados.push(nome);
+    try { localStorage.setItem("indream-segredos-achados", JSON.stringify(achados)); } catch (erro) {}
+  }
+}
+
+// --- rebobinar a fita ---
+function rebobinar() {
+  var aviso = document.getElementById("rebobinar");
+  aviso.classList.remove("hidden");
+  document.body.classList.add("rebobinando", "titulo-glitch");
+  setTimeout(function() {
+    aviso.classList.add("hidden");
+    document.body.classList.remove("rebobinando", "titulo-glitch");
+  }, 2200);
+  registrarSegredo("rebobinar");
+}
+
+// --- tocar 7 vezes no sol (ou na lua) ---
+var toquesSol = 0;
+var tempoSol = null;
+document.getElementById("sol").addEventListener("click", function() {
+  toquesSol++;
+  clearTimeout(tempoSol);
+  tempoSol = setTimeout(function() { toquesSol = 0; }, 2500);
+
+  if (toquesSol >= 7) {
+    toquesSol = 0;
+    var sol = document.getElementById("sol");
+    if (sol.querySelector("svg")) return;
+    sol.insertAdjacentHTML("beforeend",
+      "<svg viewBox='0 0 100 50'><path d='M5 25 Q50 -8 95 25 Q50 58 5 25Z' fill='#fffdf6' stroke='#3a3550' stroke-width='3'/>" +
+      "<circle cx='50' cy='25' r='14' fill='#d9a43a'/><circle cx='50' cy='25' r='6' fill='#14121c'/><circle cx='45' cy='20' r='3' fill='#fff'/></svg>");
+    setTimeout(function() {
+      var olho = sol.querySelector("svg");
+      if (olho) olho.remove();
+    }, 8000);
+    mostrarMensagem("???", "você me achou.", ["oi"], iconeInfo);
+    registrarSegredo("sol");
+  }
+});
+
+// --- teclado: código Konami e digitar "indream" ---
+var sequenciaKonami = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+var posKonami = 0;
+var letrasDigitadas = "";
+
+document.addEventListener("keydown", function(e) {
+  // não conta quando a pessoa tá escrevendo num campo
+  var alvo = e.target.tagName;
+  if (alvo === "INPUT" || alvo === "TEXTAREA" || alvo === "SELECT") return;
+
+  var tecla = e.key.toLowerCase();
+
+  // Konami
+  if (tecla === sequenciaKonami[posKonami]) {
+    posKonami++;
+    if (posKonami === sequenciaKonami.length) {
+      posKonami = 0;
+      document.body.classList.add("nuvens-arco-iris");
+      setTimeout(function() { document.body.classList.remove("nuvens-arco-iris"); }, 12000);
+      mostrarMensagem("código aceito", "as nuvens ficaram felizes. 🌈", ["yay"], iconeInfo);
+      registrarSegredo("konami");
+    }
+  } else {
+    posKonami = (tecla === sequenciaKonami[0]) ? 1 : 0;
+  }
+
+  // "indream"
+  if (tecla.length === 1) {
+    letrasDigitadas = (letrasDigitadas + tecla).slice(-7);
+    if (letrasDigitadas === "indream") {
+      letrasDigitadas = "";
+      rebobinar();
+      registrarSegredo("indream");
+    }
+  }
+
+  // Esc fecha a janela da frente (bônus pro PC)
+  if (e.key === "Escape") {
+    var abertas = document.querySelectorAll(".janela-xp:not(.hidden)");
+    var frente = null;
+    var maiorZ = -1;
+    for (var i = 0; i < abertas.length; i++) {
+      var z = Number(abertas[i].style.zIndex || 10);
+      if (z > maiorZ) { maiorZ = z; frente = abertas[i]; }
+    }
+    if (frente) {
+      if (frente.classList.contains("janela-msg")) frente.remove();
+      else frente.classList.add("hidden");
+    }
+  }
+});
+
+// --- 3:33 da manhã ---
+setInterval(function() {
+  var agora = new Date();
+  if (agora.getHours() === 3 && agora.getMinutes() === 33) {
+    var hoje = agora.toDateString();
+    var jaMostrou = null;
+    try { jaMostrou = sessionStorage.getItem("indream-333"); } catch (erro) {}
+    if (jaMostrou !== hoje) {
+      try { sessionStorage.setItem("indream-333", hoje); } catch (erro) {}
+      mostrarMensagem("03:33", "são 3:33.\nvocê deveria estar dormindo.\n\n...ou você está?", ["shhh"], iconeAviso);
+      registrarSegredo("333");
+    }
+  }
+}, 20000);
+
+// --- acordar 3 vezes ---
+var vezesAcordou = 0;
+document.getElementById("botao-acordar").addEventListener("click", function() {
+  vezesAcordou++;
+  if (vezesAcordou === 3) {
+    registrarSegredo("acordar3");
+    setTimeout(function() {
+      var p2 = document.getElementById("acordar-2");
+      if (p2) p2.textContent = "...de novo? você gosta mesmo daqui.";
+    }, 800);
+  }
+});
+
+// --- comandos secretos novos no prompt ---
+comandos["rebobinar"] = function() {
+  rebobinar();
+  escreverCmd("◀◀ rebobinando a fita...");
+};
+
+comandos["segredos"] = function() {
+  var achados = segredosAchados().length;
+  escreverCmd("segredos encontrados: " + achados + " de " + listaSegredos.length + "\n\n" +
+    (achados === listaSegredos.length ? "você achou tudo. o sonho é seu agora." : "continue procurando..."));
+};
+
+comandos["estrelas"] = function() {
+  document.body.classList.remove("cena-dia", "cena-tarde");
+  document.body.classList.add("cena-noite");
+  setTimeout(aplicarCena, 10000);
+  escreverCmd("anoiteceu por 10 segundos.");
+};
+
+segredos["sol"] = "ele também te observa.\nmas é tímido. precisa insistir.";
+segredos["quem e voce"] = "eu sou o sonho.\nfoi você que me criou.";
+segredos["konami"] = "↑ ↑ ↓ ↓ ← → ← → B A\n(só funciona no teclado, fora do prompt)";
+segredos["fita"] = "a fita está velha.\ntalvez ela precise ser rebobinada.";
+segredos["campo"] = "as nuvens do campo são as mesmas do céu.\nelas se lembram de quem as encontrou.";
+segredos["eu"] = "você.";
