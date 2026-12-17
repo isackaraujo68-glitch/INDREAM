@@ -2422,3 +2422,288 @@ body.barra-classica #campo-corpo {
     font-size: 10px;
   }
 }
+
+/* =========================================================
+   PARTE 18
+   ========================================================= */
+
+/* ----- janela de Estéticas cheia no PC: sem esticar ----- */
+@media (min-width: 701px) {
+  #janela.cheia {
+    top: 4vh !important;
+    left: 50% !important;
+    width: min(960px, 94vw);
+    height: calc(92vh - var(--altura-barra));
+    transform: translateX(-50%);
+    border-radius: 8px 8px 0 0;
+  }
+
+  #janela.cheia #lista-esteticas {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+
+  #janela.cheia #lista-esteticas img,
+  #janela.cheia #lista-esteticas .capa {
+    height: 130px;
+  }
+
+  /* o detalhe fica numa coluna confortável de ler */
+  #janela.cheia #detalhe-estetica {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
+
+/* a foto do detalhe nunca fica gigante */
+#detalhe-imagem {
+  display: block;
+  max-height: 45vh;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
+/* ----- contador de visitas ----- */
+#contador-visitas {
+  bottom: 12px;
+  right: 16px;
+  left: auto;
+  font-size: clamp(16px, 4vw, 24px);
+}
+
+/* ----- joaninhas ----- */
+#joaninhas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.joaninha {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: joaninha-andar 3s ease-in-out infinite alternate, joaninha-chegar 0.6s ease-out;
+}
+
+.joaninha svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes joaninha-andar {
+  0% { transform: translate(0, 0) rotate(-20deg); }
+  50% { transform: translate(14px, -6px) rotate(15deg); }
+  100% { transform: translate(28px, 4px) rotate(-10deg); }
+}
+
+@keyframes joaninha-chegar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.joaninha.sumindo {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.joaninha.pega {
+  animation: joaninha-voar 0.7s ease-in forwards;
+}
+
+@keyframes joaninha-voar {
+  to { transform: translate(40px, -120px) scale(0.3) rotate(40deg); opacity: 0; }
+}
+
+#janela-joaninhas {
+  top: 120px;
+  left: 30px;
+  width: 85%;
+  max-width: 320px;
+}
+
+.joaninhas-conteudo {
+  text-align: center;
+  line-height: 1.5;
+}
+
+.joaninhas-topo {
+  font-size: 26px;
+}
+
+.joaninhas-aviso {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+#abrir-pdf {
+  display: inline-block;
+  color: black;
+  text-decoration: none;
+}
+
+/* ----- créditos (subindo igual final de filme) ----- */
+#janela-creditos {
+  top: 70px;
+  left: 20px;
+  width: 90%;
+  max-width: 380px;
+}
+
+#creditos-tela {
+  position: relative;
+  height: 52vh;
+  overflow: hidden;
+  background: #05061a;
+}
+
+#creditos-rolagem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 0 16px;
+  color: #dfe4ff;
+  font-family: var(--fonte-vhs);
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: center;
+  animation: creditos-subir 40s linear infinite;
+}
+
+#creditos-tela:hover #creditos-rolagem,
+#creditos-tela:active #creditos-rolagem {
+  animation-play-state: paused;
+}
+
+@keyframes creditos-subir {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - 60vh)); }
+}
+
+#creditos-rolagem h3 {
+  margin-top: 24px;
+  color: #ff8fd8;
+  font-family: var(--fonte-vhs);
+  font-weight: normal;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+#creditos-rolagem .creditos-logo {
+  margin-bottom: 8px;
+  color: white;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 44px;
+  text-shadow: 2px 0 var(--vhs-vermelho), -2px 0 var(--vhs-azul);
+}
+
+/* ----- a porta: loucura total ----- */
+#porta {
+  cursor: pointer;
+}
+
+#loucura {
+  position: fixed;
+  inset: 0;
+  z-index: 9300;
+  overflow: hidden;
+  pointer-events: none;
+  animation: loucura-tremer 0.12s steps(2) infinite;
+}
+
+@keyframes loucura-tremer {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, 5px) skewX(-2deg); }
+  100% { transform: translate(6px, -4px) skewX(2deg); }
+}
+
+.palavra-louca {
+  position: absolute;
+  font-family: var(--fonte-vhs);
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 3px 0 var(--vhs-vermelho), -3px 0 var(--vhs-azul);
+  animation: palavra-aparecer 0.35s ease-out;
+}
+
+@keyframes palavra-aparecer {
+  from { transform: scale(3) rotate(var(--giro)); opacity: 0; }
+  to { transform: scale(1) rotate(var(--giro)); opacity: 1; }
+}
+
+body.porta-louca #desktop {
+  filter: invert(1) hue-rotate(180deg) saturate(2);
+  transition: filter 0.6s;
+}
+
+/* ----- proteção de tela ----- */
+#protecao {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #141a45 0%, #05061a 75%);
+  animation: joaninha-chegar 1.5s ease-out;
+}
+
+#protecao-nuvens .nuvem-protecao {
+  position: absolute;
+  width: 22vmin;
+  opacity: 0.85;
+  animation: nuvem-quicar linear infinite alternate;
+}
+
+@keyframes nuvem-quicar {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(30vw, 20vh); }
+  50% { transform: translate(10vw, 55vh); }
+  75% { transform: translate(-20vw, 30vh); }
+  100% { transform: translate(15vw, -10vh); }
+}
+
+#protecao-texto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #e6e9ff;
+  font-family: var(--fonte-vhs);
+  font-size: clamp(28px, 7vw, 48px);
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(160, 180, 255, 0.8);
+}
+
+#protecao-texto p {
+  animation: acorde-piscar 3s ease-in-out infinite;
+}
+
+#protecao-texto button {
+  margin: 16px 8px 0;
+  padding: 6px 18px;
+  color: #e6e9ff;
+  font-family: var(--fonte-vhs);
+  font-size: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+/* no celular, o contador fica em cima da data pra não encavalar */
+@media (max-width: 600px) {
+  #contador-visitas {
+    bottom: 44px;
+  }
+}
+
+/* o texto da proteção de tela fica na frente das nuvens */
+#protecao-texto {
+  z-index: 1;
+}

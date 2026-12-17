@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.17">
-  <link rel="stylesheet" href="estilo.css?v=0.17">
+  <link rel="stylesheet" href="tema.css?v=0.18">
+  <link rel="stylesheet" href="estilo.css?v=0.18">
 </head>
 <body>
 
@@ -78,6 +78,9 @@
       <h1 id="logo" data-texto="indream"><span>indream</span></h1>
       <p id="texto-sonho">acorde</p>
     </div>
+
+    <!-- joaninhas aparecem aqui de vez em quando -->
+    <div id="joaninhas"></div>
 
     <!-- ícones da área de trabalho -->
     <div id="icones">
@@ -224,6 +227,7 @@
     <div id="vinheta"></div>
     <button class="vhs-osd" id="vhs-play" title="Esconder/mostrar os apps">PLAY ▶</button>
     <div class="vhs-osd" id="vhs-data">--:--</div>
+    <div class="vhs-osd" id="contador-visitas">VISITAS ------</div>
   </div>
 
   <!-- ===== JANELA DAS ESTÉTICAS ===== -->
@@ -532,13 +536,41 @@
     </div>
   </div>
 
+  <!-- ===== CRÉDITOS ===== -->
+  <div id="janela-creditos" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Créditos</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div id="creditos-tela">
+      <div id="creditos-rolagem"></div>
+    </div>
+  </div>
+
+  <!-- ===== ARQUIVO DAS JOANINHAS ===== -->
+  <div id="janela-joaninhas" class="janela-xp hidden">
+    <div class="titulo">
+      <span>marcos_esta_aqui.pdf</span>
+      <div class="botoes"><button class="botao-fechar">X</button></div>
+    </div>
+    <div class="conteudo joaninhas-conteudo">
+      <p class="joaninhas-topo">🐞 🐞 🐞</p>
+      <p>você juntou as três joaninhas.</p>
+      <p>um arquivo que estava escondido apareceu.</p>
+      <p class="joaninhas-aviso">ele também ficou guardado em <b>Sonhos (D:)</b>, no Meu Computador.</p>
+      <div class="linha-botoes">
+        <a class="botao-xp" id="abrir-pdf" href="arquivos/marcos_esta_aqui.pdf" target="_blank" rel="noopener">abrir arquivo</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== MENU INICIAR ===== -->
   <div id="start-menu" class="hidden">
     <div class="menu-topo">indream</div>
     <div class="menu-sub">comunidade</div>
     <p id="abrir-janela">Estéticas</p>
     <p id="abrir-config">Configurações</p>
-    <p id="abrir-creditos">Créditos <small>(em breve)</small></p>
+    <p id="abrir-creditos">Créditos</p>
     <p id="abrir-comunidade">Comunidade <small>(em breve)</small></p>
     <p id="botao-acordar">Acordar</p>
   </div>
@@ -580,12 +612,24 @@
     </div>
   </div>
 
+  <!-- proteção de tela -->
+  <div id="protecao" class="hidden">
+    <div id="protecao-nuvens"></div>
+    <div id="protecao-texto">
+      <p>você ainda está sonhando?</p>
+      <div class="linha-botoes">
+        <button id="protecao-sim">sim</button>
+        <button id="protecao-nao">não sei</button>
+      </div>
+    </div>
+  </div>
+
   <!-- efeito de rebobinar (segredo) -->
   <div id="rebobinar" class="hidden">◀◀ REW</div>
 
   <!-- aviso de "copiado!" -->
   <div id="aviso-copiado" class="hidden">cor copiada!</div>
 
-  <script src="script.js?v=0.17"></script>
+  <script src="script.js?v=0.18"></script>
 </body>
 </html>

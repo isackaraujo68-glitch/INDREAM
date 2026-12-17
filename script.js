@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.17";
+var VERSAO = "0.18";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -350,7 +350,7 @@ var esteticas = [
     sensacao: "Frescor e esperança. Parece um futuro limpo, saudável e tecnológico, com um gostinho de nostalgia de quem cresceu mexendo naqueles computadores.",
     elementos: ["Bolhas e gotas de água", "Botões brilhantes que parecem vidro", "Peixes, aquários e natureza", "Céu azul com gramado verde (tipo papel de parede do Windows)", "Ícones e interfaces translúcidas"],
     cores: ["#1fa2ff", "#a6e3ff", "#7ed957", "#ffffff", "#c8f7c5"],
-    imagem: "",
+    imagem: "fotos/frutiger-aero.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -363,7 +363,7 @@ var esteticas = [
     sensacao: "Nostalgia de um passado que parece ter saído de uma propaganda. É uma mistura de calma, ironia e um pouco de melancolia, como estar num shopping vazio de madrugada.",
     elementos: ["Estátuas gregas", "Palmeiras e pôr do sol", "Grade em perspectiva até o horizonte", "Janelas e ícones de computador antigo", "Letras japonesas e textos com espaços largos"],
     cores: ["#ff71ce", "#01cdfe", "#05ffa1", "#b967ff", "#fffb96"],
-    imagem: "",
+    imagem: "fotos/vaporwave.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -389,7 +389,7 @@ var esteticas = [
     sensacao: "Animação e otimismo com o futuro. É divertido, chamativo e um pouco exagerado, como se tudo fosse virar ficção científica.",
     elementos: ["Letras cromadas e prateadas", "Plástico translúcido colorido", "Glitter, estrelas e borboletas", "Celulares de flip e MP3", "Tons de rosa, lilás e azul gelo"],
     cores: ["#c0c0c0", "#ff8fd8", "#b4a7ff", "#9ff0ff", "#ffffff"],
-    imagem: "",
+    imagem: "fotos/y2k.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -402,7 +402,7 @@ var esteticas = [
     sensacao: "Alegria e nostalgia de criança. Pode ser só fofinho, mas às vezes é colorido demais de um jeito que fica meio estranho, e é aí que ele encosta no dreamcore.",
     elementos: ["Cores primárias (vermelho, azul, amarelo)", "Brinquedos de plástico e blocos de montar", "Giz de cera e desenhos de criança", "Adesivos, arco-íris e estrelinhas", "Quartos e parquinhos coloridos"],
     cores: ["#ff3b30", "#ffcc00", "#007aff", "#34c759", "#ff9500"],
-    imagem: "",
+    imagem: "fotos/kidcore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -415,7 +415,7 @@ var esteticas = [
     sensacao: "Paz e aconchego. Parece um domingo de tarde sem pressa, com cheirinho de bolo e sol entrando pela janela.",
     elementos: ["Casinhas de campo e jardins", "Flores do campo e cogumelos", "Piquenique, chá e pão caseiro", "Vestidos rodados e bordados", "Animais como galinhas, coelhos e sapos"],
     cores: ["#f6e7c8", "#c8d5a3", "#e8a8a0", "#8a6f4e", "#fffaf0"],
-    imagem: "",
+    imagem: "fotos/cottagecore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -428,7 +428,7 @@ var esteticas = [
     sensacao: "Nostalgia de uma internet mais livre e bagunçada, quando cada um fazia seu cantinho do jeito que queria.",
     elementos: ["GIFs animados e brilhos", "Janelas de computador e ícones antigos", "Contadores de visita e \"em construção\"", "Cursores de estrelinha", "Fundos com estrelas ou padrões repetidos"],
     cores: ["#0000ee", "#00ffff", "#ff00ff", "#c0c0c0", "#000000"],
-    imagem: "",
+    imagem: "fotos/webcore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -441,7 +441,7 @@ var esteticas = [
     sensacao: "Energia, caos e um pouco de sobrecarga. É como se o sonho estivesse travando enquanto você assiste.",
     elementos: ["Pixels quebrados e telas travadas", "Cores neon estouradas", "Texto tremido e repetido", "Montagens rápidas e caóticas", "Emojis e brilhos exagerados"],
     cores: ["#ff00c8", "#00ff3c", "#00e5ff", "#fff200", "#120024"],
-    imagem: "",
+    imagem: "fotos/glitchcore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -454,7 +454,7 @@ var esteticas = [
     sensacao: "Saudade boa, aquele aperto no peito de \"eu lembro disso!\". Às vezes dá uma melancolia por ser algo que não volta mais.",
     elementos: ["Menus de DVD e fitas VHS", "Videogames e celulares antigos", "Fotos com data laranja no canto", "Propagandas e programas da TV", "Brinquedos e lanches da época"],
     cores: ["#ffcc66", "#66ccff", "#ff6699", "#99cc33", "#f5f0e1"],
-    imagem: "",
+    imagem: "fotos/nostalgiacore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -467,7 +467,7 @@ var esteticas = [
     sensacao: "Calma estranha e solidão. Parece andar sozinho num shopping fechado, com a música ainda tocando para ninguém.",
     elementos: ["Shoppings vazios e praças de alimentação", "Fontes de água e plantas artificiais", "Escadas rolantes", "Luz suave e pisos brilhantes", "Música de elevador com eco"],
     cores: ["#f2d0e0", "#a8e0e0", "#f5efe6", "#7fb3a6", "#d9c3a5"],
-    imagem: "",
+    imagem: "fotos/mallsoft.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -480,6 +480,71 @@ var esteticas = [
     sensacao: "Encantamento e leveza. Parece entrar numa floresta onde qualquer coisa mágica pode acontecer.",
     elementos: ["Asas de fada e brilho", "Cogumelos e musgo", "Flores do campo e orvalho", "Luzinhas na floresta", "Roupas leves e coroas de flores"],
     cores: ["#e8d5f2", "#b5e3c3", "#fff1f8", "#c9a7e8", "#7fae7a"],
+    imagem: "fotos/fairycore.jpg",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Goblincore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
+    descricao: "Musgo, cogumelos, sapos, pedrinhas e a beleza do que é \"feio\".",
+    detalhes: "Goblincore celebra as partes da natureza que ninguém costuma achar bonitas: terra, musgo, cogumelos, sapos, caracóis, pedrinhas, ossinhos e coisas achadas no chão da floresta. É bagunçado, aconchegante e meio selvagem.",
+    epoca: "Começou a aparecer por volta de 2019 no Tumblr e ficou conhecido em 2020 no TikTok, junto com o cottagecore e o fairycore.",
+    sensacao: "Liberdade e curiosidade. Parece passar a tarde inteira revirando folhas no mato, sujo de terra e feliz.",
+    elementos: ["Cogumelos e musgo", "Sapos, caracóis e minhocas", "Pedrinhas, conchas e coisas achadas no chão", "Roupas largas em tons de terra", "Potinhos com tesouros da floresta"],
+    cores: ["#5b6b3a", "#8a7a4a", "#3d4a2a", "#b5a67a", "#6e4b2e"],
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Angelcore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
+    descricao: "Asas, nuvens, branco, dourado e luz suave.",
+    detalhes: "Angelcore é a estética dos anjos: asas de penas, auréolas, nuvens, branco, dourado e tons pastel, com luz suave, brilho e um clima de pureza e calma.",
+    epoca: "Ficou popular por volta de 2019 e 2020 no Tumblr, no Pinterest e no TikTok.",
+    sensacao: "Leveza e proteção. Parece flutuar acima das nuvens, num lugar calmo onde nada de ruim acontece.",
+    elementos: ["Asas de penas e auréolas", "Nuvens e raios de sol", "Branco, dourado e azul-bebê", "Rendas, laços e pérolas", "Brilho suave e luz difusa"],
+    cores: ["#ffffff", "#f5e6b8", "#d9e8f5", "#f2d0dc", "#e8d9a8"],
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Cybercore",
+    surgiu: 2018,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
+    descricao: "Tecnologia futurista, telas, códigos e neon de computador.",
+    detalhes: "Cybercore mistura tecnologia e internet com um visual futurista: códigos na tela, interfaces digitais, fios, telas brilhando, cores neon e muita coisa digital, quase sempre com um toque de anime e anos 2000.",
+    epoca: "Ficou conhecido por volta de 2018 a 2020 no Tumblr e no TikTok, perto do Y2K e do webcore.",
+    sensacao: "Energia digital. Parece estar dentro de um computador, rodeado de telas e dados correndo.",
+    elementos: ["Códigos e janelas de computador", "Telas e interfaces brilhando", "Fios, cabos e circuitos", "Cores neon com preto", "Personagens com visual tecnológico"],
+    cores: ["#00f0ff", "#ff00e6", "#0a0a1f", "#7b2cff", "#c0c0c0"],
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Lovecore",
+    surgiu: 2019,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
+    descricao: "Corações, rosa, cartinhas e tudo sobre amor.",
+    detalhes: "Lovecore é cheio de amor: corações por todo lado, tons de rosa e vermelho, cartinhas, ursinhos, laços, doces e frases fofas. Às vezes tem um toque de internet antiga, com GIFs e brilho.",
+    epoca: "Ficou popular por volta de 2019 e 2020 no Tumblr e no TikTok.",
+    sensacao: "Carinho e fofura. Parece receber uma cartinha escondida com um coração desenhado.",
+    elementos: ["Corações de todos os tipos", "Cartinhas e envelopes", "Ursinhos e laços", "Rosa, vermelho e branco", "Doces e frases fofas"],
+    cores: ["#ff4d6d", "#ffb3c6", "#ffe5ec", "#c9184a", "#ffffff"],
+    imagem: "",
+    galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Dark Academia",
+    surgiu: 2015,    // ano aproximado em que surgiu (linha do tempo)
+    famosa: 2020,    // ano aproximado em que ficou famosa
+    descricao: "Bibliotecas antigas, livros, velas e roupa de tweed.",
+    detalhes: "Dark Academia é a estética das universidades clássicas e da paixão por estudar: bibliotecas antigas, livros velhos, velas, cartas escritas à mão, café, poesia, música clássica e roupas em tons escuros como marrom, bege e verde-musgo.",
+    epoca: "Já circulava no Tumblr na metade dos anos 2010 e explodiu em 2020 no TikTok.",
+    sensacao: "Mistério e vontade de aprender. Parece estudar sozinho numa biblioteca enorme numa noite de chuva.",
+    elementos: ["Bibliotecas e livros antigos", "Velas e luz amarelada", "Cartas e cadernos escritos à mão", "Casacos, suéteres e tons escuros", "Café, chuva e música clássica"],
+    cores: ["#3e2c23", "#6b4f3a", "#c9b79c", "#2f3e2c", "#1c1a17"],
     imagem: "",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   }
@@ -1213,6 +1278,15 @@ function mostrarMensagemSonho() {
   var abertas = document.querySelectorAll(".janela-msg").length;
   if (abertas >= MAX_MENSAGENS_ABERTAS) return;
 
+  // não atrapalha quem está desenhando no Paint
+  var paint = document.getElementById("janela-paint");
+  if (paint && !paint.classList.contains("hidden")) return;
+
+  // nem quem está com a proteção de tela ou "acordado"
+  if (document.body.classList.contains("acordado")) return;
+  var protecaoTela = document.getElementById("protecao");
+  if (protecaoTela && !protecaoTela.classList.contains("hidden")) return;
+
   var icone = Math.random() < 0.5 ? iconeInfo : iconeAviso;
   mostrarMensagem(sortear(titulosSonho), sortear(mensagensSonho), sortear(botoesSonho), icone);
 }
@@ -1528,6 +1602,7 @@ var perguntasTeste = [
       { texto: "Um campo aberto com céu azul", pontos: { "Dreamcore": 2, "Frutiger Aero": 1, "Cottagecore": 1 } },
       { texto: "Um shopping vazio de madrugada", pontos: { "Mallsoft": 2, "Vaporwave": 1, "Espaços Liminares": 1 } },
       { texto: "Uma floresta cheia de cogumelos", pontos: { "Fairycore": 2, "Cottagecore": 1 } },
+      { texto: "Uma biblioteca antiga à luz de velas", pontos: { "Dark Academia": 2 } },
       { texto: "Um quarto cheio de brinquedos", pontos: { "Kidcore": 2, "Nostalgiacore": 1 } }
     ]
   },
@@ -1537,7 +1612,8 @@ var perguntasTeste = [
       { texto: "Azul do céu e verde grama", pontos: { "Frutiger Aero": 2, "Dreamcore": 1 } },
       { texto: "Rosa e azul neon", pontos: { "Vaporwave": 2, "Y2K": 1 } },
       { texto: "Cores estouradas e piscando", pontos: { "Glitchcore": 2, "Kidcore": 1 } },
-      { texto: "Bege e amarelo de luz fluorescente", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } }
+      { texto: "Bege e amarelo de luz fluorescente", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } },
+      { texto: "Branco, dourado e azul-bebê", pontos: { "Angelcore": 2, "Fairycore": 1 } }
     ]
   },
   {
@@ -1546,7 +1622,8 @@ var perguntasTeste = [
       { texto: "Música de elevador com eco", pontos: { "Mallsoft": 2, "Vaporwave": 1 } },
       { texto: "Abertura de desenho animado", pontos: { "Kidcore": 2, "Nostalgiacore": 1 } },
       { texto: "Barulho de internet discada", pontos: { "Webcore": 2, "Y2K": 1 } },
-      { texto: "Passarinhos e vento nas folhas", pontos: { "Fairycore": 2, "Cottagecore": 1 } }
+      { texto: "Passarinhos e vento nas folhas", pontos: { "Fairycore": 2, "Cottagecore": 1 } },
+      { texto: "Batida eletrônica futurista", pontos: { "Cybercore": 2, "Y2K": 1 } }
     ]
   },
   {
@@ -1555,7 +1632,8 @@ var perguntasTeste = [
       { texto: "Um celular de flip brilhante", pontos: { "Y2K": 2, "Nostalgiacore": 1 } },
       { texto: "Um GIF piscando num site antigo", pontos: { "Webcore": 2, "Glitchcore": 1 } },
       { texto: "Um DVD de filme da infância", pontos: { "Nostalgiacore": 2, "Kidcore": 1 } },
-      { texto: "Uma porta no meio do nada", pontos: { "Dreamcore": 2, "Weirdcore": 1 } }
+      { texto: "Uma porta no meio do nada", pontos: { "Dreamcore": 2, "Weirdcore": 1 } },
+      { texto: "Uma cartinha com coraçõezinhos", pontos: { "Lovecore": 2, "Kidcore": 1 } }
     ]
   },
   {
@@ -1564,7 +1642,8 @@ var perguntasTeste = [
       { texto: "Paz e aconchego", pontos: { "Cottagecore": 2, "Fairycore": 1 } },
       { texto: "Estranheza curiosa", pontos: { "Weirdcore": 2, "Espaços Liminares": 1 } },
       { texto: "Energia e caos", pontos: { "Glitchcore": 2, "Kidcore": 1 } },
-      { texto: "Um futuro limpo e otimista", pontos: { "Frutiger Aero": 2, "Y2K": 1 } }
+      { texto: "Um futuro limpo e otimista", pontos: { "Frutiger Aero": 2, "Y2K": 1 } },
+      { texto: "Romance e carinho", pontos: { "Lovecore": 2, "Angelcore": 1 } }
     ]
   },
   {
@@ -1573,7 +1652,8 @@ var perguntasTeste = [
       { texto: "Foto granulada escrito \"você está aí?\"", pontos: { "Weirdcore": 2, "Dreamcore": 1 } },
       { texto: "Estátua grega com fundo rosa", pontos: { "Vaporwave": 2 } },
       { texto: "Personagem com brilho e estrelinhas", pontos: { "Y2K": 1, "Fairycore": 1, "Webcore": 1 } },
-      { texto: "Um corredor vazio e iluminado", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } }
+      { texto: "Um corredor vazio e iluminado", pontos: { "Espaços Liminares": 2, "Mallsoft": 1 } },
+      { texto: "Um sapinho em cima de um cogumelo", pontos: { "Goblincore": 2, "Fairycore": 1 } }
     ]
   },
   {
@@ -1582,7 +1662,8 @@ var perguntasTeste = [
       { texto: "3 da manhã", pontos: { "Espaços Liminares": 2, "Weirdcore": 1 } },
       { texto: "Meio-dia de sol", pontos: { "Frutiger Aero": 1, "Kidcore": 1, "Dreamcore": 1 } },
       { texto: "Fim de tarde", pontos: { "Vaporwave": 1, "Cottagecore": 1, "Nostalgiacore": 1 } },
-      { texto: "Noite com estrelas", pontos: { "Fairycore": 2, "Dreamcore": 1 } }
+      { texto: "Noite com estrelas", pontos: { "Fairycore": 2, "Dreamcore": 1 } },
+      { texto: "Madrugada estudando com chuva lá fora", pontos: { "Dark Academia": 2, "Espaços Liminares": 1 } }
     ]
   },
   {
@@ -1591,7 +1672,9 @@ var perguntasTeste = [
       { texto: "Teria um site pessoal cheio de GIFs", pontos: { "Webcore": 3 } },
       { texto: "Faz edits com efeitos bugados", pontos: { "Glitchcore": 2, "Y2K": 1 } },
       { texto: "Salva fotos de lugares estranhos", pontos: { "Weirdcore": 1, "Espaços Liminares": 1, "Dreamcore": 1 } },
-      { texto: "Assiste propagandas antigas", pontos: { "Nostalgiacore": 1, "Frutiger Aero": 1, "Mallsoft": 1 } }
+      { texto: "Assiste propagandas antigas", pontos: { "Nostalgiacore": 1, "Frutiger Aero": 1, "Mallsoft": 1 } },
+      { texto: "Posta fotos de pedrinhas e musgo que achou", pontos: { "Goblincore": 2 } },
+      { texto: "Mexe com código e deixa tudo neon", pontos: { "Cybercore": 2, "Webcore": 1 } }
     ]
   }
 ];
@@ -1830,6 +1913,7 @@ var iconesPc = {
   txt: "<svg viewBox='0 0 40 40'><path d='M8 3 h17 l7 7 v27 H8z' fill='#fff' stroke='#7a7a7a'/><path d='M12 15 h16 M12 19 h16 M12 23 h16 M12 27 h10' stroke='#9cb8e0' stroke-width='1.5'/></svg>",
   img: "<svg viewBox='0 0 40 40'><rect x='4' y='7' width='32' height='26' fill='#fff' stroke='#7a7a7a'/><rect x='7' y='10' width='26' height='20' fill='#8cc2fb'/><path d='M7 25 l8 -7 6 5 5 -4 7 6 v5 H7z' fill='#6cc24a'/></svg>",
   som: "<svg viewBox='0 0 40 40'><path d='M8 3 h17 l7 7 v27 H8z' fill='#fff' stroke='#7a7a7a'/><path d='M17 28 v-12 l9 -2 v12' stroke='#2a62d6' stroke-width='2' fill='none'/><circle cx='15' cy='28' r='3' fill='#2a62d6'/><circle cx='24' cy='26' r='3' fill='#2a62d6'/></svg>",
+  pdf: "<svg viewBox='0 0 40 40'><path d='M8 3 h17 l7 7 v27 H8z' fill='#fff' stroke='#7a7a7a'/><rect x='8' y='20' width='24' height='10' fill='#d32f2f'/><text x='20' y='28' text-anchor='middle' font-size='8' font-weight='bold' fill='#fff' font-family='Tahoma'>PDF</text></svg>",
   exe: "<svg viewBox='0 0 40 40'><rect x='4' y='6' width='32' height='28' fill='#ece9d8' stroke='#6a6a6a'/><rect x='4' y='6' width='32' height='6' fill='#2a62d6'/><rect x='10' y='18' width='20' height='3' fill='#9a9a9a'/><rect x='10' y='24' width='14' height='3' fill='#9a9a9a'/></svg>"
 };
 
@@ -1844,6 +1928,10 @@ function itensDaPasta(caminho) {
     // a pasta secreta aparece dentro de D: quando desbloqueada
     if (item.nome === "Sonhos (D:)" && segredoDesbloqueado()) {
       lista.push(pastaSecreta);
+    }
+    // o arquivo das joaninhas aparece no D: depois de pegar as 3
+    if (item.nome === "Sonhos (D:)" && joaninhasCompletas()) {
+      lista.push({ nome: "marcos_esta_aqui.pdf", tipo: "pdf" });
     }
   }
   return { itens: lista, nomes: nomes };
@@ -1882,6 +1970,8 @@ function abrirItemPc(item, novoCaminho) {
     abrirPasta(novoCaminho);
   } else if (item.tipo === "txt") {
     abrirTextoNoBloco(item.nome, item.texto);
+  } else if (item.tipo === "pdf") {
+    abrirJanela(document.getElementById("janela-joaninhas"));
   } else if (item.tipo === "disquete") {
     mostrarMensagem("Meu Computador", item.msg, ["Repetir", "Cancelar"], iconeAviso);
   } else {
@@ -2220,10 +2310,7 @@ botaoPlay.onclick = function() {
 
 /* ----- MENU: CRÉDITOS E COMUNIDADE (em breve) ----- */
 
-document.getElementById("abrir-creditos").onclick = function() {
-  menu.classList.add("hidden");
-  mostrarMensagem("Créditos", "em breve...\nessa parte ainda está sendo sonhada.", ["OK"], iconeInfo);
-};
+
 
 document.getElementById("abrir-comunidade").onclick = function() {
   menu.classList.add("hidden");
@@ -3174,7 +3261,7 @@ modoCampoBotao.onclick = function() {
    O comando "segredos" no prompt mostra quantos já achou.
    --------------------------------------------------------- */
 
-var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3"];
+var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas"];
 
 function segredosAchados() {
   try {
@@ -3333,3 +3420,360 @@ segredos["konami"] = "↑ ↑ ↓ ↓ ← → ← → B A\n(só funciona no tecl
 segredos["fita"] = "a fita está velha.\ntalvez ela precise ser rebobinada.";
 segredos["campo"] = "as nuvens do campo são as mesmas do céu.\nelas se lembram de quem as encontrou.";
 segredos["eu"] = "você.";
+
+
+/* =========================================================
+   PARTE 18
+   ========================================================= */
+
+var janelaCreditos = document.getElementById("janela-creditos");
+var janelaJoaninhas = document.getElementById("janela-joaninhas");
+
+var janelas18 = [janelaCreditos, janelaJoaninhas];
+for (let i = 0; i < janelas18.length; i++) {
+  let jan = janelas18[i];
+  tornarArrastavel(jan);
+  jan.querySelector(".botao-fechar").onclick = function() {
+    jan.classList.add("hidden");
+  };
+}
+
+
+/* ---------------------------------------------------------
+   CRÉDITOS
+   Pra mudar, é só editar os textos aqui embaixo.
+   --------------------------------------------------------- */
+
+var creditos = [
+  { titulo: "criado por", nomes: ["Isack", "vulgo Ckrasin"] },
+  { titulo: "ideias, estéticas e segredos", nomes: ["Isack"] },
+  { titulo: "parceiros", nomes: ["a galera do MONSTRY X"] },
+  { titulo: "código", nomes: ["feito com ajuda do Claude"] },
+  { titulo: "músicas", nomes: ["geradas pelo próprio navegador", "(nenhuma fita foi machucada)"] },
+  { titulo: "imagens das estéticas", nomes: ["encontradas pela internet", "todos os direitos aos autores originais"] },
+  { titulo: "nuvens", nomes: ["elas mesmas 👁️"] },
+  { titulo: "agradecimento especial", nomes: ["você, por estar sonhando aqui"] }
+];
+
+function montarCreditos() {
+  var rolagem = document.getElementById("creditos-rolagem");
+  rolagem.innerHTML = "<div class='creditos-logo'>indream</div><div>versão " + VERSAO + "</div>";
+  for (var i = 0; i < creditos.length; i++) {
+    var titulo = document.createElement("h3");
+    titulo.textContent = creditos[i].titulo;
+    rolagem.appendChild(titulo);
+    for (var n = 0; n < creditos[i].nomes.length; n++) {
+      var nome = document.createElement("div");
+      nome.textContent = creditos[i].nomes[n];
+      rolagem.appendChild(nome);
+    }
+  }
+  var fim = document.createElement("div");
+  fim.style.marginTop = "40px";
+  fim.textContent = "obrigado por sonhar com a gente.";
+  rolagem.appendChild(fim);
+  var fim2 = document.createElement("div");
+  fim2.style.marginTop = "30px";
+  fim2.style.color = "#b3261e";
+  fim2.textContent = "acorde";
+  rolagem.appendChild(fim2);
+}
+
+document.getElementById("abrir-creditos").onclick = function() {
+  menu.classList.add("hidden");
+  montarCreditos();
+  abrirJanela(janelaCreditos);
+};
+
+
+/* ---------------------------------------------------------
+   CONTADOR DE VISITAS
+   Usa um contador gratuito na internet (countapi.mileshilliard.com).
+   Conta 1 visita por vez que a pessoa abre o site (não conta
+   de novo se só recarregar). Se o serviço cair, mostra as
+   visitas deste navegador.
+   --------------------------------------------------------- */
+
+var CHAVE_CONTADOR = "indream_isackaraujo68_visitas";
+var contadorVisitas = document.getElementById("contador-visitas");
+
+function mostrarVisitas(numero) {
+  contadorVisitas.textContent = "VISITAS " + String(numero).padStart(6, "0");
+}
+
+function visitasLocais() {
+  var total = 0;
+  try {
+    total = Number(localStorage.getItem("indream-minhas-visitas") || 0);
+    if (!sessionStorage.getItem("indream-contou")) {
+      total++;
+      localStorage.setItem("indream-minhas-visitas", total);
+    }
+  } catch (erro) {}
+  return total;
+}
+
+function contarVisita() {
+  var jaContou = false;
+  try { jaContou = sessionStorage.getItem("indream-contou") === "sim"; } catch (erro) {}
+
+  var minhas = visitasLocais();
+  try { sessionStorage.setItem("indream-contou", "sim"); } catch (erro) {}
+
+  var acao = jaContou ? "get" : "hit";
+  fetch("https://countapi.mileshilliard.com/api/v1/" + acao + "/" + CHAVE_CONTADOR)
+    .then(function(resposta) { return resposta.json(); })
+    .then(function(dados) {
+      if (dados && dados.value !== undefined) {
+        mostrarVisitas(dados.value);
+      } else {
+        mostrarVisitas(minhas);
+      }
+    })
+    .catch(function() {
+      // sem internet ou serviço fora do ar: mostra só as visitas deste aparelho
+      mostrarVisitas(minhas);
+    });
+}
+
+contarVisita();
+
+
+/* ---------------------------------------------------------
+   JOANINHAS 🐞
+   De vez em quando uma aparece no cenário.
+   Pegou 3? Aparece o arquivo escondido.
+   --------------------------------------------------------- */
+
+var JOANINHA_MIN_SEG = 25;   // tempo mínimo até aparecer outra
+var JOANINHA_MAX_SEG = 90;   // tempo máximo
+var JOANINHA_FICA_SEG = 12;  // quanto tempo ela fica na tela antes de ir embora
+
+var areaJoaninhas = document.getElementById("joaninhas");
+
+var desenhoJoaninha =
+  "<svg viewBox='0 0 40 40'>" +
+    "<circle cx='20' cy='9' r='6' fill='#1a1a1a'/>" +
+    "<path d='M16 5 q-3 -4 -6 -3 M24 5 q3 -4 6 -3' stroke='#1a1a1a' stroke-width='1.5' fill='none'/>" +
+    "<ellipse cx='20' cy='23' rx='13' ry='14' fill='#e8261c'/>" +
+    "<path d='M20 9 V37' stroke='#1a1a1a' stroke-width='1.5'/>" +
+    "<circle cx='13' cy='18' r='3' fill='#1a1a1a'/><circle cx='27' cy='18' r='3' fill='#1a1a1a'/>" +
+    "<circle cx='12' cy='28' r='2.6' fill='#1a1a1a'/><circle cx='28' cy='28' r='2.6' fill='#1a1a1a'/>" +
+    "<circle cx='20' cy='31' r='2' fill='#1a1a1a'/>" +
+    "<ellipse cx='15' cy='14' rx='3' ry='1.5' fill='rgba(255,255,255,0.55)'/>" +
+  "</svg>";
+
+function joaninhasPegas() {
+  try { return Number(localStorage.getItem("indream-joaninhas") || 0); } catch (erro) { return 0; }
+}
+
+function joaninhasCompletas() {
+  return joaninhasPegas() >= 3;
+}
+
+function soltarJoaninha() {
+  // não aparece com os apps escondidos? aparece sim, o cenário é dela!
+  if (document.body.classList.contains("acordado")) return;
+  if (areaJoaninhas.children.length > 0) return; // uma por vez
+
+  var bicho = document.createElement("button");
+  bicho.className = "joaninha";
+  bicho.setAttribute("aria-label", "joaninha");
+  bicho.innerHTML = desenhoJoaninha;
+
+  // aparece em algum lugar da grama ou do céu
+  var x = 8 + Math.random() * 80;
+  var y = 40 + Math.random() * 45;
+  bicho.style.left = x + "%";
+  bicho.style.top = y + "%";
+  bicho.style.animationDuration = (2 + Math.random() * 2) + "s, 0.6s";
+
+  bicho.onclick = function(e) {
+    e.stopPropagation();
+    pegarJoaninha(bicho);
+  };
+
+  areaJoaninhas.appendChild(bicho);
+
+  // vai embora sozinha se ninguém pegar
+  setTimeout(function() {
+    if (bicho.parentNode && !bicho.classList.contains("pega")) {
+      bicho.classList.add("sumindo");
+      setTimeout(function() { bicho.remove(); }, 900);
+    }
+  }, JOANINHA_FICA_SEG * 1000);
+}
+
+function pegarJoaninha(bicho) {
+  bicho.classList.add("pega");
+  setTimeout(function() { bicho.remove(); }, 750);
+  tocarPlim();
+
+  var total = joaninhasPegas() + 1;
+  try { localStorage.setItem("indream-joaninhas", total); } catch (erro) {}
+
+  if (total === 3) {
+    registrarSegredo("joaninhas");
+    setTimeout(function() {
+      abrirJanela(janelaJoaninhas);
+    }, 700);
+  } else if (total < 3) {
+    mostrarAvisoCopiado("🐞 joaninha " + total + " de 3");
+  } else {
+    mostrarAvisoCopiado("🐞 mais uma! (" + total + ")");
+  }
+}
+
+function agendarJoaninha(segundos) {
+  setTimeout(function() {
+    soltarJoaninha();
+    agendarJoaninha(JOANINHA_MIN_SEG + Math.random() * (JOANINHA_MAX_SEG - JOANINHA_MIN_SEG));
+  }, segundos * 1000);
+}
+
+agendarJoaninha(20);
+
+
+/* ---------------------------------------------------------
+   A PORTA
+   Clicou? Loucura total... e ainda não pode entrar.
+   --------------------------------------------------------- */
+
+var palavrasLoucas = ["acorde", "ACORDE", "a c o r d e", "acorde.", "ACORDE!!", "você não deveria", "volte", "ainda não", "acorde acorde acorde", "👁", "wake up", "???", "não"];
+var coresLoucas = ["#ff2f6d", "#29e6ff", "#ffffff", "#fff200", "#b3261e", "#ff8fd8", "#05ffa1"];
+var portaOcupada = false;
+var vezesPorta = 0;
+
+function zumbidoPorta() {
+  // um som grave e estranho (só se o som já foi ligado alguma vez)
+  if (!audioCtx || audioCtx.state !== "running") return;
+  var agora = audioCtx.currentTime;
+  var notas = [36, 37, 43, 48];
+  for (var i = 0; i < notas.length; i++) {
+    tocarNota(saidaPrincipal, notaParaFrequencia(notas[i]), "sawtooth", agora, 3, 0.03, 0.3);
+  }
+}
+
+document.getElementById("porta").addEventListener("click", function() {
+  if (portaOcupada) return;
+  portaOcupada = true;
+  vezesPorta++;
+
+  var loucura = document.createElement("div");
+  loucura.id = "loucura";
+  document.body.appendChild(loucura);
+  document.body.classList.add("porta-louca", "titulo-glitch");
+  zumbidoPorta();
+
+  // vai enchendo a tela de palavras
+  var criadas = 0;
+  var chuva = setInterval(function() {
+    for (var k = 0; k < 4; k++) {
+      var palavra = document.createElement("div");
+      var giro = (Math.random() * 60 - 30) + "deg";
+      palavra.className = "palavra-louca";
+      palavra.textContent = sortear(palavrasLoucas);
+      palavra.style.left = (Math.random() * 90) + "%";
+      palavra.style.top = (Math.random() * 90) + "%";
+      palavra.style.fontSize = (16 + Math.random() * 60) + "px";
+      palavra.style.color = sortear(coresLoucas);
+      palavra.style.setProperty("--giro", giro);
+      palavra.style.transform = "rotate(" + giro + ")";
+      loucura.appendChild(palavra);
+      criadas++;
+    }
+  }, 90);
+
+  setTimeout(function() {
+    clearInterval(chuva);
+    loucura.remove();
+    document.body.classList.remove("porta-louca", "titulo-glitch");
+    portaOcupada = false;
+
+    var texto = "você ainda não pode entrar.";
+    if (vezesPorta === 3) texto = "eu já disse.\nvocê ainda não pode entrar.";
+    if (vezesPorta >= 5) texto = "...insistente, hein?\n\na porta vai abrir.\nsó não é hoje.";
+    mostrarMensagem("porta", texto, ["ok..."], iconeAviso);
+  }, 3200);
+});
+
+
+/* ---------------------------------------------------------
+   PROTEÇÃO DE TELA
+   15 minutos sem mexer em nada = "você ainda está sonhando?"
+   --------------------------------------------------------- */
+
+var PROTECAO_MINUTOS = 15;
+var protecao = document.getElementById("protecao");
+var tempoParado = null;
+
+function montarNuvensProtecao() {
+  var area = document.getElementById("protecao-nuvens");
+  area.innerHTML = "";
+  for (var i = 0; i < 5; i++) {
+    var n = document.createElement("div");
+    n.className = "nuvem-protecao";
+    n.style.left = (Math.random() * 70) + "%";
+    n.style.top = (Math.random() * 50) + "%";
+    n.style.animationDuration = (14 + Math.random() * 12) + "s";
+    n.style.animationDelay = (-Math.random() * 10) + "s";
+    // reaproveita o desenho das nuvens do céu
+    var nuvemDoCeu = document.querySelector(".nuvem svg");
+    if (nuvemDoCeu) n.innerHTML = nuvemDoCeu.outerHTML;
+    area.appendChild(n);
+  }
+}
+
+function ligarProtecao() {
+  if (document.body.classList.contains("acordado")) return;
+  montarNuvensProtecao();
+  protecao.classList.remove("hidden");
+}
+
+function desligarProtecao() {
+  protecao.classList.add("hidden");
+  reiniciarTempoParado();
+}
+
+function reiniciarTempoParado() {
+  clearTimeout(tempoParado);
+  tempoParado = setTimeout(ligarProtecao, PROTECAO_MINUTOS * 60 * 1000);
+}
+
+// qualquer mexida reinicia a contagem
+var eventosMexer = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"];
+for (var e = 0; e < eventosMexer.length; e++) {
+  document.addEventListener(eventosMexer[e], function() {
+    if (protecao.classList.contains("hidden")) reiniciarTempoParado();
+  }, { passive: true });
+}
+
+document.getElementById("protecao-sim").onclick = function() {
+  desligarProtecao();
+};
+
+document.getElementById("protecao-nao").onclick = function() {
+  desligarProtecao();
+  mostrarMensagem("indream", "então continue aqui até descobrir.", ["ok"], iconeInfo);
+};
+
+reiniciarTempoParado();
+
+
+/* ---------------------------------------------------------
+   COMANDOS NOVOS NO PROMPT
+   --------------------------------------------------------- */
+
+comandos["protecao"] = function() {
+  ligarProtecao();
+  escreverCmd("ligando a proteção de tela...");
+};
+
+comandos["joaninhas"] = function() {
+  var pegas = joaninhasPegas();
+  escreverCmd(pegas >= 3 ? "você já pegou todas. o arquivo está no D:." : "joaninhas pegas: " + pegas + " de 3.\nelas aparecem quando você não está procurando.");
+};
+
+segredos["joaninha"] = "elas aparecem de vez em quando no campo.\nseja rápido.";
+segredos["marcos"] = "ele está aqui.";
+segredos["plane"] = "...você leu o arquivo, né?";
