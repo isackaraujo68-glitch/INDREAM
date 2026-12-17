@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.18.5";
+var VERSAO = "0.19";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -613,6 +613,84 @@ var esteticas = [
     cores: ["#3e2c23", "#6b4f3a", "#c9b79c", "#2f3e2c", "#1c1a17"],
     imagem: "fotos/dark-academia.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
+  },
+  {
+    nome: "Synthwave",
+    surgiu: 2005,
+    famosa: 2011,
+    descricao: "Neon rosa e roxo, grades, palmeiras e pôr do sol dos anos 80.",
+    detalhes: "Synthwave é a estética de um futuro imaginado pelos anos 80: grades de neon, sol listrado, palmeiras, carros esportivos e música eletrônica cheia de sintetizadores.",
+    epoca: "Começou a se formar em meados dos anos 2000 e ficou muito popular por volta de 2011, com filmes e jogos que usavam esse visual.",
+    sensacao: "Nostalgia de uma época que muita gente nem viveu. Parece dirigir à noite numa estrada vazia com o rádio ligado.",
+    elementos: ["Grades e linhas de neon", "Sol listrado no horizonte", "Palmeiras e carros esportivos", "Rosa, roxo e azul brilhante", "Letras cromadas e retrô"],
+    cores: ["#ff2bd6", "#7b2cff", "#00e5ff", "#1a0b3b", "#ffd319"],
+    imagem: "",
+    galeria: []
+  },
+  {
+    nome: "Grunge",
+    surgiu: 1988,
+    famosa: 1992,
+    descricao: "Flanela, jeans rasgado, guitarras e um ar de descaso.",
+    detalhes: "Grunge nasceu da cena musical de Seattle: roupas largas e gastas, camisas de flanela, coturnos, cabelo bagunçado, pôsteres de bandas e cores sujas e apagadas. Tem uma versão mais suave que voltou na internet.",
+    epoca: "Surgiu no fim dos anos 80, estourou no começo dos anos 90 e voltou a circular na internet nos anos 2010.",
+    sensacao: "Cansaço e rebeldia. Parece um quarto bagunçado com música alta e janela suja.",
+    elementos: ["Camisas de flanela", "Jeans e coturnos gastos", "Pôsteres e fitas cassete", "Paredes riscadas e fotos antigas", "Tons de verde, marrom e cinza"],
+    cores: ["#3b3b3b", "#6b705c", "#8c5e3c", "#b5a99a", "#1f1f1f"],
+    imagem: "",
+    galeria: []
+  },
+  {
+    nome: "Light Academia",
+    surgiu: 2019,
+    famosa: 2021,
+    descricao: "Livros, luz do dia, linho e bibliotecas claras.",
+    detalhes: "Light Academia é o lado claro do Dark Academia: o mesmo amor por livros, arte e estudo, mas com luz natural, tons de bege e creme, flores, cadernos e roupas leves.",
+    epoca: "Foi ganhando força em 2020 e 2021, principalmente no TikTok e no Pinterest.",
+    sensacao: "Calma e curiosidade. Parece ler perto de uma janela numa tarde sem pressa.",
+    elementos: ["Livros e cadernos", "Luz do sol entrando pela janela", "Linho, tricô e tons claros", "Flores secas e xícaras de chá", "Estátuas e pinturas clássicas"],
+    cores: ["#f5efe6", "#e3d5c3", "#c9b79c", "#9a8c73", "#fffaf0"],
+    imagem: "",
+    galeria: []
+  },
+  {
+    nome: "Cyberpunk",
+    surgiu: 1982,
+    famosa: 2020,
+    descricao: "Cidade à noite, neon, chuva e tecnologia sem esperança.",
+    detalhes: "Cyberpunk mistura tecnologia avançada com uma vida difícil: cidades cheias de neon e chuva, grandes empresas, hackers, implantes e telas por todo lado.",
+    epoca: "Nasceu na ficção científica dos anos 80, com livros e filmes da época, e voltou a ficar muito famoso por volta de 2020.",
+    sensacao: "Futuro sufocante e bonito ao mesmo tempo. Parece andar sozinho numa rua molhada cheia de letreiros brilhantes.",
+    elementos: ["Neon e letreiros em outras línguas", "Chuva e ruas molhadas", "Implantes e peças de metal", "Hackers e telas verdes", "Prédios gigantes e escuros"],
+    cores: ["#0b0f1a", "#00f0ff", "#ff2a6d", "#d1f7ff", "#7a00ff"],
+    imagem: "",
+    galeria: []
+  },
+  {
+    nome: "Witchcore",
+    surgiu: 2012,
+    famosa: 2020,
+    descricao: "Ervas, velas, cristais e tudo que lembra uma bruxa moderna.",
+    detalhes: "Witchcore reúne o visual das bruxas: velas, ervas secas, cristais, caldeirões, livros de feitiço, luas e uma casa cheia de plantas. Pode ser mais fofo ou mais sombrio.",
+    epoca: "Já aparecia no Tumblr nos anos 2010 e cresceu bastante por volta de 2020, com o WitchTok.",
+    sensacao: "Mistério e aconchego. Parece uma cozinha com cheiro de chá e de coisa antiga.",
+    elementos: ["Velas e incenso", "Ervas secas e plantas", "Cristais e fases da lua", "Livros e cadernos de feitiço", "Verde, roxo e preto"],
+    cores: ["#2f3e2c", "#5b3a73", "#1b1b1b", "#c9a227", "#8fb996"],
+    imagem: "",
+    galeria: []
+  },
+  {
+    nome: "Scenecore",
+    surgiu: 2005,
+    famosa: 2008,
+    descricao: "Cabelo colorido, franja, glitter e internet do MySpace.",
+    detalhes: "Scenecore vem da cultura scene: cabelo com mechas coloridas, franja de lado, acessórios em neon, listras, estrelas, caveirinhas fofas e fotos tiradas no espelho. Voltou como nostalgia nos anos 2020.",
+    epoca: "Fez sucesso por volta de 2008 no MySpace e em redes da época, e ganhou uma segunda vida em 2020.",
+    sensacao: "Energia exagerada e saudade. Parece um perfil antigo cheio de glitter e música emo.",
+    elementos: ["Mechas e franjas coloridas", "Listras, estrelas e caveirinhas", "Neon preto e rosa", "Fotos de espelho e fundos de perfil", "Pulseiras, correntes e glitter"],
+    cores: ["#ff1f8e", "#000000", "#00e5ff", "#b6ff00", "#ffffff"],
+    imagem: "",
+    galeria: []
   }
 ];
 
@@ -960,6 +1038,30 @@ var faixas = [
     bpm: 58,
     som: "sine",
     acordes: [[40, 47, 54, 55, 59], [36, 43, 52, 55, 59], [43, 50, 54, 57, 62], [38, 45, 54, 57, 60]]
+  },
+  {
+    nome: "shopping_as_3am.mp3",
+    bpm: 60,
+    som: "sine",
+    acordes: [[41, 48, 52, 57, 60], [40, 47, 52, 55, 59], [38, 45, 50, 53, 57], [36, 43, 48, 52, 59]]
+  },
+  {
+    nome: "campo_depois_da_chuva.wav",
+    bpm: 48,
+    som: "sine",
+    acordes: [[38, 45, 49, 54, 57], [35, 42, 47, 50, 54], [43, 50, 54, 59, 62], [45, 52, 57, 59, 64]]
+  },
+  {
+    nome: "fita_rebobinada.mp3",
+    bpm: 56,
+    som: "triangle",
+    acordes: [[45, 52, 55, 59, 64], [41, 48, 53, 57, 60], [36, 43, 52, 55, 59], [43, 50, 55, 59, 62]]
+  },
+  {
+    nome: "porta_do_fundo.wav",
+    bpm: 44,
+    som: "sine",
+    acordes: [[38, 45, 53, 57, 60], [34, 41, 50, 53, 57], [43, 50, 53, 58, 62], [33, 40, 45, 50, 55]]
   }
 ];
 
@@ -1462,7 +1564,13 @@ var arquivosLixeira = [
   { nome: "piscina.mp4", data: "01/01/2001", msg: "o vídeo mostra uma piscina coberta. ninguém entra. dura 3 horas." },
   { nome: "nao_abrir.txt", data: "hoje", msg: "você abriu." },
   { nome: "rew.vhs", data: "13/08/1998", msg: "uma fita velha sem etiqueta. escrito à caneta: \"se digitar o nome do sonho no teclado, a fita rebobina. sem teclado? bata no nome 5 vezes.\"" },
-  { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "eu escondi a senha num lugar do D:. procure onde ficam os lugares." }
+  { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "eu escondi a senha num lugar do D:. procure onde ficam os lugares." },
+  { nome: "carta_nunca_enviada.txt", data: "14/02/2003", msg: "querida você,\n\n(o resto da carta foi apagado antes de você chegar.)" },
+  { nome: "foto_do_recreio_3.jpg", data: "07/06/2005", msg: "tem alguém no fundo da foto, olhando pra câmera. você não lembra dele." },
+  { nome: "playlist_de_madrugada.m3u", data: "03/03/2003", msg: "a lista tem 3 músicas. nenhuma delas existe." },
+  { nome: "boletim_final.pdf", data: "22/12/2007", msg: "as notas estão todas em branco. só tem uma observação: \"acordou cedo demais\"." },
+  { nome: "conversa_antiga.txt", data: "09/09/2006", msg: "[23:59] ninguém: você ainda está aí?\n[00:00] você: ...\n[00:00] ninguém: tudo bem. eu espero." },
+  { nome: "tela_azul.bmp", data: "00/00/0000", msg: "a imagem é só um azul parado. se você ficar olhando, parece o céu lá de fora." }
 ];
 
 var listaLixeira = document.getElementById("lista-lixeira");
@@ -1900,6 +2008,14 @@ var meuComputador = [
     nome: "Lembranças (C:)", tipo: "disco",
     itens: [
       {
+        nome: "Músicas", tipo: "pasta",
+        itens: [
+          { nome: "fita_do_carro.mp3", tipo: "som", msg: "tocando...\n\né uma música de rádio que você já ouviu, mas o refrão está faltando." },
+          { nome: "toque_de_celular.mid", tipo: "som", msg: "tocando...\n\nsó dá pra ouvir 3 notas. depois, silêncio." },
+          { nome: "letra_incompleta.txt", tipo: "txt", texto: "eu sei essa música.\neu sei o começo.\n\nmas toda vez que chego no meio\na música muda de lugar." }
+        ]
+      },
+      {
         nome: "Infância", tipo: "pasta",
         itens: [
           { nome: "aniversario_8_anos.jpg", tipo: "img", msg: "a foto está toda borrada. dá pra ver um bolo e uma vela... mas ninguém em volta." },
@@ -1931,6 +2047,14 @@ var meuComputador = [
   {
     nome: "Sonhos (D:)", tipo: "disco",
     itens: [
+      {
+        nome: "Corredores", tipo: "pasta",
+        itens: [
+          { nome: "corredor_sem_fim.jpg", tipo: "img", msg: "as portas se repetem. todas têm o número 3." },
+          { nome: "luz_piscando.mp4", tipo: "exe", msg: "o vídeo só mostra uma lâmpada piscando. a cada piscada, o corredor fica um pouco mais comprido." },
+          { nome: "aviso_na_parede.txt", tipo: "txt", texto: "AVISO\n\npor favor, não corra.\nnão há nada atrás de você.\n(provavelmente)" }
+        ]
+      },
       {
         nome: "Sonhos repetidos", tipo: "pasta",
         itens: [
@@ -2196,7 +2320,7 @@ function comandoComArgumento(cmd, arg) {
       esteticas: janela, lixeira: janelaLixeira, notas: janelaNotas,
       teste: janelaTeste, computador: janelaPc, config: janelaConfig,
       linha: janelaLinha, galeria: janelaGaleria, radio: janelaRadio,
-      paint: janelaPaint, campo: janelaCampo
+      paint: janelaPaint, campo: janelaCampo, mensagens: janelaMensagens
     };
     if (programas[arg]) {
       abrirJanela(programas[arg]);
@@ -3994,3 +4118,113 @@ function atualizarOnline() {
 mostrarOnline(1);
 atualizarOnline();
 setInterval(atualizarOnline, 60000);
+
+
+/* =========================================================
+   PARTE 19 - MENSAGENS
+   Pra adicionar uma mensagem, copia uma linha { ... } e muda.
+   A primeira (número 0) chega logo. As outras chegam sozinhas, em ordem aleatória.
+   ========================================================= */
+
+var caixaMensagens = [
+  { de: "sistema", assunto: "bem-vindo ao indream", texto: "você tem 1 nova mensagem.\n\nobrigado por ficar. as próximas chegam sozinhas, quando elas quiserem." },
+  { de: "nuvem_07", assunto: "não olha pra cima", texto: "...\ntá bom, pode olhar.\na gente só estava testando se você ia piscar primeiro." },
+  { de: "recreio", assunto: "sinal", texto: "o sinal bateu faz muito tempo.\nninguém avisou que a aula tinha acabado." },
+  { de: "voce_de_2009", assunto: "lembra de mim?", texto: "eu continuo na foto.\nvocê que mudou de lugar." },
+  { de: "porta", assunto: "ainda não", texto: "eu sei que você tentou de novo.\nobrigada por insistir.\n\nainda não." },
+  { de: "campo", assunto: "chuva", texto: "hoje vai chover no campo.\né uma chuva sem barulho.\n\nleva um guarda-chuva ou uma lembrança." },
+  { de: "desconhecido", assunto: "re: re: re:", texto: "recebi sua resposta.\nvocê não respondeu nada.\nmas eu recebi." },
+  { de: "shopping_vazio", assunto: "promoção", texto: "toda a loja com 100% de saudade.\nválido até você lembrar." },
+  { de: "sistema", assunto: "aviso (não é um aviso)", texto: "isso não é um aviso.\nse você leu até aqui, está tudo bem.\nacho." },
+  { de: "alguem", assunto: "3:33", texto: "se você abriu isso às 3:33,\nnão é coincidência.\né só um horário que gosta de você." }
+];
+
+var MENSAGEM_NOVA_MIN_SEG = 150;
+var MENSAGEM_NOVA_MAX_SEG = 420;
+
+var iconeMensagens = document.getElementById("icone-mensagens");
+var janelaMensagens = document.getElementById("janela-mensagens");
+var listaMsgs = document.getElementById("lista-mensagens");
+var painelLeitura = document.getElementById("leitura-mensagem");
+var badgeMsg = document.getElementById("badge-mensagens");
+
+var estadoMsgs = { recebidas: [0], lidas: [] };
+try {
+  var salvoMsgs = JSON.parse(localStorage.getItem("indream-mensagens"));
+  if (salvoMsgs && salvoMsgs.recebidas) estadoMsgs = salvoMsgs;
+} catch (erro) {}
+
+function salvarMsgs() {
+  try { localStorage.setItem("indream-mensagens", JSON.stringify(estadoMsgs)); } catch (erro) {}
+}
+
+function desenharMensagens() {
+  listaMsgs.innerHTML = "";
+  var naoLidas = 0;
+  for (let i = estadoMsgs.recebidas.length - 1; i >= 0; i--) {
+    let id = estadoMsgs.recebidas[i];
+    let m = caixaMensagens[id];
+    if (!m) continue;
+    let lida = estadoMsgs.lidas.indexOf(id) > -1;
+    if (!lida) naoLidas++;
+    let li = document.createElement("li");
+    li.className = "msg-item" + (lida ? "" : " nao-lida");
+    let de = document.createElement("b");
+    de.textContent = m.de;
+    let assunto = document.createElement("span");
+    assunto.textContent = m.assunto;
+    li.appendChild(de);
+    li.appendChild(assunto);
+    li.onclick = function() { abrirMensagem(id); };
+    listaMsgs.appendChild(li);
+  }
+  badgeMsg.textContent = naoLidas;
+  badgeMsg.classList.toggle("hidden", naoLidas === 0);
+}
+
+function abrirMensagem(id) {
+  var m = caixaMensagens[id];
+  document.getElementById("leitura-de").textContent = "De: " + m.de;
+  document.getElementById("leitura-assunto").textContent = m.assunto;
+  document.getElementById("leitura-texto").textContent = m.texto;
+  if (estadoMsgs.lidas.indexOf(id) < 0) { estadoMsgs.lidas.push(id); salvarMsgs(); }
+  listaMsgs.classList.add("hidden");
+  painelLeitura.classList.remove("hidden");
+  desenharMensagens();
+}
+
+document.getElementById("voltar-mensagens").onclick = function() {
+  painelLeitura.classList.add("hidden");
+  listaMsgs.classList.remove("hidden");
+};
+
+function receberMensagem() {
+  var faltam = [];
+  for (var i = 1; i < caixaMensagens.length; i++) {
+    if (estadoMsgs.recebidas.indexOf(i) < 0) faltam.push(i);
+  }
+  if (faltam.length === 0) return false;
+  estadoMsgs.recebidas.push(faltam[Math.floor(Math.random() * faltam.length)]);
+  salvarMsgs();
+  desenharMensagens();
+  return true;
+}
+
+function agendarMensagem() {
+  var seg = MENSAGEM_NOVA_MIN_SEG + Math.random() * (MENSAGEM_NOVA_MAX_SEG - MENSAGEM_NOVA_MIN_SEG);
+  setTimeout(function() {
+    if (receberMensagem()) agendarMensagem();
+  }, seg * 1000);
+}
+
+iconeMensagens.onclick = function() {
+  painelLeitura.classList.add("hidden");
+  listaMsgs.classList.remove("hidden");
+  clicarIcone(iconeMensagens, janelaMensagens);
+};
+document.getElementById("fechar-mensagens").onclick = function() {
+  janelaMensagens.classList.add("hidden");
+};
+tornarArrastavel(janelaMensagens);
+desenharMensagens();
+agendarMensagem();

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.18.5">
-  <link rel="stylesheet" href="estilo.css?v=0.18.5">
+  <link rel="stylesheet" href="tema.css?v=0.19">
+  <link rel="stylesheet" href="estilo.css?v=0.19">
 </head>
 <body>
 
@@ -132,6 +132,16 @@
           <path d="M17 8 q3 -6 9 -3" stroke="#f2f2f2" stroke-width="3" fill="none"/>
         </svg>
         <span>Lixeira</span>
+      </button>
+
+      <button class="icone" id="icone-mensagens">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="11" width="38" height="26" rx="2" fill="#ffffff" stroke="#5a7fa8"/>
+          <path d="M5 13 L24 28 L43 13" fill="none" stroke="#5a7fa8" stroke-width="2"/>
+          <path d="M5 36 L18 24 M43 36 L30 24" stroke="#9cb8e0" fill="none"/>
+        </svg>
+        <span id="badge-mensagens" class="hidden">0</span>
+        <span>Mensagens</span>
       </button>
 
       <button class="icone" id="icone-notas">
@@ -355,6 +365,25 @@
     </div>
     <div class="conteudo">
       <ul id="lista-lixeira"></ul>
+    </div>
+  </div>
+
+  <!-- ===== MENSAGENS ===== -->
+  <div id="janela-mensagens" class="janela-xp hidden">
+    <div class="titulo">
+      <span>Mensagens</span>
+      <div class="botoes">
+        <button class="botao-fechar" id="fechar-mensagens">X</button>
+      </div>
+    </div>
+    <div class="conteudo">
+      <ul id="lista-mensagens"></ul>
+      <div id="leitura-mensagem" class="hidden">
+        <button class="botao-xp" id="voltar-mensagens">Voltar</button>
+        <h3 id="leitura-assunto"></h3>
+        <div id="leitura-de"></div>
+        <p id="leitura-texto"></p>
+      </div>
     </div>
   </div>
 
@@ -655,6 +684,6 @@
   <!-- aviso de "copiado!" -->
   <div id="aviso-copiado" class="hidden">cor copiada!</div>
 
-  <script src="script.js?v=0.18.5"></script>
+  <script src="script.js?v=0.19"></script>
 </body>
 </html>

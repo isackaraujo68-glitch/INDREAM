@@ -2939,3 +2939,73 @@ body.janelas-escuras .ano-1983 .ano-numero,
 body.janelas-escuras .evento-sumiu {
   color: #ff6b6b !important;
 }
+
+
+/* =========================================================
+   PARTE 19
+   ========================================================= */
+
+/* celular em pé: título fica ao lado dos ícones, sem ficar por cima */
+@media (max-width: 600px) and (orientation: portrait) {
+  #titulo-site { left: 150px; }
+  #logo { font-size: 12vw; }
+}
+
+/* celular deitado: título menor e mais alto, pra não cobrir a porta */
+@media (orientation: landscape) and (max-height: 520px) {
+  #titulo-site { top: 6%; }
+  #logo { font-size: clamp(30px, 11vh, 64px); }
+}
+
+/* ----- Mensagens ----- */
+#icone-mensagens { position: relative; }
+
+#badge-mensagens {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #3fe6e6;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 16px;
+  text-align: center;
+}
+
+#janela-mensagens {
+  top: 80px;
+  left: 5%;
+  width: 90%;
+  max-width: 380px;
+}
+
+#janela-mensagens .conteudo {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+#lista-mensagens {
+  list-style: none;
+}
+
+.msg-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+  cursor: pointer;
+}
+
+.msg-item.nao-lida b::before {
+  content: "\25CF  ";
+  color: #3a7bd5;
+}
+
+#leitura-assunto { margin-top: 8px; }
+#leitura-de { font-size: 12px; opacity: 0.75; }
+#leitura-texto { margin-top: 10px; white-space: pre-wrap; }
