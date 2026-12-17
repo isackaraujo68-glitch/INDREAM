@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.19.5";
+var VERSAO = "0.19";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -2695,7 +2695,7 @@ function gravarDesenhos(lista) {
 // opções do filtro
 function montarFiltroGaleria() {
   var valorAntes = galeriaFiltro.value || "todas";
-  galeriaFiltro.innerHTML = "<option value='todas'>Todas</option><option value='desenhos'>Meus desenhos</option><option value='achados'>???</option>";
+  galeriaFiltro.innerHTML = "<option value='todas'>Todas</option><option value='desenhos'>Meus desenhos</option>";
   for (var i = 0; i < esteticas.length; i++) {
     var opcao = document.createElement("option");
     opcao.value = esteticas[i].nome;
@@ -2732,8 +2732,6 @@ function juntarItensGaleria(filtro) {
       lista.push({ tipo: "desenho", src: desenhos[d].imagem, legenda: "meu desenho · " + desenhos[d].quando, indice: d });
     }
   }
-
-  if (filtro === "todas" || filtro === "achados") lista = lista.concat(achadosGaleria());
 
   return lista;
 }
@@ -3466,7 +3464,7 @@ modoCampoBotao.onclick = function() {
    --------------------------------------------------------- */
 
 var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas",
-  "happypills", "mae", "bebe", "isac", "acorde5", "pilulas", "voluntario", "recompensa", "morse", "participar", "espiar"];
+  "happypills", "mae", "bebe", "isac", "acorde5"];
 
 function segredosAchados() {
   try {
@@ -4230,197 +4228,3 @@ document.getElementById("fechar-mensagens").onclick = function() {
 tornarArrastavel(janelaMensagens);
 desenharMensagens();
 agendarMensagem();
-
-
-/* =========================================================
-   PARTE 19.5
-   ========================================================= */
-
-/* ----- mensagem da i.s.a.c (chega sozinha, logo no começo) ----- */
-caixaMensagens.push({
-  de: "i.s.a.c (empresa)",
-  assunto: "você já teve um dia triste e cinza?",
-  texto: "olá, voluntário(a).\n\nsabemos que alguns dias são tristes e cinzentos.\npor isso criamos as happy pills: pequenas pílulas feitas para deixar o dia feliz novamente.\n\nvocê gostaria de participar dos testes?\n\nas happy pills serão disponibilizadas ao público junto com a confirmação dos testes. quem se voluntariar receberá recompensas da empresa.\n\ni.s.a.c — sempre olhe pelo lado bom.",
-  imagem: "fotos/happy-pills.png",
-  pergunta: true,
-  fixa: true,
-  sim: "cadastro recebido!\n\nobrigado por escolher ser feliz. as happy pills serão disponibilizadas assim que os testes forem confirmados, e você receberá a sua recompensa da i.s.a.c.\n\nfique atento(a) às suas mensagens.",
-  nao: "tudo bem.\n\na oferta continua aqui, caso você mude de ideia."
-});
-var idHappy = caixaMensagens.length - 1;
-if (!estadoMsgs.respostas) estadoMsgs.respostas = {};
-
-// as mensagens "fixa" chegam antes das aleatórias
-function receberMensagem() {
-  var faltam = [], fixas = [];
-  for (var i = 1; i < caixaMensagens.length; i++) {
-    if (estadoMsgs.recebidas.indexOf(i) < 0) {
-      faltam.push(i);
-      if (caixaMensagens[i].fixa) fixas.push(i);
-    }
-  }
-  if (faltam.length === 0) return false;
-  var sorteio = fixas.length ? fixas : faltam;
-  estadoMsgs.recebidas.push(sorteio[Math.floor(Math.random() * sorteio.length)]);
-  salvarMsgs();
-  desenharMensagens();
-  return true;
-}
-
-setTimeout(function() {
-  if (estadoMsgs.recebidas.indexOf(idHappy) < 0) {
-    estadoMsgs.recebidas.push(idHappy);
-    salvarMsgs();
-    desenharMensagens();
-  }
-}, 60000);
-
-function abrirMensagem(id) {
-  var m = caixaMensagens[id];
-  document.getElementById("leitura-de").textContent = "De: " + m.de;
-  document.getElementById("leitura-assunto").textContent = m.assunto;
-  document.getElementById("leitura-texto").textContent = m.texto;
-
-  var img = document.getElementById("leitura-imagem");
-  if (m.imagem) { img.src = m.imagem; img.style.display = "block"; } else { img.style.display = "none"; }
-
-  var opcoes = document.getElementById("leitura-opcoes");
-  var resposta = document.getElementById("leitura-resposta");
-  opcoes.innerHTML = "";
-  resposta.textContent = "";
-  if (m.pergunta) {
-    var r = estadoMsgs.respostas[id];
-    if (r) {
-      resposta.textContent = (r === "sim") ? m.sim : m.nao;
-    } else {
-      [["Quero participar", "sim"], ["Não, obrigado", "nao"]].forEach(function(o) {
-        var b = document.createElement("button");
-        b.className = "botao-xp";
-        b.textContent = o[0];
-        b.onclick = function() {
-          estadoMsgs.respostas[id] = o[1];
-          salvarMsgs();
-          if (o[1] === "sim") registrarSegredo("participar");
-          abrirMensagem(id);
-        };
-        opcoes.appendChild(b);
-      });
-    }
-  }
-
-  if (estadoMsgs.lidas.indexOf(id) < 0) { estadoMsgs.lidas.push(id); salvarMsgs(); }
-  listaMsgs.classList.add("hidden");
-  painelLeitura.classList.remove("hidden");
-  desenharMensagens();
-}
-
-/* ----- segredos novos no prompt ----- */
-comandos["pilulas"] = function() {
-  escreverCmd("happy pills — fase de testes\n\nvoluntários: poucos.\nefeitos observados: [arquivo corrompido]\n\nsempre olhe pelo lado bom.");
-  registrarSegredo("pilulas");
-};
-comandos["voluntario"] = function() {
-  escreverCmd("lista de voluntários:\n\n1. ???\n2. ???\n3. você?\n\n(o campo de assinatura está em branco)");
-  registrarSegredo("voluntario");
-};
-comandos["recompensa"] = function() {
-  escreverCmd("recompensa i.s.a.c:\n\numa pílula.\numa vaga.\num lugar na fila.\n\nnão pergunte pra onde a fila anda.");
-  registrarSegredo("recompensa");
-};
-comandos["morse"] = function() {
-  escreverCmd("pontos e traços.\n\nquem escreveu o marcos_esta_aqui.pdf\nsabia que você ia procurar.");
-  registrarSegredo("morse");
-};
-comandos["testes"] = function() {
-  escreverCmd("testes em andamento.\nparticipantes: ?\nconfirmados: 0\n\nlogo você vai ver o resultado.");
-};
-comandos["espiar"] = function() {
-  if (!segredoDesbloqueado()) {
-    escreverCmd("espiar o quê?\n\nvocê ainda não tem a senha.");
-    return;
-  }
-  escreverCmd("você se aproxima da porta...");
-  abrirEspiar();
-};
-
-/* ----- coisas estranhas na Galeria ----- */
-function svgGaleria(corpo) {
-  return "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>" + corpo + "</svg>");
-}
-
-function achadosGaleria() {
-  var olhos = "<rect width='400' height='300' fill='#d9d4c7'/>";
-  for (var y = 0; y < 4; y++) {
-    for (var x = 0; x < 6; x++) {
-      var cx = 40 + x * 64, cy = 40 + y * 70;
-      olhos += "<ellipse cx='" + cx + "' cy='" + cy + "' rx='22' ry='13' fill='#fff' stroke='#222'/><circle cx='" + (cx - 9) + "' cy='" + cy + "' r='7' fill='#222'/>";
-    }
-  }
-  return [
-    { tipo: "foto", legenda: "IMG_0003.jpg · não lembro de ter tirado essa.",
-      src: svgGaleria("<rect width='400' height='300' fill='#9aa0a6'/><rect y='190' width='400' height='110' fill='#7d8a74'/><rect x='198' y='181' width='4' height='15' fill='#111'/><circle cx='200' cy='178' r='3.5' fill='#111'/>") },
-    { tipo: "foto", legenda: "IMG_0007.jpg · todos olhando pra mesma direção.", src: svgGaleria(olhos) },
-    { tipo: "foto", legenda: "piscina_2.jpg · não tem ninguém. a água está parada.",
-      src: svgGaleria("<rect width='400' height='300' fill='#6ec6e8'/><path d='M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300' stroke='#b8e8f7' stroke-width='3'/><text x='340' y='286' font-size='14' fill='#fff' font-family='monospace'>3:33</text>") },
-    { tipo: "foto", legenda: "sem_titulo.bmp · feliz?",
-      src: svgGaleria("<rect width='400' height='300' fill='#8d9298'/><g transform='rotate(-25 200 150)'><rect x='140' y='125' width='120' height='50' rx='25' fill='#fff'/><rect x='200' y='125' width='60' height='50' rx='25' fill='#f4d35e'/></g><text x='186' y='260' font-size='30' fill='#fff' font-family='monospace'>:)</text>") },
-    { tipo: "foto", legenda: "IMG_0033.jpg · essa porta não estava aí ontem.",
-      src: svgGaleria("<rect width='400' height='300' fill='#26262b'/><polygon points='170,60 230,60 230,260 170,260' fill='#fff3b0'/><polygon points='170,60 130,75 130,245 170,260' fill='#5b4636'/><rect x='120' y='260' width='160' height='4' fill='#111'/>") }
-  ];
-}
-
-/* ----- espiar pela porta (só depois da senha) ----- */
-function nuvemOlhoFechado(x, y, sangra) {
-  var g = "<g><ellipse cx='" + x + "' cy='" + y + "' rx='48' ry='26' fill='#eceff1'/><ellipse cx='" + (x - 28) + "' cy='" + (y + 4) + "' rx='24' ry='18' fill='#eceff1'/><ellipse cx='" + (x + 28) + "' cy='" + (y + 4) + "' rx='24' ry='18' fill='#eceff1'/>";
-  g += "<path d='M" + (x - 14) + " " + (y + 2) + " q14 10 28 0' stroke='#333' stroke-width='2.5' fill='none'/>";
-  g += "<path d='M" + (x - 10) + " " + (y + 8) + " l-3 6 M" + x + " " + (y + 10) + " v7 M" + (x + 10) + " " + (y + 8) + " l3 6' stroke='#333' stroke-width='1.5'/>";
-  if (sangra) {
-    g += "<path d='M" + (x - 6) + " " + (y + 8) + " q-3 22 0 44 M" + (x + 7) + " " + (y + 9) + " q3 16 0 30' stroke='#a0001a' stroke-width='3.5' fill='none' stroke-linecap='round'/>";
-    g += "<circle cx='" + (x - 6) + "' cy='" + (y + 54) + "' r='4' fill='#a0001a'/><circle cx='" + (x + 7) + "' cy='" + (y + 42) + "' r='3.5' fill='#a0001a'/>";
-  }
-  return g + "</g>";
-}
-
-function cogumeloOlho(x, y) {
-  return "<g><rect x='" + (x - 7) + "' y='" + y + "' width='14' height='34' rx='5' fill='#efe3c8'/><ellipse cx='" + x + "' cy='" + y + "' rx='28' ry='18' fill='#b3261e'/><circle cx='" + (x - 14) + "' cy='" + (y - 6) + "' r='4' fill='#fff'/><circle cx='" + (x + 16) + "' cy='" + (y - 4) + "' r='3' fill='#fff'/><ellipse cx='" + x + "' cy='" + (y + 14) + "' rx='9' ry='6' fill='#fff' stroke='#222'/><circle cx='" + x + "' cy='" + (y + 14) + "' r='3.5' fill='#111'/></g>";
-}
-
-function montarEspiar() {
-  var v = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='xMidYMid slice'>";
-  v += "<defs><linearGradient id='ceu-e' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8e9aa6'/><stop offset='1' stop-color='#dfe6ea'/></linearGradient><radialGradient id='vig-e'><stop offset='50%' stop-color='#000' stop-opacity='0'/><stop offset='100%' stop-color='#000' stop-opacity='0.92'/></radialGradient></defs>";
-  v += "<rect width='400' height='700' fill='url(#ceu-e)'/><rect y='350' width='400' height='350' fill='#6f9a4a'/><rect y='350' width='400' height='10' fill='#86ad62'/>";
-  v += nuvemOlhoFechado(80, 110, true) + nuvemOlhoFechado(250, 80, false) + nuvemOlhoFechado(335, 190, true) + nuvemOlhoFechado(150, 230, false) + nuvemOlhoFechado(45, 290, false);
-  v += cogumeloOlho(80, 480) + cogumeloOlho(320, 500) + cogumeloOlho(130, 600) + cogumeloOlho(285, 620) + cogumeloOlho(340, 420);
-  v += "<g><rect x='165' y='398' width='70' height='56' rx='5' fill='#cfc7ad' stroke='#7d7660' stroke-width='2'/><rect x='172' y='405' width='56' height='38' rx='3' fill='#0b1d12'/><text id='tela-pc-espiar' x='178' y='428' font-size='8' font-family='monospace' fill='#6dff9a'>você viu?</text><rect x='190' y='454' width='20' height='8' fill='#b5ad94'/><rect x='170' y='462' width='60' height='9' rx='2' fill='#cfc7ad' stroke='#7d7660'/></g>";
-  v += "<rect width='400' height='700' fill='url(#vig-e)'/></svg>";
-  return v;
-}
-
-var telaEspiar = document.createElement("div");
-telaEspiar.id = "espiar";
-telaEspiar.innerHTML = "<div id='espiar-cena'></div><div id='espiar-legenda'>você espiou.<br>(não conta pra ninguém.)</div><button id='fechar-espiar'>voltar</button>";
-document.body.appendChild(telaEspiar);
-
-function abrirEspiar() {
-  document.getElementById("espiar-cena").innerHTML = montarEspiar();
-  telaEspiar.style.display = "block";
-  registrarSegredo("espiar");
-}
-document.getElementById("fechar-espiar").onclick = function() { telaEspiar.style.display = "none"; };
-
-var botaoEspiar = document.createElement("button");
-botaoEspiar.id = "botao-espiar";
-botaoEspiar.textContent = "👁 espiar";
-botaoEspiar.onclick = abrirEspiar;
-document.body.appendChild(botaoEspiar);
-
-function posicionarEspiar() {
-  if (!segredoDesbloqueado()) { botaoEspiar.style.display = "none"; return; }
-  var r = document.getElementById("porta").getBoundingClientRect();
-  botaoEspiar.style.left = (r.left + r.width / 2) + "px";
-  botaoEspiar.style.top = Math.max(r.top - 30, 4) + "px";
-  botaoEspiar.style.display = "block";
-}
-posicionarEspiar();
-setInterval(posicionarEspiar, 2000);
-window.addEventListener("resize", posicionarEspiar);
