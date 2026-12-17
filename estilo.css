@@ -2707,3 +2707,235 @@ body.porta-louca #desktop {
 #protecao-texto {
   z-index: 1;
 }
+
+/* =========================================================
+   VERSÃO 0.18.5
+   ========================================================= */
+
+/* ----- contadores no canto (visitas em cima, online embaixo) ----- */
+#contador-visitas {
+  bottom: 40px;
+}
+
+#contador-online {
+  bottom: 12px;
+  right: 16px;
+  font-size: clamp(16px, 4vw, 24px);
+}
+
+#contador-online::before {
+  content: "● ";
+  color: #3dff6e;
+}
+
+@media (max-width: 600px) {
+  #contador-visitas {
+    bottom: 72px;
+  }
+
+  #contador-online {
+    bottom: 44px;
+  }
+}
+
+/* ----- joaninhas menores (com área de toque um pouco maior) ----- */
+.joaninha {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+}
+
+/* ----- figura lá no fundo ----- */
+#figura {
+  position: absolute;
+  left: 31%;
+  bottom: 33%;
+  width: 2.6vmin;
+  opacity: 0;
+  pointer-events: none;
+  animation: figura-surgir 20s ease-in-out forwards;
+}
+
+#figura svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: blur(0.4px);
+}
+
+@keyframes figura-surgir {
+  0% { opacity: 0; }
+  15% { opacity: 0.85; }
+  40% { opacity: 0.7; }
+  42% { opacity: 0.1; }
+  44% { opacity: 0.8; }
+  85% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* ----- o título agora pode ser tocado (segredo) ----- */
+#logo {
+  pointer-events: auto;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ----- 1983 na linha do tempo ----- */
+.ano-1983 .ano-numero {
+  color: #c62828 !important;
+  animation: acorde-piscar 2.5s ease-in-out infinite;
+}
+
+.ano-1983::before {
+  background: #000 !important;
+  border-color: #8a0f0f !important;
+}
+
+.evento-sumiu {
+  padding: 4px 8px;
+  color: #c62828;
+  font-family: var(--fonte-vhs);
+  font-size: 18px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+/* ----- item secreto na busca de estéticas ----- */
+#lista-esteticas li.item-secreto {
+  color: #e0e0e0;
+  background: #111 !important;
+  border: 1px solid #5a0000 !important;
+  font-family: "Lucida Console", "Courier New", monospace;
+}
+
+#lista-esteticas li.item-secreto b {
+  color: #ff4d4d;
+}
+
+#lista-esteticas li.item-secreto:hover {
+  background: #2a0000 !important;
+}
+
+/* ----- texto maior nas janelas ----- */
+body.texto-grande .janela-xp {
+  zoom: 1.2;
+}
+
+/* =========================================================
+   ACESSIBILIDADE: JANELAS ESCURAS
+   Fundo escuro e letra clara em tudo que fica dentro das janelas.
+   ========================================================= */
+
+body.janelas-escuras .janela-xp,
+body.janelas-escuras #start-menu,
+body.janelas-escuras #painel-volume {
+  background: #1d1f27;
+  color: #eceff7;
+}
+
+body.janelas-escuras .barra-ferramentas,
+body.janelas-escuras #status-notas,
+body.janelas-escuras #pc-status,
+body.janelas-escuras #teste-rodape,
+body.janelas-escuras #galeria-legenda,
+body.janelas-escuras .menu-sub,
+body.janelas-escuras #campo-corpo {
+  background: #262935;
+  color: #eceff7;
+  border-color: #3a3e4d;
+}
+
+/* tudo que era branco vira escuro */
+body.janelas-escuras #lista-esteticas li,
+body.janelas-escuras #janela.cheia #lista-esteticas li,
+body.janelas-escuras #lista-lixeira,
+body.janelas-escuras #texto-notas,
+body.janelas-escuras #pc-itens,
+body.janelas-escuras #pc-endereco,
+body.janelas-escuras #teste-corpo,
+body.janelas-escuras #galeria-miniaturas,
+body.janelas-escuras #janela-linha .conteudo,
+body.janelas-escuras .evento-linha,
+body.janelas-escuras .teste-opcao,
+body.janelas-escuras .cor-item:hover,
+body.janelas-escuras #janela-config fieldset {
+  background: #15161c;
+  color: #eceff7;
+  border-color: #3a3e4d;
+}
+
+body.janelas-escuras input,
+body.janelas-escuras select,
+body.janelas-escuras #busca-esteticas {
+  background: #15161c;
+  color: #eceff7;
+  border-color: #4a4f63;
+}
+
+body.janelas-escuras .botao-xp,
+body.janelas-escuras .paint-ferramenta {
+  background: #2e3240;
+  color: #eceff7;
+  border-color: #5a6078;
+}
+
+body.janelas-escuras .pc-item,
+body.janelas-escuras .icone-texto {
+  color: #eceff7;
+}
+
+body.janelas-escuras .pc-item:hover,
+body.janelas-escuras #lista-esteticas li:hover,
+body.janelas-escuras #lista-lixeira li:hover,
+body.janelas-escuras .teste-opcao:hover,
+body.janelas-escuras .evento-linha:hover {
+  background: #2f3a5c;
+  color: #ffffff;
+}
+
+body.janelas-escuras .teste-opcao.escolhida {
+  background: #2f3a5c;
+  border-color: #6a8cff;
+}
+
+/* textos cinza ficam mais claros pra dar pra ler */
+body.janelas-escuras .config-aviso,
+body.janelas-escuras #contagem-lixeira,
+body.janelas-escuras #galeria-contagem,
+body.janelas-escuras .evento-tipo,
+body.janelas-escuras .legenda-aviso,
+body.janelas-escuras .teste-num,
+body.janelas-escuras .dica-copiar,
+body.janelas-escuras .joaninhas-aviso,
+body.janelas-escuras #campo-recorde,
+body.janelas-escuras #campo-dica,
+body.janelas-escuras #lista-lixeira li small {
+  color: #b8bed0;
+}
+
+body.janelas-escuras #janela-config legend,
+body.janelas-escuras #teste-tela h2,
+body.janelas-escuras .ano-numero,
+body.janelas-escuras #detalhe-nome {
+  color: #8fb4ff;
+}
+
+body.janelas-escuras .teste-resultado-nome {
+  color: #ff9ad8;
+}
+
+body.janelas-escuras #start-menu p:hover {
+  background: #3a5bd0;
+}
+
+/* o papel do Paint continua branco (é onde se desenha) */
+body.janelas-escuras #paint-area {
+  background: #3a3e4d;
+}
+
+/* no modo escuro, o vermelho do 1983 fica mais claro pra dar pra ler */
+body.janelas-escuras .ano-1983 .ano-numero,
+body.janelas-escuras .evento-sumiu {
+  color: #ff6b6b !important;
+}

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.18">
-  <link rel="stylesheet" href="estilo.css?v=0.18">
+  <link rel="stylesheet" href="tema.css?v=0.18.5">
+  <link rel="stylesheet" href="estilo.css?v=0.18.5">
 </head>
 <body>
 
@@ -64,6 +64,16 @@
             <stop offset="1" stop-color="#ffe9a8"/>
           </radialGradient>
         </defs>
+      </svg>
+    </div>
+
+    <!-- figura lá no fundo (só aparece com um certo comando...) -->
+    <div id="figura" class="hidden">
+      <svg viewBox="0 0 40 100" aria-hidden="true">
+        <ellipse cx="20" cy="14" rx="9" ry="11" fill="#050505"/>
+        <path d="M8 30 Q20 22 32 30 L35 70 Q20 76 5 70Z" fill="#050505"/>
+        <path d="M11 68 L9 98 M29 68 L31 98" stroke="#050505" stroke-width="6" stroke-linecap="round"/>
+        <path d="M8 34 L2 66 M32 34 L38 66" stroke="#050505" stroke-width="5" stroke-linecap="round"/>
       </svg>
     </div>
 
@@ -228,6 +238,7 @@
     <button class="vhs-osd" id="vhs-play" title="Esconder/mostrar os apps">PLAY ▶</button>
     <div class="vhs-osd" id="vhs-data">--:--</div>
     <div class="vhs-osd" id="contador-visitas">VISITAS ------</div>
+    <div class="vhs-osd" id="contador-online">ONLINE ---</div>
   </div>
 
   <!-- ===== JANELA DAS ESTÉTICAS ===== -->
@@ -295,6 +306,20 @@
             <option value="noite">Noite</option>
           </select>
         </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Relógio do site</legend>
+        <label><input type="radio" name="cfg-relogio" id="cfg-relogio-real"> Hora do aparelho</label>
+        <label><input type="radio" name="cfg-relogio" id="cfg-relogio-ajustar"> Ajustar:
+          <input type="time" id="cfg-hora">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Acessibilidade</legend>
+        <label><input type="checkbox" id="cfg-escuro"> Janelas escuras (letra clara)</label>
+        <label><input type="checkbox" id="cfg-texto-grande"> Texto maior nas janelas</label>
       </fieldset>
 
       <fieldset>
@@ -630,6 +655,6 @@
   <!-- aviso de "copiado!" -->
   <div id="aviso-copiado" class="hidden">cor copiada!</div>
 
-  <script src="script.js?v=0.18"></script>
+  <script src="script.js?v=0.18.5"></script>
 </body>
 </html>

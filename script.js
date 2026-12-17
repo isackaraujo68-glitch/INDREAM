@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.18";
+var VERSAO = "0.18.5";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -44,6 +44,11 @@ var cfgMensagens = document.getElementById("cfg-mensagens");
 var cfgCena = document.getElementById("cfg-cena");
 var cfgBarraXp = document.getElementById("cfg-barra-xp");
 var cfgBarraClassica = document.getElementById("cfg-barra-classica");
+var cfgRelogioReal = document.getElementById("cfg-relogio-real");
+var cfgRelogioAjustar = document.getElementById("cfg-relogio-ajustar");
+var cfgHora = document.getElementById("cfg-hora");
+var cfgEscuro = document.getElementById("cfg-escuro");
+var cfgTextoGrande = document.getElementById("cfg-texto-grande");
 
 
 /* =========================================================
@@ -59,6 +64,9 @@ var config = {
   volume: 60,
   mudo: false,
   cena: "auto",     // "auto", "dia", "tarde" ou "noite"
+  ajusteRelogio: 0, // diferença (em milissegundos) entre o relógio do site e o do aparelho
+  escuro: false,    // acessibilidade: janelas escuras
+  textoGrande: false, // acessibilidade: texto maior
   barra: "xp"       // "xp" ou "classica"
 };
 
@@ -205,6 +213,19 @@ function aplicarConfig() {
   cfgCena.value = config.cena;
   cfgBarraXp.checked = (config.barra === "xp");
   cfgBarraClassica.checked = (config.barra === "classica");
+
+  // acessibilidade
+  document.body.classList.toggle("janelas-escuras", !!config.escuro);
+  document.body.classList.toggle("texto-grande", !!config.textoGrande);
+  cfgEscuro.checked = !!config.escuro;
+  cfgTextoGrande.checked = !!config.textoGrande;
+
+  // relógio
+  var ajustado = (config.ajusteRelogio || 0) !== 0;
+  cfgRelogioReal.checked = !ajustado;
+  cfgRelogioAjustar.checked = ajustado;
+  var h = horaDoSite();
+  cfgHora.value = String(h.getHours()).padStart(2, "0") + ":" + String(h.getMinutes()).padStart(2, "0");
 }
 
 // descobre qual cena mostrar
@@ -212,8 +233,8 @@ function cenaDeAgora() {
   if (config.cena !== "auto") {
     return config.cena;
   }
-  // automático: segue o relógio
-  var hora = new Date().getHours();
+  // automático: segue o relógio do site
+  var hora = horaDoSite().getHours();
   if (hora >= 6 && hora < 17) return "dia";
   if (hora >= 17 && hora < 19) return "tarde";
   return "noite";
@@ -272,6 +293,46 @@ cfgCena.onchange = function() {
   aplicarConfig();
 };
 
+cfgEscuro.onchange = function() {
+  config.escuro = cfgEscuro.checked;
+  salvarConfig();
+  aplicarConfig();
+};
+
+cfgTextoGrande.onchange = function() {
+  config.textoGrande = cfgTextoGrande.checked;
+  salvarConfig();
+  aplicarConfig();
+};
+
+// relógio: volta pra hora do aparelho
+cfgRelogioReal.onchange = function() {
+  config.ajusteRelogio = 0;
+  salvarConfig();
+  aplicarConfig();
+  atualizarRelogio();
+};
+
+// relógio: a pessoa escolhe a hora
+function ajustarRelogio() {
+  if (!cfgHora.value) return;
+  var partes = cfgHora.value.split(":");
+  var agora = new Date();
+  var desejada = new Date();
+  desejada.setHours(Number(partes[0]), Number(partes[1]), agora.getSeconds(), 0);
+  config.ajusteRelogio = desejada.getTime() - agora.getTime();
+  if (config.ajusteRelogio === 0) config.ajusteRelogio = 1; // continua marcado como "ajustado"
+  salvarConfig();
+  aplicarConfig();
+  atualizarRelogio();
+}
+
+cfgRelogioAjustar.onchange = ajustarRelogio;
+cfgHora.onchange = function() {
+  cfgRelogioAjustar.checked = true;
+  ajustarRelogio();
+};
+
 cfgBarraXp.onchange = function() {
   config.barra = "xp";
   salvarConfig();
@@ -293,8 +354,13 @@ aplicarConfig();
 
 var meses = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 
+// a hora do site (a do aparelho + o ajuste das Configurações)
+function horaDoSite() {
+  return new Date(Date.now() + (config.ajusteRelogio || 0));
+}
+
 function atualizarRelogio() {
-  var agora = new Date();
+  var agora = horaDoSite();
   var hora = agora.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
   relogio.textContent = hora;
 
@@ -376,7 +442,7 @@ var esteticas = [
     sensacao: "Solidão e estranheza. Você sente que deveria ter gente ali, mas não tem. É familiar e ao mesmo tempo dá vontade de sair logo.",
     elementos: ["Corredores longos e vazios", "Luz fluorescente amarelada", "Carpete e paredes iguais", "Piscinas cobertas sem ninguém", "Escolas e shoppings fechados"],
     cores: ["#d9c77a", "#f2e9c4", "#9c9b8a", "#6fa8c7", "#ffffff"],
-    imagem: "",
+    imagem: "fotos/espacos-liminares.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -493,7 +559,7 @@ var esteticas = [
     sensacao: "Liberdade e curiosidade. Parece passar a tarde inteira revirando folhas no mato, sujo de terra e feliz.",
     elementos: ["Cogumelos e musgo", "Sapos, caracóis e minhocas", "Pedrinhas, conchas e coisas achadas no chão", "Roupas largas em tons de terra", "Potinhos com tesouros da floresta"],
     cores: ["#5b6b3a", "#8a7a4a", "#3d4a2a", "#b5a67a", "#6e4b2e"],
-    imagem: "",
+    imagem: "fotos/goblincore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -506,7 +572,7 @@ var esteticas = [
     sensacao: "Leveza e proteção. Parece flutuar acima das nuvens, num lugar calmo onde nada de ruim acontece.",
     elementos: ["Asas de penas e auréolas", "Nuvens e raios de sol", "Branco, dourado e azul-bebê", "Rendas, laços e pérolas", "Brilho suave e luz difusa"],
     cores: ["#ffffff", "#f5e6b8", "#d9e8f5", "#f2d0dc", "#e8d9a8"],
-    imagem: "",
+    imagem: "fotos/angelcore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -519,7 +585,7 @@ var esteticas = [
     sensacao: "Energia digital. Parece estar dentro de um computador, rodeado de telas e dados correndo.",
     elementos: ["Códigos e janelas de computador", "Telas e interfaces brilhando", "Fios, cabos e circuitos", "Cores neon com preto", "Personagens com visual tecnológico"],
     cores: ["#00f0ff", "#ff00e6", "#0a0a1f", "#7b2cff", "#c0c0c0"],
-    imagem: "",
+    imagem: "fotos/cybercore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -532,7 +598,7 @@ var esteticas = [
     sensacao: "Carinho e fofura. Parece receber uma cartinha escondida com um coração desenhado.",
     elementos: ["Corações de todos os tipos", "Cartinhas e envelopes", "Ursinhos e laços", "Rosa, vermelho e branco", "Doces e frases fofas"],
     cores: ["#ff4d6d", "#ffb3c6", "#ffe5ec", "#c9184a", "#ffffff"],
-    imagem: "",
+    imagem: "fotos/lovecore.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   },
   {
@@ -545,7 +611,7 @@ var esteticas = [
     sensacao: "Mistério e vontade de aprender. Parece estudar sozinho numa biblioteca enorme numa noite de chuva.",
     elementos: ["Bibliotecas e livros antigos", "Velas e luz amarelada", "Cartas e cadernos escritos à mão", "Casacos, suéteres e tons escuros", "Café, chuva e música clássica"],
     cores: ["#3e2c23", "#6b4f3a", "#c9b79c", "#2f3e2c", "#1c1a17"],
-    imagem: "",
+    imagem: "fotos/dark-academia.jpg",
     galeria: []      // fotos extras pra Galeria, ex: ["fotos/dreamcore-2.jpg"]
   }
 ];
@@ -667,6 +733,12 @@ voltar.onclick = function() {
 busca.oninput = function() {
   var termo = busca.value.toLowerCase();
   var resultado = [];
+
+  // segredo do ARG: escrever "happy pills" certinho
+  if (termo.trim() === "happy pills") {
+    mostrarArquivoHappyPills();
+    return;
+  }
 
   for (let i = 0; i < esteticas.length; i++) {
     let texto = (esteticas[i].nome + " " + esteticas[i].descricao).toLowerCase();
@@ -1389,7 +1461,7 @@ var arquivosLixeira = [
   { nome: "eu_de_2009.png", data: "18/07/2009", msg: "a imagem abriu, mas a pessoa na foto não é você. ou é?" },
   { nome: "piscina.mp4", data: "01/01/2001", msg: "o vídeo mostra uma piscina coberta. ninguém entra. dura 3 horas." },
   { nome: "nao_abrir.txt", data: "hoje", msg: "você abriu." },
-  { nome: "rew.vhs", data: "13/08/1998", msg: "uma fita velha sem etiqueta. escrito à caneta: \"se digitar o nome do sonho no teclado, a fita rebobina.\"" },
+  { nome: "rew.vhs", data: "13/08/1998", msg: "uma fita velha sem etiqueta. escrito à caneta: \"se digitar o nome do sonho no teclado, a fita rebobina. sem teclado? bata no nome 5 vezes.\"" },
   { nome: "senha_do_sonho.txt", data: "02/02/2002", msg: "eu escondi a senha num lugar do D:. procure onde ficam os lugares." }
 ];
 
@@ -2068,10 +2140,10 @@ var comandos = {
     saidaCmd.innerHTML = "";
   },
   "data": function() {
-    escreverCmd("a data atual é: " + new Date().toLocaleDateString("pt-BR") + "\n(ou pelo menos parece)");
+    escreverCmd("a data atual é: " + horaDoSite().toLocaleDateString("pt-BR") + "\n(ou pelo menos parece)");
   },
   "hora": function() {
-    escreverCmd("a hora atual é: " + new Date().toLocaleTimeString("pt-BR") + "\n(no sonho, o tempo passa diferente)");
+    escreverCmd("a hora atual é: " + horaDoSite().toLocaleTimeString("pt-BR") + "\n(no sonho, o tempo passa diferente)");
   },
   "ver": function() {
     escreverCmd("indream [versão " + VERSAO + "]\n(C) sonho corporation. todos os direitos sonhados.");
@@ -2390,6 +2462,12 @@ function desenharLinhaDoTempo() {
   var anos = Object.keys(porAno).map(Number).sort(function(a, b) { return a - b; });
 
   areaLinha.innerHTML = "";
+
+  // 1983... antes de tudo
+  var ano1983 = document.createElement("div");
+  ano1983.className = "ano-linha ano-1983";
+  ano1983.innerHTML = "<div class='ano-numero'>1983</div><div class='ano-eventos'><span class='evento-sumiu'>ela sumiu aqui...</span></div>";
+  areaLinha.appendChild(ano1983);
 
   for (let a = 0; a < anos.length; a++) {
     let ano = anos[a];
@@ -3261,7 +3339,8 @@ modoCampoBotao.onclick = function() {
    O comando "segredos" no prompt mostra quantos já achou.
    --------------------------------------------------------- */
 
-var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas"];
+var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas",
+  "happypills", "mae", "bebe", "isac", "acorde5"];
 
 function segredosAchados() {
   try {
@@ -3624,14 +3703,24 @@ function pegarJoaninha(bicho) {
   }
 }
 
+// depois de pegar as 3, elas aparecem bem menos (entre 3 e 8 minutos)
+var JOANINHA_DEPOIS_MIN_SEG = 180;
+var JOANINHA_DEPOIS_MAX_SEG = 480;
+
 function agendarJoaninha(segundos) {
   setTimeout(function() {
     soltarJoaninha();
-    agendarJoaninha(JOANINHA_MIN_SEG + Math.random() * (JOANINHA_MAX_SEG - JOANINHA_MIN_SEG));
+    var proxima;
+    if (joaninhasCompletas()) {
+      proxima = JOANINHA_DEPOIS_MIN_SEG + Math.random() * (JOANINHA_DEPOIS_MAX_SEG - JOANINHA_DEPOIS_MIN_SEG);
+    } else {
+      proxima = JOANINHA_MIN_SEG + Math.random() * (JOANINHA_MAX_SEG - JOANINHA_MIN_SEG);
+    }
+    agendarJoaninha(proxima);
   }, segundos * 1000);
 }
 
-agendarJoaninha(20);
+agendarJoaninha(joaninhasCompletas() ? 120 : 20);
 
 
 /* ---------------------------------------------------------
@@ -3777,3 +3866,131 @@ comandos["joaninhas"] = function() {
 segredos["joaninha"] = "elas aparecem de vez em quando no campo.\nseja rápido.";
 segredos["marcos"] = "ele está aqui.";
 segredos["plane"] = "...você leu o arquivo, né?";
+
+
+/* =========================================================
+   VERSÃO 0.18.5: COISAS DO ARG E SEGREDOS NOVOS
+   ========================================================= */
+
+/* ----- happy pills (escrito certinho na busca de Estéticas) ----- */
+function mostrarArquivoHappyPills() {
+  lista.innerHTML = "";
+  var item = document.createElement("li");
+  item.className = "item-secreto";
+  item.innerHTML = "<b>happy_pills.pdf</b><br>arquivo encontrado.<br>ele não deveria estar aqui.";
+  item.onclick = function() {
+    window.open("arquivos/happy_pills.pdf", "_blank");
+  };
+  lista.appendChild(item);
+  registrarSegredo("happypills");
+}
+
+
+/* ----- mãe / bebê / i.s.a.c no prompt ----- */
+comandos["mae"] = function() {
+  escreverCmd("mãe?\n\n...\n\nela já abandonou o perdido.");
+  registrarSegredo("mae");
+};
+
+comandos["bebe"] = function() {
+  var figura = document.getElementById("figura");
+  // reinicia a animação se já estiver aparecendo
+  figura.classList.add("hidden");
+  void figura.offsetWidth;
+  figura.classList.remove("hidden");
+  clearTimeout(figura.tempoSumir);
+  figura.tempoSumir = setTimeout(function() {
+    figura.classList.add("hidden");
+  }, 20000);
+  escreverCmd("...\n\nnão olhe pro fundo do campo.");
+  registrarSegredo("bebe");
+};
+
+comandos["isac"] = function() {
+  escreverCmd("acesso negado.\n\ni.s.a.c não existe.\npare de procurar.");
+  registrarSegredo("isac");
+};
+
+
+/* ----- segredo do "indream" no celular: tocar 5 vezes no título ----- */
+var toquesLogo = 0;
+var tempoLogo = null;
+document.getElementById("logo").addEventListener("click", function() {
+  toquesLogo++;
+  clearTimeout(tempoLogo);
+  tempoLogo = setTimeout(function() { toquesLogo = 0; }, 2000);
+  if (toquesLogo >= 5) {
+    toquesLogo = 0;
+    rebobinar();
+    registrarSegredo("indream");
+  }
+});
+
+
+/* ----- tocar 5 vezes no "acorde" ----- */
+var textoSonho = document.getElementById("texto-sonho");
+textoSonho.style.pointerEvents = "auto";
+var toquesAcorde = 0;
+var tempoAcorde = null;
+textoSonho.addEventListener("click", function() {
+  toquesAcorde++;
+  clearTimeout(tempoAcorde);
+  tempoAcorde = setTimeout(function() { toquesAcorde = 0; }, 2000);
+  if (toquesAcorde >= 5) {
+    toquesAcorde = 0;
+    textoSonho.textContent = "não acorde";
+    registrarSegredo("acorde5");
+    setTimeout(function() { textoSonho.textContent = "acorde"; }, 6000);
+  }
+});
+
+
+/* ---------------------------------------------------------
+   PESSOAS ONLINE AGORA
+   Jeito simples sem banco de dados: a cada 5 minutos, cada
+   pessoa com o site aberto "marca presença" num contador
+   daquele pedaço de tempo. O número é quantas marcaram
+   presença nos últimos minutos (é aproximado).
+   --------------------------------------------------------- */
+
+var contadorOnline = document.getElementById("contador-online");
+var BLOCO_ONLINE_MS = 5 * 60 * 1000;
+var ultimoBlocoMarcado = null;
+
+function mostrarOnline(numero) {
+  contadorOnline.textContent = "ONLINE " + String(Math.max(1, numero)).padStart(3, "0");
+}
+
+function lerContador(chave) {
+  return fetch("https://countapi.mileshilliard.com/api/v1/get/" + chave)
+    .then(function(r) { return r.ok ? r.json() : { value: 0 }; })
+    .then(function(d) { return Number(d.value) || 0; })
+    .catch(function() { return 0; });
+}
+
+function atualizarOnline() {
+  var bloco = Math.floor(Date.now() / BLOCO_ONLINE_MS);
+  var chaveAgora = "indream_isackaraujo68_online_" + bloco;
+  var chaveAntes = "indream_isackaraujo68_online_" + (bloco - 1);
+
+  var marcar;
+  if (ultimoBlocoMarcado !== bloco) {
+    // marca presença uma vez por bloco
+    ultimoBlocoMarcado = bloco;
+    marcar = fetch("https://countapi.mileshilliard.com/api/v1/hit/" + chaveAgora)
+      .then(function(r) { return r.json(); })
+      .then(function(d) { return Number(d.value) || 1; })
+      .catch(function() { return 1; });
+  } else {
+    marcar = lerContador(chaveAgora);
+  }
+
+  Promise.all([marcar, lerContador(chaveAntes)]).then(function(valores) {
+    // usa o maior dos dois blocos pra não "zerar" quando um bloco novo começa
+    mostrarOnline(Math.max(valores[0], valores[1]));
+  });
+}
+
+mostrarOnline(1);
+atualizarOnline();
+setInterval(atualizarOnline, 60000);
