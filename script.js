@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.19.6";
+var VERSAO = "0.19.7";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -4170,7 +4170,7 @@ function desenharMensagens() {
     let lida = estadoMsgs.lidas.indexOf(id) > -1;
     if (!lida) naoLidas++;
     let li = document.createElement("li");
-    li.className = "msg-item" + (lida ? "" : " nao-lida");
+    li.className = "msg-item" + (lida ? "" : " nao-lida") + (id === idSelecionado ? " selecionada" : "");
     let de = document.createElement("b");
     de.textContent = m.de;
     let assunto = document.createElement("span");
@@ -4190,15 +4190,11 @@ function abrirMensagem(id) {
   document.getElementById("leitura-assunto").textContent = m.assunto;
   document.getElementById("leitura-texto").textContent = m.texto;
   if (estadoMsgs.lidas.indexOf(id) < 0) { estadoMsgs.lidas.push(id); salvarMsgs(); }
-  listaMsgs.classList.add("hidden");
+  idSelecionado = id;
   painelLeitura.classList.remove("hidden");
   desenharMensagens();
 }
 
-document.getElementById("voltar-mensagens").onclick = function() {
-  painelLeitura.classList.add("hidden");
-  listaMsgs.classList.remove("hidden");
-};
 
 function receberMensagem() {
   var faltam = [];
@@ -4220,9 +4216,8 @@ function agendarMensagem() {
 }
 
 iconeMensagens.onclick = function() {
-  painelLeitura.classList.add("hidden");
-  listaMsgs.classList.remove("hidden");
   clicarIcone(iconeMensagens, janelaMensagens);
+  if (!janelaMensagens.classList.contains("hidden")) abrirMaisNova();
 };
 document.getElementById("fechar-mensagens").onclick = function() {
   janelaMensagens.classList.add("hidden");
@@ -4309,7 +4304,7 @@ function abrirMensagem(id) {
   }
 
   if (estadoMsgs.lidas.indexOf(id) < 0) { estadoMsgs.lidas.push(id); salvarMsgs(); }
-  listaMsgs.classList.add("hidden");
+  idSelecionado = id;
   painelLeitura.classList.remove("hidden");
   desenharMensagens();
 }
@@ -4371,3 +4366,20 @@ for (var chaveExtra in textosExtras) {
 // mensagens novas (copie uma linha e mude pra adicionar mais)
 var mensagensNovas196 = [{"de": "caixa_de_entrada", "assunto": "você tem 0 mensagens", "texto": "isso é estranho.\nvocê tem 0 mensagens, mas tem várias abertas.\n\nacho que o sistema se confundiu. ele faz isso quando você fica tempo demais no mesmo lugar.\n\nse quiser, pode piscar. a gente finge que não viu.\n\np.s.: não adianta tentar contar de novo. o número muda."}, {"de": "colega_do_bloco_b", "assunto": "o corredor", "texto": "lembra do corredor do bloco B? aquele com a luz amarelada?\n\nontem eu voltei lá. o relógio da parede continuava marcando 3:33.\nacho que ele nunca andou.\n\nas portas das salas estão todas abertas, mas não tem ninguém dentro. só as cadeiras viradas pra frente, esperando a aula começar.\n\neu não entrei. fiquei só olhando.\n\nse você quiser ir comigo, é só falar. mas vamos de dia."}, {"de": "radio_do_sonho", "assunto": "pedido de música", "texto": "alguém pediu uma música pra você.\nnão sabemos o nome dela. não sabemos quem pediu.\n\nela está tocando agora, bem baixinho, no fundo de todas as outras. se você prestar atenção, dá pra ouvir.\n\nmas não presta atenção demais.\n\nquem escutou muito tempo disse que a música parece uma lembrança que ainda não aconteceu."}, {"de": "nuvem_03", "assunto": "desculpa pelo susto", "texto": "ontem a gente piscou todas ao mesmo tempo. foi sem querer.\n\na gente estava treinando. é difícil piscar em grupo quando cada uma olha pra um lugar.\n\nse você se assustou, pedimos desculpas. se você gostou, pedimos ainda mais desculpas, porque não vai se repetir.\n\nobrigado por olhar de volta."}, {"de": "sistema", "assunto": "backup concluído", "texto": "backup das lembranças: 100%\n\narquivos salvos: 4.213\narquivos que você lembra: 11\narquivos que você jura que nunca viu: 3\n\nlocal do backup: C:\\Lembranças\\???\n\nnão é possível restaurar. mas é possível visitar."}, {"de": "cafe_do_fim_da_rua", "assunto": "cardápio de hoje", "texto": "hoje temos:\n\n- café com saudade (pequeno)\n- café com saudade (grande)\n- pão de queijo da casa da avó\n- suco de laranja que você tomava no recreio\n- sobremesa surpresa (não pergunte)\n\naceitamos pagamento em lembranças. troco em lembranças também.\n\nfechamos quando você acordar."}, {"de": "andar_47", "assunto": "a escada", "texto": "oi. sou do andar 47.\n\nvocê desceu a escada aquela noite e parou na minha porta, lembra? ela estava aberta.\nacho que você ficou com medo. normal.\n\nmas eu só queria avisar que a porta ainda está aberta. eu deixei acesa a luz da sala, caso você mude de ideia.\n\nnão tem pressa. a escada não acaba mesmo."}, {"de": "voce_de_amanha", "assunto": "não conta pra mim", "texto": "eu sei que você está lendo isso hoje.\nmas eu estou escrevendo amanhã.\n\né complicado, mas acredita: tá tudo bem.\n\nsó não conta pra mim o que você sonhou. eu quero ser surpreendido(a)."}];
 for (var iNova = 0; iNova < mensagensNovas196.length; iNova++) caixaMensagens.push(mensagensNovas196[iNova]);
+
+
+/* =========================================================
+   PARTE 19.7 - MENSAGENS: lista na esquerda, mensagem aberta na direita
+   ========================================================= */
+
+var idSelecionado = null;
+
+// ao abrir a janela: mostra a mensagem não lida mais nova (ou a mais nova de todas)
+function abrirMaisNova() {
+  if (idSelecionado !== null) { desenharMensagens(); return; }
+  var escolhida = estadoMsgs.recebidas[estadoMsgs.recebidas.length - 1];
+  for (var i = estadoMsgs.recebidas.length - 1; i >= 0; i--) {
+    if (estadoMsgs.lidas.indexOf(estadoMsgs.recebidas[i]) < 0) { escolhida = estadoMsgs.recebidas[i]; break; }
+  }
+  abrirMensagem(escolhida);
+}

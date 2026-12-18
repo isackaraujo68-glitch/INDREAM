@@ -3020,3 +3020,69 @@ body.janelas-escuras .evento-sumiu {
 #leitura-opcoes { margin-top: 12px; }
 #leitura-opcoes button { margin: 0 8px 8px 0; }
 #leitura-resposta { margin-top: 10px; white-space: pre-wrap; }
+
+
+/* =========================================================
+   PARTE 19.7 - janela de mensagens em duas colunas
+   ========================================================= */
+
+#janela-mensagens {
+  top: 70px;
+  left: 3%;
+  width: 94%;
+  max-width: 560px;
+}
+
+#janela-mensagens .conteudo {
+  display: flex;
+  height: 64vh;
+  max-height: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* coluna da esquerda: lista de mensagens */
+#lista-mensagens {
+  width: 38%;
+  min-width: 120px;
+  overflow-y: auto;
+  background: #fdf0dc;
+  border-right: 2px solid #8a6d3b;
+}
+
+.msg-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 10px;
+  border-bottom: 1px solid #c9ac80;
+  font-size: 13px;
+}
+
+.msg-item b { font-size: 14px; }
+
+.msg-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-item.selecionada { background: #e3c79b; }
+
+/* coluna da direita: mensagem aberta */
+#leitura-mensagem {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #fde5c3;
+}
+
+#leitura-assunto { margin: 0 0 6px; font-size: 20px; }
+#leitura-de { font-size: 13px; opacity: 0.75; }
+#leitura-texto { margin-top: 14px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; }
+
+/* janelas escuras (acessibilidade) */
+body.janelas-escuras #lista-mensagens { background: #1d1d24; border-right-color: #555; }
+body.janelas-escuras #leitura-mensagem { background: #26262e; }
+body.janelas-escuras .msg-item { border-bottom-color: #444; }
+body.janelas-escuras .msg-item.selecionada { background: #3a3a48; }
