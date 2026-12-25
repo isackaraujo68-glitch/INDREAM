@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.19.7";
+var VERSAO = "0.19.8";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -49,6 +49,7 @@ var cfgRelogioAjustar = document.getElementById("cfg-relogio-ajustar");
 var cfgHora = document.getElementById("cfg-hora");
 var cfgEscuro = document.getElementById("cfg-escuro");
 var cfgTextoGrande = document.getElementById("cfg-texto-grande");
+var cfgLeitura = document.getElementById("cfg-leitura");
 
 
 /* =========================================================
@@ -67,6 +68,7 @@ var config = {
   ajusteRelogio: 0, // diferença (em milissegundos) entre o relógio do site e o do aparelho
   escuro: false,    // acessibilidade: janelas escuras
   textoGrande: false, // acessibilidade: texto maior
+  leitura: false,     // acessibilidade: botão de ler em voz alta
   barra: "xp"       // "xp" ou "classica"
 };
 
@@ -219,6 +221,9 @@ function aplicarConfig() {
   document.body.classList.toggle("texto-grande", !!config.textoGrande);
   cfgEscuro.checked = !!config.escuro;
   cfgTextoGrande.checked = !!config.textoGrande;
+  document.body.classList.toggle("leitura-ativa", !!config.leitura);
+  cfgLeitura.checked = !!config.leitura;
+  if (!config.leitura) pararLeitura();
 
   // relógio
   var ajustado = (config.ajusteRelogio || 0) !== 0;
@@ -301,6 +306,12 @@ cfgEscuro.onchange = function() {
 
 cfgTextoGrande.onchange = function() {
   config.textoGrande = cfgTextoGrande.checked;
+  salvarConfig();
+  aplicarConfig();
+};
+
+cfgLeitura.onchange = function() {
+  config.leitura = cfgLeitura.checked;
   salvarConfig();
   aplicarConfig();
 };
@@ -3013,7 +3024,7 @@ var seletorPaletas = document.getElementById("paint-paletas");
 var areaPaleta = document.getElementById("paint-paleta");
 
 function montarSeletorPaletas() {
-  seletorPaletas.innerHTML = "<option value='classica'>Clássica</option>";
+  seletorPaletas.innerHTML = "<option value='classica'>Geral</option>";
   for (var i = 0; i < esteticas.length; i++) {
     var opcao = document.createElement("option");
     opcao.value = i;
@@ -3032,6 +3043,17 @@ function mostrarPaleta() {
     botaoCor.title = cores[i];
     botaoCor.onclick = function() { escolherCorPaint(cores[i]); };
     areaPaleta.appendChild(botaoCor);
+  }
+  if (seletorPaletas.value === "classica") {
+    var livre = document.createElement("label");
+    livre.className = "paint-cor-livre";
+    livre.title = "escolher qualquer cor";
+    var seletorLivre = document.createElement("input");
+    seletorLivre.type = "color";
+    seletorLivre.value = /^#[0-9a-f]{6}$/i.test(corAtualPaint) ? corAtualPaint : "#ff00ff";
+    seletorLivre.oninput = function() { escolherCorPaint(seletorLivre.value); };
+    livre.appendChild(seletorLivre);
+    areaPaleta.appendChild(livre);
   }
 }
 
@@ -4382,4 +4404,119 @@ function abrirMaisNova() {
     if (estadoMsgs.lidas.indexOf(estadoMsgs.recebidas[i]) < 0) { escolhida = estadoMsgs.recebidas[i]; break; }
   }
   abrirMensagem(escolhida);
+}
+
+
+/* =========================================================
+   PARTE 19.8 - LEITURA EM VOZ ALTA (acessibilidade)
+   Usa a voz que já vem no celular/navegador (não precisa de internet nem de servidor).
+   Pra tirar uma janela da leitura, coloque o id dela na lista abaixo.
+   Pra ler só uma parte da janela, coloque id: "seletor" em LEITURA_SELETOR.
+   ========================================================= */
+
+var JANELAS_SEM_LEITURA = ["janela-paint", "janela-campo", "janela-cmd", "janela-radio", "janela-joaninhas"];
+var LEITURA_SELETOR = { "janela-mensagens": "#leitura-mensagem" };
+var falando = false;
+var botaoFalando = null;
+var temVoz = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+
+function pegarVozPt() {
+  var vozes = window.speechSynthesis.getVoices();
+  var i;
+  for (i = 0; i < vozes.length; i++) {
+    if (vozes[i].lang && vozes[i].lang.replace("_", "-").toLowerCase() === "pt-br") return vozes[i];
+  }
+  for (i = 0; i < vozes.length; i++) {
+    if (vozes[i].lang && vozes[i].lang.toLowerCase().indexOf("pt") === 0) return vozes[i];
+  }
+  return null;
+}
+
+function pararLeitura() {
+  if (temVoz) window.speechSynthesis.cancel();
+  falando = false;
+  botaoFalando = null;
+  var botoes = document.querySelectorAll(".btn-ouvir");
+  for (var i = 0; i < botoes.length; i++) botoes[i].textContent = "🔊 Ouvir";
+}
+
+// quebra o texto em pedaços pequenos (alguns celulares travam com texto longo)
+function pedacosDeTexto(texto) {
+  var pedacos = [];
+  texto.split(/\n+/).forEach(function(linha) {
+    linha = linha.trim();
+    while (linha.length > 180) {
+      var corte = linha.lastIndexOf(" ", 180);
+      if (corte < 40) corte = 180;
+      pedacos.push(linha.slice(0, corte));
+      linha = linha.slice(corte).trim();
+    }
+    if (linha) pedacos.push(linha);
+  });
+  return pedacos;
+}
+
+function lerJanela(jan, botao) {
+  if (!temVoz) return;
+  if (falando) {
+    var eraEste = (botaoFalando === botao);
+    pararLeitura();
+    if (eraEste) return;
+  }
+  var titulo = jan.querySelector(".titulo span");
+  var seletor = LEITURA_SELETOR[jan.id];
+  var fonte = (seletor && jan.querySelector(seletor)) || jan.querySelector(".conteudo") || jan;
+  var pedacos = pedacosDeTexto((titulo ? titulo.textContent + ".\n" : "") + fonte.innerText);
+  if (pedacos.length === 0) return;
+
+  var voz = pegarVozPt();
+  falando = true;
+  botaoFalando = botao;
+  botao.textContent = "⏹ Parar";
+  pedacos.forEach(function(pedaco, i) {
+    var fala = new SpeechSynthesisUtterance(pedaco);
+    fala.lang = "pt-BR";
+    if (voz) fala.voice = voz;
+    fala.rate = 0.95;
+    if (i === pedacos.length - 1) {
+      fala.onend = function() { if (botaoFalando === botao) pararLeitura(); };
+    }
+    window.speechSynthesis.speak(fala);
+  });
+}
+
+// coloca o botão 🔊 na barra de título de cada janela (aparece só se a opção estiver ligada)
+function injetarBotoesLeitura() {
+  var janelas = document.querySelectorAll(".janela-xp");
+  for (let i = 0; i < janelas.length; i++) {
+    let jan = janelas[i];
+    if (JANELAS_SEM_LEITURA.indexOf(jan.id) > -1) continue;
+    if (jan.querySelector(".btn-ouvir")) continue;
+    let barra = jan.querySelector(".titulo");
+    if (!barra) continue;
+    let botao = document.createElement("button");
+    botao.className = "btn-ouvir";
+    botao.type = "button";
+    botao.textContent = "🔊 Ouvir";
+    botao.onclick = function(evento) {
+      evento.stopPropagation();
+      lerJanela(jan, botao);
+    };
+    let grupo = barra.querySelector(".botoes");
+    if (grupo) grupo.insertBefore(botao, grupo.firstChild);
+    else barra.appendChild(botao);
+  }
+}
+
+injetarBotoesLeitura();
+new MutationObserver(injetarBotoesLeitura).observe(document.body, { childList: true });
+
+// mexeu em outra coisa da janela (outra mensagem, voltar, fechar...): a leitura para
+document.addEventListener("click", function(evento) {
+  if (falando && !evento.target.closest(".btn-ouvir") && evento.target.closest(".janela-xp button, .janela-xp li")) pararLeitura();
+}, true);
+
+if (!temVoz) {
+  cfgLeitura.disabled = true;
+  cfgLeitura.parentNode.appendChild(document.createTextNode(" (este navegador não tem voz)"));
 }

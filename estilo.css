@@ -3086,3 +3086,45 @@ body.janelas-escuras #lista-mensagens { background: #1d1d24; border-right-color:
 body.janelas-escuras #leitura-mensagem { background: #26262e; }
 body.janelas-escuras .msg-item { border-bottom-color: #444; }
 body.janelas-escuras .msg-item.selecionada { background: #3a3a48; }
+
+
+/* =========================================================
+   PARTE 19.8
+   ========================================================= */
+
+/* botão de leitura em voz alta: só aparece com a opção ligada nas Configurações */
+.btn-ouvir {
+  display: none;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: #3a7bd5;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+body.leitura-ativa .btn-ouvir { display: inline-block; }
+body.texto-grande .btn-ouvir { font-size: 16px; padding: 4px 10px; }
+
+/* Paint: escolher qualquer cor na paleta Geral */
+.paint-cor-livre {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 22px;
+  border: 1px solid #555;
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  cursor: pointer;
+}
+
+.paint-cor-livre input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
