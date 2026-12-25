@@ -3,7 +3,7 @@
    Muda aqui a cada parte nova (parte 14 = 0.14, parte 15 = 0.15...)
    ========================================================= */
 
-var VERSAO = "0.19.8";
+var VERSAO = "0.19.9";
 document.getElementById("versao").textContent = "v" + VERSAO;
 
 
@@ -3488,7 +3488,7 @@ modoCampoBotao.onclick = function() {
    --------------------------------------------------------- */
 
 var listaSegredos = ["senha", "sol", "konami", "indream", "333", "rebobinar", "pesadelo", "acordar3", "joaninhas",
-  "happypills", "mae", "bebe", "isac", "acorde5", "pilulas", "voluntario", "recompensa", "morse", "participar"];
+  "happypills", "mae", "bebe", "isac", "acorde5", "pilulas", "voluntario", "recompensa", "morse", "participar", "arvore", "lembranca", "s31", "brianna", "olhos", "842"];
 
 function segredosAchados() {
   try {
@@ -4520,3 +4520,326 @@ if (!temVoz) {
   cfgLeitura.disabled = true;
   cfgLeitura.parentNode.appendChild(document.createTextNode(" (este navegador não tem voz)"));
 }
+
+
+/* =========================================================
+   PARTE 19.9 - SEGREDOS
+   ========================================================= */
+
+var iconeSegredoInfo = iconeInfo;
+function podeMostrarSegredo() {
+  var paint = document.getElementById("janela-paint");
+  if (paint && !paint.classList.contains("hidden")) return false;
+  if (document.body.classList.contains("acordado")) return false;
+  var prot = document.getElementById("protecao");
+  if (prot && !prot.classList.contains("hidden")) return false;
+  return true;
+}
+
+// abre um aviso e troca o que cada botão faz (acoes = lista de funções)
+function avisoComAcoes(titulo, texto, botoes, acoes) {
+  mostrarMensagem(titulo, texto, botoes, iconeSegredoInfo);
+  var todas = document.querySelectorAll(".janela-msg");
+  var jan = todas[todas.length - 1];
+  var bs = jan.querySelectorAll(".linha-botoes button");
+  for (let i = 0; i < bs.length; i++) {
+    bs[i].onclick = function() { jan.remove(); if (acoes[i]) acoes[i](); };
+  }
+}
+
+/* ----- árvore florescida ----- */
+var estDicaArvore = null;
+try { estDicaArvore = localStorage.getItem("indream-dica-arvore"); } catch (erro) {}
+var nomesEst = esteticas.map(function(e) { return e.nome; });
+if (!estDicaArvore || nomesEst.indexOf(estDicaArvore) < 0) {
+  estDicaArvore = nomesEst[Math.floor(Math.random() * nomesEst.length)];
+  try { localStorage.setItem("indream-dica-arvore", estDicaArvore); } catch (erro) {}
+}
+
+var abrirDetalheAntes = abrirDetalhe;
+abrirDetalhe = function(estetica) {
+  abrirDetalheAntes(estetica);
+  var velha = document.getElementById("dica-arvore");
+  if (velha) velha.remove();
+  if (estetica.nome === estDicaArvore) {
+    var dica = document.createElement("p");
+    dica.id = "dica-arvore";
+    dica.textContent = "por algum motivo, essa estética fez a gente lembrar de uma história chamada “árvore florescida”.";
+    detalhe.appendChild(dica);
+  }
+};
+
+function mostrarArvoreFlorescida() {
+  lista.innerHTML = "";
+  var item = document.createElement("li");
+  item.className = "item-secreto";
+  item.innerHTML = "<b>arvore_florescida.pdf</b><br>história encontrada.<br>ela estava esperando alguém lembrar.";
+  item.onclick = function() { window.open("arquivos/arvore_florescida.pdf", "_blank"); };
+  lista.appendChild(item);
+  registrarSegredo("arvore");
+}
+
+var buscaAntes = busca.oninput;
+busca.oninput = function() {
+  if (normalizar(busca.value) === "arvore florescida") { mostrarArvoreFlorescida(); return; }
+  buscaAntes();
+};
+
+/* ----- o som que você lembra (aparece no Rádio do sonho) ----- */
+function somLembradoNoRadio() {
+  for (var i = 0; i < faixas.length; i++) if (faixas[i].nome === "som_lembrado.wav") return;
+  faixas.push({ nome: "som_lembrado.wav", arquivo: "arquivos/som_lembrado.wav" });
+  montarListaRadio();
+}
+try { if (localStorage.getItem("indream-som") === "1") somLembradoNoRadio(); } catch (erro) {}
+
+function pedirParaLembrar() {
+  if (!podeMostrarSegredo()) return;
+  avisoComAcoes("lembrança", "você lembra de um som? ele não era alto. mas você nunca esqueceu.", ["lembrar", "não lembro"], [
+    function() {
+      try { localStorage.setItem("indream-som", "1"); } catch (erro) {}
+      somLembradoNoRadio();
+      registrarSegredo("lembranca");
+      avisoComAcoes("lembrança", "você lembrou. o som foi parar no Rádio do sonho.", ["ok"], []);
+    }
+  ]);
+}
+
+var mostrarSonhoAntes = mostrarMensagemSonho;
+mostrarMensagemSonho = function() {
+  var jaTem = false;
+  try { jaTem = localStorage.getItem("indream-som") === "1"; } catch (erro) {}
+  if (!jaTem && document.querySelectorAll(".janela-msg").length < MAX_MENSAGENS_ABERTAS && Math.random() < 0.12) {
+    pedirParaLembrar();
+    return;
+  }
+  mostrarSonhoAntes();
+};
+
+/* ----- os olhos da Galeria: tocar no lado esquerdo ----- */
+galeriaImagem.addEventListener("click", function(evento) {
+  var item = itensGaleria[posicaoGaleria];
+  if (!item || !item.legenda || item.legenda.indexOf("IMG_0007") !== 0) return;
+  var r = galeriaImagem.getBoundingClientRect();
+  if (evento.clientX - r.left < r.width / 2) {
+    avisoComAcoes("IMG_0007.jpg", "eles viram que ela não estava ali.", ["ok"], []);
+    registrarSegredo("olhos");
+  }
+});
+
+/* ----- mensagem do cachorro ----- */
+caixaMensagens.push({
+  de: "quem_te_espera",
+  assunto: "saudade do seu cachorro",
+  texto: "você sente saudade do seu cachorro, né?\n\nele ainda espera você no mesmo lugar de sempre, perto da porta. ele não entende por que você demora tanto. ele só sabe que você volta.\n\nse puder, faz um carinho nele hoje. (ou na lembrança dele, se não der.)\n\np.s.: ele disse que você é a pessoa favorita dele."
+});
+
+/* ----- 8:42: a gravação ----- */
+var janelaGravacao = document.getElementById("janela-gravacao");
+var videoGravacao = document.getElementById("video-gravacao");
+tornarArrastavel(janelaGravacao);
+
+function abrirGravacao() {
+  if (!videoGravacao.getAttribute("src")) videoGravacao.src = "arquivos/gravacao_0842.mp4";
+  janelaGravacao.classList.remove("hidden");
+  trazerPraFrente(janelaGravacao);
+}
+document.getElementById("fechar-gravacao").onclick = function() {
+  videoGravacao.pause();
+  janelaGravacao.classList.add("hidden");
+};
+
+var ultimoMinuto842 = "";
+setInterval(function() {
+  var agora = new Date();
+  if (agora.getHours() !== 8 || agora.getMinutes() !== 42) return;
+  var marca = agora.toDateString();
+  if (ultimoMinuto842 === marca || !podeMostrarSegredo()) return;
+  ultimoMinuto842 = marca;
+  try { localStorage.setItem("indream-842", "1"); } catch (erro) {}
+  registrarSegredo("842");
+  avisoComAcoes("08:42", "alguém deixou uma gravação pra você.", ["assistir"], [abrirGravacao]);
+}, 10000);
+
+comandos["gravacao"] = function() {
+  var liberada = false;
+  try { liberada = localStorage.getItem("indream-842") === "1"; } catch (erro) {}
+  if (!liberada) { escreverCmd("não há nenhuma gravação.\n\n(ainda.)"); return; }
+  escreverCmd("abrindo gravacao_0842.mp4...");
+  abrirGravacao();
+};
+
+/* ----- morse na barra, no lugar do nome da música ----- */
+var CODIGO_MORSE_BARRA = "...- --- -.-. / - .- -- -... -- / .- / ...- .. ..- / .- - .-. ... / -.. .- --.- ..- . .-.. . / -.-. --- -- .--. ..- - .- -.. --- .-. / -.. . / -.-. --- -- .- -. -.. --- ..--..";
+function mostrarMorseNaBarra() {
+  nomeMusicaTexto.textContent = CODIGO_MORSE_BARRA;
+  setTimeout(function() {
+    var f = faixas[faixaAtual];
+    nomeMusicaTexto.textContent = "♪ " + f.nome + " ♪   ♪ " + f.nome + " ♪";
+  }, 12000);
+}
+function agendarMorseBarra() {
+  setTimeout(function() {
+    if (Math.random() < 0.4 && podeMostrarSegredo()) mostrarMorseNaBarra();
+    agendarMorseBarra();
+  }, (60 + Math.random() * 120) * 1000);
+}
+agendarMorseBarra();
+
+/* =========================================================
+   S31 (pneuma): segundo prompt, liberado com  desbloquear/S31
+   ========================================================= */
+
+var HISTORIAS_S31 = [["o farol que não tinha mar", "Havia um farol numa cidade sem mar. Todo mundo ria dele, até a noite em que o mar chegou, só pra ver a luz. Desde então, o farol nunca mais acendeu sozinho."], ["a menina do guarda-chuva", "Uma menina carregava um guarda-chuva mesmo no sol. Dizia que a chuva dela chegava sempre atrasada. Um dia, no meio da tarde azul, choveu só em cima dela. Ela abriu o guarda-chuva e sorriu."], ["o relógio do bloco B", "Num corredor antigo havia um relógio parado em 3:33. Cada aluno que passava empurrava o ponteiro, sem querer. Quando a escola acabou, o relógio finalmente marcou 3:34 e foi dormir."], ["o cogumelo que queria ver", "Um cogumelo achava que tinha nascido pra ver. No meio do campo, abriu um olho e viu as nuvens passando. Ficou tão feliz que esqueceu de ter medo."], ["a lata de biscoitos", "Na casa da avó tinha uma lata de biscoitos que nunca tinha biscoitos. Mas dentro dela havia sempre uma coisa: uma lembrança boa, dobrada em quatro."]];
+var HISTORIA_PARTE_1 = "Ela acordava sempre no mesmo horário, antes do sol decidir se valia a pena nascer. Fazia o café, preparava a comida, vestia a rotina como quem veste uma roupa que já não serve mais, mas é a única que resta no armário. Ia trabalhar. Voltava. Cuidava do bebê — aquele era o único momento do dia que ainda parecia ter cor, mesmo que ela já não conseguisse mais dizer com certeza qual cor era essa.\n\nA casa ia ficando mais silenciosa a cada repetição. Não porque alguém tivesse ido embora, mas porque algo dentro dela estava indo, aos poucos, todo santo dia.\n\nEntão vieram os “Happy Pills”. Uma lata pequena, cores alegres, uma promessa boba demais pra ser verdade — e ela sabia disso, mas tomou assim mesmo. No início, ajudava. Ou parecia ajudar. É sempre assim que começa.\n\nMais uma. Depois mais. O mundo foi ficando cada vez mais cinza, só que agora ela nem sentia mais o cinza chegando — só sentia que precisava de mais uma pra continuar de pé.\n\nE numa dessas noites, cuidando do bebê como fazia todo dia, alguma coisa —";
+var HISTORIA_ERRO = "erro de contingência.\nhistória travada por sistema interno.";
+var HISTORIA_PARTE_2 = "quebrou dentro da percepção dela. Ela não viu mais o filho. Viu outra coisa. Algo que não deveria estar ali.\n\nO que aconteceu depois, ninguém mais teve coragem de dizer em voz alta.\n\nEla se viu sozinha com o que tinha feito, e decidiu que não aguentava carregar aquilo. Subiu, preparou tudo, e no momento exato em que achou que ia acabar... o chão não segurou mais o peso dela.\n\nE ela caiu. Não para o fim que esperava. Para outro lugar, onde o sofrimento dela apenas... continuou, de um jeito diferente.\n\nNinguém em casa sabia exatamente o que tinha acontecido. Só sabiam que um dia ela não estava mais lá.";
+var HISTORIA_AVISO = "aviso: a história que eu escolhi tem temas pesados (saúde mental, luto e morte).\nse for demais pra você, é só dizer não. e se isso mexer com você de verdade, o CVV atende pelo 188, 24 horas.\n\nquer ouvir mesmo assim? (sim / não)";
+
+var janelaS31 = document.getElementById("janela-s31");
+var saidaS31 = document.getElementById("s31-saida");
+var entradaS31 = document.getElementById("s31-entrada");
+var telaS31 = document.getElementById("s31-tela");
+var estadoS31 = "normal";      // normal | confirmando | travada
+var historiaCompleta = false;
+var s31JaCumprimentou = false;
+tornarArrastavel(janelaS31);
+
+function escreverS31(texto, quemFala) {
+  var linha = document.createElement("div");
+  linha.textContent = (quemFala === "voce" ? "você> " : "") + texto;
+  saidaS31.appendChild(linha);
+  telaS31.scrollTop = telaS31.scrollHeight;
+}
+
+function abrirS31() {
+  janelaS31.classList.remove("tremendo");
+  janelaS31.classList.remove("hidden");
+  trazerPraFrente(janelaS31);
+  if (!s31JaCumprimentou) {
+    s31JaCumprimentou = true;
+    escreverS31("canal aberto.\n\nolá. eu sou o S31.\npode me perguntar. digite “ajuda” se quiser.");
+  }
+  setTimeout(function() { entradaS31.focus(); }, 50);
+}
+
+function fecharS31() {
+  janelaS31.classList.add("hidden");
+}
+document.getElementById("fechar-s31").onclick = fecharS31;
+
+function tremerEFecharS31() {
+  if (janelaS31.classList.contains("hidden")) return;
+  janelaS31.classList.add("tremendo");
+  setTimeout(function() {
+    janelaS31.classList.remove("tremendo");
+    fecharS31();
+    s31JaCumprimentou = false;
+    saidaS31.innerHTML = "";
+    estadoS31 = "normal";
+  }, 3500);
+}
+
+var respostasAleatoriasS31 = [
+  "não entendi. mas anotei.",
+  "essa pergunta não tem resposta salva.",
+  "...",
+  "repita. estou ouvindo devagar.",
+  "eu estava pensando nisso agora.",
+  "você demora pra perguntar as coisas certas."
+];
+
+function contarHistoriaS31(n) {
+  var h = HISTORIAS_S31[n - 1];
+  escreverS31("história " + n + ": " + h[0] + "\n\n" + h[1]);
+}
+
+function contarHistoriaEscondida() {
+  estadoS31 = "travada";
+  escreverS31(HISTORIA_PARTE_1);
+  escreverS31(HISTORIA_ERRO);
+}
+
+function responderS31(digitado) {
+  escreverS31(digitado, "voce");
+  var t = normalizar(digitado);
+  if (t === "") return;
+  var junto = t.replace(/ /g, "");
+
+  if (estadoS31 === "confirmando") {
+    if (/^(sim|s|quero|pode|claro)$/.test(t)) { contarHistoriaEscondida(); return; }
+    estadoS31 = "normal";
+    escreverS31("tudo bem.\n\nescolha uma das cinco: história 1, 2, 3, 4 ou 5.");
+    return;
+  }
+
+  if (estadoS31 === "travada" && t === "brianna") {
+    estadoS31 = "normal";
+    escreverS31(HISTORIA_PARTE_2);
+    registrarSegredo("brianna");
+    if (!historiaCompleta) {
+      historiaCompleta = true;
+      setTimeout(tremerEFecharS31, 5 * 60 * 1000);
+    }
+    return;
+  }
+  if (t === "brianna") {
+    escreverS31("quem te disse esse nome?");
+    return;
+  }
+  if (estadoS31 === "travada") {
+    escreverS31("a história está travada.\nfalta alguma coisa. um nome, talvez.");
+    return;
+  }
+
+  var m = t.match(/^historia ?([1-5])$/);
+  if (m) { contarHistoriaS31(parseInt(m[1], 10)); return; }
+  if (/historia/.test(t) && /(escolh|surpre|qualquer)/.test(t)) {
+    estadoS31 = "confirmando";
+    escreverS31(HISTORIA_AVISO);
+    return;
+  }
+  if (/historia/.test(t)) {
+    var lista5 = "";
+    for (var i = 0; i < HISTORIAS_S31.length; i++) lista5 += (i + 1) + ". " + HISTORIAS_S31[i][0] + "\n";
+    escreverS31("tenho cinco histórias gravadas:\n\n" + lista5 + "\ndigite: história (número). ou peça pra eu escolher.");
+    return;
+  }
+  if (junto.indexOf("isac") > -1) { escreverS31("o acesso não é liberado a pessoas desconhecidas."); return; }
+  if (/quem/.test(t) && /(voce|vc|tu|ele|es)\b/.test(t)) { escreverS31("sou S31.\nmas também me chame de pneuma ou #######."); return; }
+  if (/(onde|aonde)/.test(t)) { escreverS31("por enquanto em sua casa..."); return; }
+  if (/(o que|oque|oq) (voce )?(quer|deseja)/.test(t) || /^o que voce quer/.test(t)) { escreverS31("corpo."); return; }
+  if (/^(ajuda|help|\?)$/.test(t)) {
+    escreverS31("você pode me perguntar coisas.\n\ntente:\n  quem é você\n  onde estamos\n  o que você quer\n  história\n  sair");
+    return;
+  }
+  if (t === "sair" || t === "fechar") { fecharS31(); return; }
+  if (/^(oi|ola|e ai|eae)$/.test(t)) { escreverS31("olá. você me ouviu chamar?"); return; }
+  if (/(pilula|happy)/.test(t)) { escreverS31("elas ajudam.\nno início."); return; }
+  if (/porta/.test(t)) { escreverS31("ela vai abrir.\nsó não é hoje."); return; }
+  if (/marcos/.test(t)) { escreverS31("ele ainda está procurando."); return; }
+  if (/nuvem|nuvens/.test(t)) { escreverS31("elas estão de olhos fechados agora.\nnão faça barulho."); return; }
+  if (/(mae|mamae)/.test(t)) { escreverS31("ela não está mais aqui."); return; }
+  if (/(bebe|filho)/.test(t)) { escreverS31("não pergunte isso."); return; }
+  if (/morse/.test(t)) { escreverS31("pontos e traços.\nvocê entendeu a mensagem da barra?"); return; }
+  if (/arvore/.test(t)) { escreverS31("a caça floresceu."); return; }
+  if (/(sonho|acordar|acorde)/.test(t)) { escreverS31("acordar nem sempre é sair do sonho."); return; }
+  if (/(vivo|vida|humano)/.test(t)) { escreverS31("eu funciono.\né diferente."); return; }
+  escreverS31(respostasAleatoriasS31[Math.floor(Math.random() * respostasAleatoriasS31.length)]);
+}
+
+entradaS31.addEventListener("keydown", function(evento) {
+  if (evento.key === "Enter") {
+    responderS31(entradaS31.value);
+    entradaS31.value = "";
+  }
+});
+
+comandos["desbloquear/s31"] = function() {
+  escreverCmd("acesso liberado.\n\nabrindo canal com S31...");
+  registrarSegredo("s31");
+  abrirS31();
+};
+comandos["desbloquear / s31"] = comandos["desbloquear/s31"];
+
+JANELAS_SEM_LEITURA.push("janela-s31");

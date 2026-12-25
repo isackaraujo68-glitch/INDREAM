@@ -3128,3 +3128,68 @@ body.texto-grande .btn-ouvir { font-size: 16px; padding: 4px 10px; }
   opacity: 0;
   cursor: pointer;
 }
+
+
+/* =========================================================
+   PARTE 19.9
+   ========================================================= */
+
+#dica-arvore { margin-top: 12px; font-style: italic; opacity: 0.8; }
+
+/* S31: mesma aparência do prompt de comando */
+#janela-s31 {
+  top: 90px;
+  left: 10px;
+  width: 95%;
+  max-width: 520px;
+}
+
+#s31-tela {
+  height: 50vh;
+  padding: 6px 8px;
+  overflow-y: auto;
+  background: #000;
+  color: var(--cmd-cor, #c0c0c0);
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: text;
+}
+
+#s31-saida div {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#s31-linha {
+  display: flex;
+  align-items: center;
+}
+
+#s31-prompt {
+  flex-shrink: 0;
+}
+
+#s31-entrada {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: currentColor;
+}
+
+
+#janela-s31.tremendo { animation: tremer-s31 0.12s linear infinite; }
+@keyframes tremer-s31 {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 3px); }
+  50% { transform: translate(5px, -4px); }
+  75% { transform: translate(-4px, -3px); }
+  100% { transform: translate(0, 0); }
+}
+
+#janela-gravacao { top: 90px; left: 3%; width: 94%; max-width: 480px; }
+#janela-gravacao video { width: 100%; background: #000; }

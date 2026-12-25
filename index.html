@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="tema.css?v=0.19.8">
-  <link rel="stylesheet" href="estilo.css?v=0.19.8">
+  <link rel="stylesheet" href="tema.css?v=0.19.9">
+  <link rel="stylesheet" href="estilo.css?v=0.19.9">
 </head>
 <body>
 
@@ -390,6 +390,36 @@
     </div>
   </div>
 
+  <!-- ===== S31 ===== -->
+  <div id="janela-s31" class="janela-xp hidden">
+    <div class="titulo">
+      <span>S31 · pneuma</span>
+      <div class="botoes">
+        <button class="botao-fechar" id="fechar-s31">X</button>
+      </div>
+    </div>
+    <div id="s31-tela">
+      <div id="s31-saida"></div>
+      <div id="s31-linha">
+        <span id="s31-prompt">S31&gt;</span>
+        <input id="s31-entrada" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GRAVAÇÃO 08:42 ===== -->
+  <div id="janela-gravacao" class="janela-xp hidden">
+    <div class="titulo">
+      <span>gravacao_0842.mp4</span>
+      <div class="botoes">
+        <button class="botao-fechar" id="fechar-gravacao">X</button>
+      </div>
+    </div>
+    <div class="conteudo">
+      <video id="video-gravacao" controls playsinline preload="none"></video>
+    </div>
+  </div>
+
   <!-- ===== BLOCO DE NOTAS ===== -->
   <div id="janela-notas" class="janela-xp hidden">
     <div class="titulo">
@@ -687,6 +717,6 @@
   <!-- aviso de "copiado!" -->
   <div id="aviso-copiado" class="hidden">cor copiada!</div>
 
-  <script src="script.js?v=0.19.8"></script>
+  <script src="script.js?v=0.19.9"></script>
 </body>
 </html>
